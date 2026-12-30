@@ -1,11 +1,14 @@
 <h1><img src="public/mark.svg" width="34" alt="" /> Last Swerve</h1>
 
 [![checks](https://github.com/egbujor-emmanuel/last-swerve/actions/workflows/checks.yml/badge.svg)](https://github.com/egbujor-emmanuel/last-swerve/actions/workflows/checks.yml)
+[![play it](https://img.shields.io/website?url=https%3A%2F%2Fegbujor-emmanuel.github.io%2Flast-swerve%2F&label=play%20it&up_message=online)](https://egbujor-emmanuel.github.io/last-swerve/)
 [![MIT licence](https://img.shields.io/github/license/egbujor-emmanuel/last-swerve)](LICENSE)
 
 **A missile behind you, an enemy ship in front. Can you make one hit the other?**
 
 ![One swerve: the missile closes in on the jet, the word SWERVE appears, the jet breaks left, and the missile flies on into the enemy ship](docs/images/play.webp)
+
+**[Play it in your browser](https://egbujor-emmanuel.github.io/last-swerve/)**, with nothing to install.
 
 A fan is waiting in line at the Cloud9 booth. They press **Fly**, and the whole line can see the missile
 coming. Nine targets stand between them and Cloud 9. Each one they bring down shows a true moment from
@@ -19,13 +22,16 @@ the story of Cloud9 or JetBrains, and after the ninth, their own name flies with
 
 | | |
 |---|---|
-| **Play it** | [Two commands](#try-it), or [the five-minute tour for judges](JUDGES.md) |
+| **Play it** | [In your browser](https://egbujor-emmanuel.github.io/last-swerve/), or [on your own computer](#try-it) |
+| **Judge it** | [The five-minute tour](JUDGES.md) |
 | **Run it at a booth** | [One laptop, one mouse, one extra monitor, no internet](#at-the-booth) |
 | **How it was built** | [Building it with AI inside WebStorm](AI_SHOWCASE.md), and [the day-by-day log](docs/WORKFLOW.md) |
 
 ## Try it
 
-You need [Node.js](https://nodejs.org) 22 or newer.
+The quickest way is [the website](https://egbujor-emmanuel.github.io/last-swerve/). It works best in Chrome or Edge on a computer with a mouse.
+
+To run it the way a booth would, you need [Node.js](https://nodejs.org) 22 or newer.
 
 ```
 git clone https://github.com/egbujor-emmanuel/last-swerve

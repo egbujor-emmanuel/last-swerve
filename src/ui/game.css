@@ -465,7 +465,11 @@ canvas.view {
   align-items: end;
 }
 
+/* In the corner of the sky, where it covers none of the nine jets */
 .keep figure {
+  position: fixed;
+  top: var(--edge);
+  right: var(--edge);
   margin: 0;
   width: 148px;
   font-size: 15px;
@@ -494,11 +498,6 @@ canvas.view {
   margin-right: 100%;
   margin-bottom: 4px;
   white-space: nowrap;
-}
-
-.keep:has(figure:not([hidden])) {
-  order: -1;
-  flex-basis: 100%;
 }
 
 /* ---- staff ---- */
@@ -590,11 +589,6 @@ canvas.view {
 
   .reached .keep figure {
     display: none;
-  }
-
-  .keep:has(figure:not([hidden])) {
-    order: 0;
-    flex-basis: auto;
   }
 
   .moments li {

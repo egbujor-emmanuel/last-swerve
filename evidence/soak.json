@@ -1,6 +1,6 @@
 {
- "players": 6,
- "heapGrowthMB": 0.3,
+ "players": 40,
+ "heapGrowthMB": 0.6,
  "problems": [],
  "log": [
   {
@@ -35,7 +35,7 @@
    "level": 1,
    "wins": false,
    "frameMs": 16.7,
-   "heapMB": 7.4,
+   "heapMB": 7.3,
    "geometries": 88,
    "textures": 11
   },
@@ -55,6 +55,312 @@
    "frameMs": 16.7,
    "heapMB": 7.7,
    "geometries": 41,
+   "textures": 11
+  },
+  {
+   "player": 7,
+   "level": 1,
+   "wins": false,
+   "frameMs": 16.7,
+   "heapMB": 7.6,
+   "geometries": 88,
+   "textures": 11
+  },
+  {
+   "player": 8,
+   "level": 2,
+   "wins": false,
+   "frameMs": 16.7,
+   "heapMB": 7.5,
+   "geometries": 41,
+   "textures": 11
+  },
+  {
+   "player": 9,
+   "level": 3,
+   "wins": true,
+   "frameMs": 16.7,
+   "heapMB": 7.6,
+   "geometries": 41,
+   "textures": 11
+  },
+  {
+   "player": 10,
+   "level": 1,
+   "wins": true,
+   "frameMs": 16.7,
+   "heapMB": 7.6,
+   "geometries": 41,
+   "textures": 11
+  },
+  {
+   "player": 11,
+   "level": 2,
+   "wins": false,
+   "frameMs": 16.7,
+   "heapMB": 7.7,
+   "geometries": 41,
+   "textures": 11
+  },
+  {
+   "player": 12,
+   "level": 3,
+   "wins": false,
+   "frameMs": 16.7,
+   "heapMB": 7.7,
+   "geometries": 88,
+   "textures": 11
+  },
+  {
+   "player": 13,
+   "level": 1,
+   "wins": true,
+   "frameMs": 16.7,
+   "heapMB": 7.7,
+   "geometries": 41,
+   "textures": 11
+  },
+  {
+   "player": 14,
+   "level": 2,
+   "wins": true,
+   "frameMs": 16.7,
+   "heapMB": 7.7,
+   "geometries": 41,
+   "textures": 11
+  },
+  {
+   "player": 15,
+   "level": 3,
+   "wins": false,
+   "frameMs": 16.7,
+   "heapMB": 7.7,
+   "geometries": 88,
+   "textures": 11
+  },
+  {
+   "player": 16,
+   "level": 1,
+   "wins": false,
+   "frameMs": 16.7,
+   "heapMB": 7.7,
+   "geometries": 88,
+   "textures": 11
+  },
+  {
+   "player": 17,
+   "level": 2,
+   "wins": true,
+   "frameMs": 16.7,
+   "heapMB": 7.8,
+   "geometries": 41,
+   "textures": 11
+  },
+  {
+   "player": 18,
+   "level": 3,
+   "wins": true,
+   "frameMs": 16.7,
+   "heapMB": 7.8,
+   "geometries": 41,
+   "textures": 11
+  },
+  {
+   "player": 19,
+   "level": 1,
+   "wins": false,
+   "frameMs": 16.7,
+   "heapMB": 7.8,
+   "geometries": 88,
+   "textures": 11
+  },
+  {
+   "player": 20,
+   "level": 2,
+   "wins": false,
+   "frameMs": 16.7,
+   "heapMB": 7.8,
+   "geometries": 41,
+   "textures": 11
+  },
+  {
+   "player": 21,
+   "level": 3,
+   "wins": true,
+   "frameMs": 16.7,
+   "heapMB": 7.8,
+   "geometries": 41,
+   "textures": 11
+  },
+  {
+   "player": 22,
+   "level": 1,
+   "wins": true,
+   "frameMs": 16.7,
+   "heapMB": 8,
+   "geometries": 41,
+   "textures": 11
+  },
+  {
+   "player": 23,
+   "level": 2,
+   "wins": false,
+   "frameMs": 16.7,
+   "heapMB": 7.9,
+   "geometries": 41,
+   "textures": 11
+  },
+  {
+   "player": 24,
+   "level": 3,
+   "wins": false,
+   "frameMs": 16.7,
+   "heapMB": 8,
+   "geometries": 88,
+   "textures": 11
+  },
+  {
+   "player": 25,
+   "level": 1,
+   "wins": true,
+   "frameMs": 16.7,
+   "heapMB": 7.8,
+   "geometries": 41,
+   "textures": 11
+  },
+  {
+   "player": 26,
+   "level": 2,
+   "wins": true,
+   "frameMs": 16.7,
+   "heapMB": 7.8,
+   "geometries": 41,
+   "textures": 11
+  },
+  {
+   "player": 27,
+   "level": 3,
+   "wins": false,
+   "frameMs": 16.7,
+   "heapMB": 7.8,
+   "geometries": 88,
+   "textures": 11
+  },
+  {
+   "player": 28,
+   "level": 1,
+   "wins": false,
+   "frameMs": 16.7,
+   "heapMB": 7.8,
+   "geometries": 88,
+   "textures": 11
+  },
+  {
+   "player": 29,
+   "level": 2,
+   "wins": true,
+   "frameMs": 16.7,
+   "heapMB": 7.8,
+   "geometries": 41,
+   "textures": 11
+  },
+  {
+   "player": 30,
+   "level": 3,
+   "wins": true,
+   "frameMs": 16.7,
+   "heapMB": 7.8,
+   "geometries": 41,
+   "textures": 11
+  },
+  {
+   "player": 31,
+   "level": 1,
+   "wins": false,
+   "frameMs": 16.7,
+   "heapMB": 7.8,
+   "geometries": 88,
+   "textures": 11
+  },
+  {
+   "player": 32,
+   "level": 2,
+   "wins": false,
+   "frameMs": 16.7,
+   "heapMB": 7.9,
+   "geometries": 41,
+   "textures": 11
+  },
+  {
+   "player": 33,
+   "level": 3,
+   "wins": true,
+   "frameMs": 16.7,
+   "heapMB": 7.9,
+   "geometries": 41,
+   "textures": 11
+  },
+  {
+   "player": 34,
+   "level": 1,
+   "wins": true,
+   "frameMs": 16.7,
+   "heapMB": 7.9,
+   "geometries": 41,
+   "textures": 11
+  },
+  {
+   "player": 35,
+   "level": 2,
+   "wins": false,
+   "frameMs": 16.7,
+   "heapMB": 7.9,
+   "geometries": 41,
+   "textures": 11
+  },
+  {
+   "player": 36,
+   "level": 3,
+   "wins": false,
+   "frameMs": 16.7,
+   "heapMB": 7.8,
+   "geometries": 88,
+   "textures": 11
+  },
+  {
+   "player": 37,
+   "level": 1,
+   "wins": true,
+   "frameMs": 16.7,
+   "heapMB": 8.1,
+   "geometries": 41,
+   "textures": 11
+  },
+  {
+   "player": 38,
+   "level": 2,
+   "wins": true,
+   "frameMs": 16.7,
+   "heapMB": 8.3,
+   "geometries": 41,
+   "textures": 11
+  },
+  {
+   "player": 39,
+   "level": 3,
+   "wins": false,
+   "frameMs": 16.7,
+   "heapMB": 8.2,
+   "geometries": 88,
+   "textures": 11
+  },
+  {
+   "player": 40,
+   "level": 1,
+   "wins": false,
+   "frameMs": 16.7,
+   "heapMB": 7.9,
+   "geometries": 88,
    "textures": 11
   }
  ]

@@ -139,6 +139,28 @@ test('a player who has gone is forgotten without anybody pressing a button', asy
   expect(await mode(page)).toBe('title');
 });
 
+test('the code a winner scans covers none of the nine jets', async ({ page }) => {
+  await openGame(page);
+  await page.click('#play');
+  await flyAndName(page, 'Ada', 9, 61.23);
+  // it only shows on a public address, and the tests run on this computer
+  await page.evaluate(() => {
+    document.getElementById('keep-code')!.hidden = false;
+    document.getElementById('code')!.innerHTML = '<svg></svg>';
+  });
+  for (const [width, height] of [
+    [1280, 720],
+    [1366, 768],
+    [1920, 1080],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    const code = await page.locator('#keep-code').boundingBox();
+    expect(code!.x + code!.width).toBeLessThanOrEqual(width);
+    // the highest jet flies a little above the middle of the picture
+    expect(code!.y + code!.height).toBeLessThan(height * 0.42);
+  }
+});
+
 test('staff can open every level, and shut them again', async ({ page }) => {
   await openGame(page);
   await page.keyboard.press('F2');

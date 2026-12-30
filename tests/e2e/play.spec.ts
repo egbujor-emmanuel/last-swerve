@@ -24,6 +24,26 @@ test('a stand-in player flies a whole run, from the first press to the name', as
   expect(problems).toEqual([]);
 });
 
+test('something is on the screen while the game gets ready', async ({ page }) => {
+  // the program itself never arrives, as on a very slow line
+  await page.route(/\/assets\/game-.*\.js$/, () => {});
+  await page.goto('/', { waitUntil: 'commit' });
+  await expect(page.locator('#loading')).toContainText('Getting your jet ready');
+  await page.unroute(/\/assets\/game-.*\.js$/);
+  await page.goto('/#watch');
+  await expect(page.locator('#title')).toBeVisible();
+  await expect(page.locator('#loading')).toBeHidden();
+});
+
+test('without 3D graphics the game says what to do', async ({ page }) => {
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = () => null;
+  });
+  await page.goto('/');
+  await expect(page.locator('#problem')).toContainText('hardware acceleration');
+  await expect(page.locator('#loading')).toBeHidden();
+});
+
 test('the jet goes where the mouse, the keys and a finger point', async ({ page }) => {
   await openGame(page);
   await page.click('#play');

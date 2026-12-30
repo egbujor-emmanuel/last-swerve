@@ -317,6 +317,7 @@ function expose(game: Game, stage: Stage, input: Input, sound: Sound): void {
 try {
   start();
 } catch (error) {
+  document.body.dataset.mode = 'failed';
   const problem = find('problem');
   problem.hidden = false;
   problem.textContent =

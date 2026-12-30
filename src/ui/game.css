@@ -37,6 +37,21 @@ canvas.view {
   pointer-events: none;
 }
 
+/* ---- loading ---- */
+
+/* The rock and clouds take a few seconds to prepare, and an empty screen looks broken */
+#loading {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--storm);
+  font-size: 25px;
+}
+
+body:not([data-mode='loading']) #loading {
+  display: none;
+}
+
 /* ---- title ---- */
 
 #title {

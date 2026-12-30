@@ -1,7 +1,11 @@
 // Pictures of the ending of one level. Usage: node scripts/ending.mjs <folder> [level] [width] [height]
 import { openGame } from './browser.mjs';
 const [, , out, level = '1', width = 1366, height = 768] = process.argv;
-const { page, problems, close } = await openGame({ width: +width, height: +height });
+const { page, problems, close } = await openGame({
+  width: +width,
+  height: +height,
+  allLevels: true,
+});
 const shot = (name) =>
   page.screenshot({ path: `${out}/E${level}-${name}.jpg`, type: 'jpeg', quality: 88 });
 await page.click(`#levels label:nth-of-type(${level})`);

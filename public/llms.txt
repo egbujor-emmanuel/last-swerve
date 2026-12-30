@@ -1,8 +1,8 @@
 # Last Swerve
 
-> A browser game for an event booth, in three levels that the player chooses from. In the first there are no guns: get in line behind an enemy ship, and swerve so that the missile chasing you hits it. The second is a dogfight above the clouds, with guns, through nets of missiles. In the third the player stops time to step out of the way, and turns a flagship's missiles on its own engines. A flight takes about a minute.
+> A browser game for an event booth, in three levels, each opened by winning the one before. In the first there are no guns: get in line behind an enemy ship, and swerve so that the missile chasing you hits it. The second is a dogfight above the clouds, with guns, through nets of missiles. In the third the player stops time to step out of the way, and turns a flagship's missiles on its own engines. A flight takes about a minute.
 
-- [Play](index.html): press Fly, then steer with a mouse, a finger, the arrow keys or a gamepad. F2 opens the booth controls.
+- [Play](index.html): press Fly, then steer with a mouse, a finger, the arrow keys or a gamepad. F2 opens the booth controls, where staff can open every level at once.
 - [Big screen](board.html): today's list for a second monitor. It updates from the game in another window on the same computer, with no internet.
 - [Kept picture](moment.html): the page a winner opens from the code on the screen. Everything it shows is in the link.
 

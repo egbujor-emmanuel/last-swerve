@@ -6,7 +6,6 @@ import { LEVELS } from '../core/levels';
 import { NAME_LENGTH, cleanName, isFriendlyName } from '../core/names';
 import { LIGHTS } from '../core/run';
 import { LIST_LENGTH, compareScores, placeToday, scoresOfDay, type Score } from '../core/scores';
-import type { SkillReport } from '../core/skill';
 import type { RunResult } from '../game/game';
 import type { Device } from '../game/input';
 import { find, make, ordinal } from './dom';
@@ -15,7 +14,7 @@ export type ScreenName = 'title' | 'naming' | 'result';
 const SCREENS: readonly ScreenName[] = ['title', 'naming', 'result'];
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const TITLE_LIST = 5;
-const NAME_HELP = `Up to ${NAME_LENGTH} letters. It goes on the big screen for today.`;
+const NAME_HELP = `Up to ${NAME_LENGTH} letters. It goes on today’s list with your time.`;
 
 export const calm = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -24,10 +23,13 @@ export class Screens {
   private readonly help = find('name-help');
   private readonly letters = find('letters');
   private onNamed: (name: string) => void = () => {};
+  /** The box still holds the name from last time, so the first letter starts a new one. */
+  private untouched = false;
 
   constructor(private readonly key: () => void) {
     this.input.maxLength = NAME_LENGTH * 2;
     this.input.addEventListener('input', () => {
+      this.untouched = false;
       const clean = cleanName(this.input.value);
       if (clean !== this.input.value) this.input.value = clean;
       this.tell(NAME_HELP, false);
@@ -71,9 +73,18 @@ export class Screens {
     );
   }
 
-  showLevel(level: number): void {
-    const choices = find('levels').querySelectorAll('input');
-    choices.forEach((choice, i) => (choice.checked = i === level));
+  /** Levels past `reach` stay shut, and say what opens them. */
+  showLevel(level: number, reach: number): void {
+    find('levels')
+      .querySelectorAll('label')
+      .forEach((label, i) => {
+        const choice = label.querySelector('input')!;
+        const shut = i > reach;
+        choice.checked = i === level;
+        choice.disabled = shut;
+        label.classList.toggle('shut', shut);
+        label.querySelector('span')!.textContent = shut ? `Win level ${i} first` : LEVELS[i]!.name;
+      });
     find('pitch').textContent = LEVELS[level]!.pitch;
     find('leaders-title').textContent = `Today’s best, level ${level + 1}`;
   }
@@ -96,26 +107,33 @@ export class Screens {
 
   // ---- name
 
+  /** Asked after every flight, won or lost. `known` is the name this player gave last time. */
   askName(
-    result: RunResult,
-    level: number,
+    score: Score,
     place: number,
     device: Device,
+    known: string,
     done: (name: string) => void,
   ): void {
     const pad = device === 'pad';
     const touch = pad || device === 'touch';
-    find('naming-title').textContent = result.won
-      ? LEVELS[level]!.whose
-      : `${result.lights} of ${LIGHTS} is ${ordinal(place)} today. Put your name on it.`;
-    this.input.value = '';
+    find('naming-title').textContent = question(score, place);
+    this.input.value = known;
+    this.untouched = known !== '';
+    this.onTyped(known);
     this.input.inputMode = touch ? 'none' : 'text';
     this.letters.hidden = !touch;
     this.tell(NAME_HELP, false);
     this.onNamed = done;
     this.show('naming');
-    const first = pad ? this.letters.querySelector('button') : null;
-    (first ?? this.input).focus({ preventScroll: true });
+    const first = pad
+      ? known
+        ? find('put-up')
+        : this.letters.querySelector('button')
+      : this.input;
+    first?.focus({ preventScroll: true });
+    // the name from last time is one press away, and typing replaces it
+    if (first === this.input) this.input.select();
   }
 
   get typed(): string {
@@ -142,7 +160,7 @@ export class Screens {
       const button = make('button', label, wide ? 'wide' : '');
       button.type = 'button';
       button.addEventListener('click', () => {
-        this.input.value = cleanName(change(this.input.value));
+        this.input.value = cleanName(change(this.untouched ? '' : this.input.value));
         this.input.dispatchEvent(new Event('input'));
         this.key();
       });
@@ -162,13 +180,14 @@ export class Screens {
     score: Score,
     scores: readonly Score[],
     publicUrl: string | null,
+    reach: number,
   ): void {
-    const { won, skill } = result;
+    const { won } = result;
     document.body.classList.toggle('reached', won);
     find('headline').textContent = headline(result, score.level, placeToday(scores, score));
-    find('next').textContent = nextTarget(score, scores);
+    find('next').textContent = nextTarget(score, scores, reach);
     this.countUp(result);
-    this.showSkill(skill);
+    this.showSkill(result);
     this.showMoments(result, score);
     find('keep').hidden = !won;
     if (won) this.showCode(score, publicUrl);
@@ -199,8 +218,10 @@ export class Screens {
     });
   }
 
-  private showSkill({ reactionMs, closest, accuracy }: SkillReport): void {
+  private showSkill({ won, lights, seconds, skill }: RunResult): void {
+    const { reactionMs, closest, accuracy } = skill;
     const lines: [string, string][] = [];
+    if (!won && lights) lines.push(['Your time', `${seconds.toFixed(2)} s`]);
     if (reactionMs !== null) lines.push(['Fastest swerve', `${(reactionMs / 1000).toFixed(2)} s`]);
     if (accuracy !== null) lines.push(['Shots on target', `${Math.round(accuracy * 100)}%`]);
     if (closest !== null) lines.push(['Closest missile', `${closest.toFixed(1)} m`]);
@@ -234,8 +255,18 @@ export class Screens {
   }
 }
 
-export const describe = (score: Score): string =>
-  score.lights === LIGHTS ? `${score.seconds.toFixed(2)} s` : `${score.lights} of ${LIGHTS}`;
+/** A win is its time. A loss is how far it got, and the time it took to get there. */
+export function describe({ lights, seconds }: Score): string {
+  const time = `${seconds.toFixed(2)} s`;
+  if (lights === LIGHTS) return time;
+  return lights ? `${lights} of ${LIGHTS} in ${time}` : `0 of ${LIGHTS}`;
+}
+
+function question(score: Score, place: number): string {
+  if (score.lights === LIGHTS) return LEVELS[score.level]!.whose;
+  if (score.lights === 0) return 'They got you first. Who was flying?';
+  return `${describe(score)} is ${ordinal(place)} today. Put your name on it.`;
+}
 
 function headline({ won, lights }: RunResult, level: number, place: number): string {
   if (won) return `${ordinal(place)} today, at Cloud 9`;
@@ -245,10 +276,14 @@ function headline({ won, lights }: RunResult, level: number, place: number): str
 }
 
 /** One clear reason to press the button again. */
-function nextTarget(score: Score, scores: readonly Score[]): string {
+function nextTarget(score: Score, scores: readonly Score[], reach: number): string {
   const ahead = scoresOfDay(scores, score.at, score.level)
     .filter((other) => other.id !== score.id && compareScores(other, score) < 0)
     .at(-1);
-  if (!ahead) return score.lights ? 'Nobody has done better today.' : LEVELS[score.level]!.tip;
-  return `${ahead.name} is next, with ${describe(ahead)}.`;
+  if (!score.lights) return LEVELS[score.level]!.tip;
+  const target = ahead
+    ? `${ahead.name} is next, with ${describe(ahead)}.`
+    : 'Nobody has done better today.';
+  const locked = score.level === reach && reach < LEVELS.length - 1;
+  return locked ? `${target} Win this level to open level ${reach + 2}.` : target;
 }

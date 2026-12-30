@@ -40,7 +40,7 @@ const MOMENTS = {
   ],
 };
 const key = `${level}.${leg}`;
-const film = await openRecorder({ width: 1100, height: 619 });
+const film = await openRecorder({ width: 1100, height: 619, allLevels: true });
 const shot = (name) =>
   film.page.screenshot({ path: `${out}/L${key}-${name}.jpg`, type: 'jpeg', quality: 80 });
 await film.click(`#levels label:nth-of-type(${level})`, 0.1);

@@ -13,6 +13,7 @@ const CONFIRM_MS = 4000;
 const IDLE_CLOSE_MS = 45_000;
 const IDLE_CHECK_MS = 1000;
 const MUTED = 'last-swerve.muted';
+const ALL_LEVELS = 'last-swerve.all-levels';
 
 interface ScreenDetails {
   readonly screens: readonly (Screen & { availLeft: number; availTop: number })[];
@@ -56,6 +57,8 @@ export class Staff {
   private readonly note = find('staff-note');
   /** Told when the controls open and close, so the game can stand still meanwhile. */
   onChange: (open: boolean) => void = () => {};
+  /** Told when the levels are opened for everyone, or go back to being won one by one. */
+  onLevels: () => void = () => {};
 
   /** `lastUsed` says when anybody last touched a mouse, key, screen or gamepad. */
   constructor(
@@ -75,10 +78,16 @@ export class Staff {
     find('full-screen').addEventListener('click', () => void this.toggleFullScreen());
     find('export').addEventListener('click', () => this.saveScores());
     this.setUpMute();
+    this.setUpLevels();
     this.setUpClear();
     store.watchScores(() => this.showList());
     this.dialog.addEventListener('close', () => this.onChange(false));
     setInterval(() => this.closeWhenIdle(), IDLE_CHECK_MS);
+  }
+
+  /** Every level is open to everyone, for a demonstration or a short visit. */
+  get allLevels(): boolean {
+    return localStorage.getItem(ALL_LEVELS) === '1';
   }
 
   get isOpen(): boolean {
@@ -190,6 +199,20 @@ export class Staff {
       const muted = button.getAttribute('aria-pressed') !== 'true';
       localStorage.setItem(MUTED, muted ? '1' : '0');
       apply(muted);
+    });
+  }
+
+  private setUpLevels(): void {
+    const button = find('all-levels');
+    const show = () => {
+      button.textContent = this.allLevels ? 'All levels are open' : 'Levels open one by one';
+      button.setAttribute('aria-pressed', String(this.allLevels));
+    };
+    show();
+    button.addEventListener('click', () => {
+      localStorage.setItem(ALL_LEVELS, this.allLevels ? '0' : '1');
+      show();
+      this.onLevels();
     });
   }
 

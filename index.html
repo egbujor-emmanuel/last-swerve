@@ -41,12 +41,13 @@
               <legend class="unseen">Level</legend>
             </fieldset>
             <button id="play" class="go" type="submit">Fly</button>
+            <button id="new-player" class="plain" type="button" hidden>New player</button>
           </form>
         </div>
         <aside class="leaders" aria-labelledby="leaders-title">
           <h2 id="leaders-title">Today’s best</h2>
           <ol id="leaders"></ol>
-          <p id="leaders-empty">Nobody has flown yet today. Set the time to beat.</p>
+          <p id="leaders-empty">Nobody has flown this level today. Set the time to beat.</p>
         </aside>
       </section>
 
@@ -74,7 +75,7 @@
             spellcheck="false"
             aria-describedby="name-help"
           />
-          <button class="go" type="submit">Put it up</button>
+          <button id="put-up" class="go" type="submit">Put it up</button>
         </form>
         <p id="name-help" role="status"></p>
         <div id="letters" class="letters" hidden></div>
@@ -109,6 +110,9 @@
         <button id="open-board" class="plain" type="button">Open the big screen</button>
         <button id="full-screen" class="plain" type="button">Full screen</button>
         <button id="mute" class="plain" type="button" aria-pressed="false">Sound is on</button>
+        <button id="all-levels" class="plain" type="button" aria-pressed="false">
+          Levels open one by one
+        </button>
         <button id="export" class="plain" type="button">Save scores as a spreadsheet</button>
         <button id="clear-day" class="plain" type="button">Clear today’s list</button>
       </div>

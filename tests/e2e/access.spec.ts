@@ -8,7 +8,7 @@ const faults = async (page: Page) =>
   );
 
 test('the start of every level passes the automatic accessibility check', async ({ page }) => {
-  await openGame(page);
+  await openGame(page, { allLevels: true });
   for (const level of [2, 3] as const) {
     await page.click(`#levels label:nth-of-type(${level})`);
     await page.waitForTimeout(500);

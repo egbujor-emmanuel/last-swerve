@@ -5,7 +5,11 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { openGame } from './browser.mjs';
 
 const players = Number(process.argv[2] ?? 12);
-const { page, problems, context, close } = await openGame({ width: 1280, height: 720 });
+const { page, problems, context, close } = await openGame({
+  width: 1280,
+  height: 720,
+  allLevels: true,
+});
 const devtools = await context.newCDPSession(page);
 const memory = async () => {
   await devtools.send('HeapProfiler.collectGarbage');

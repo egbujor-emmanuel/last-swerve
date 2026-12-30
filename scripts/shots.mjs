@@ -41,9 +41,7 @@ await page.evaluate(() => {
   game.autopilot = null;
   game.run.lights = 7;
   game.run.lastHitAt = 48;
-  game.run.jets = 1;
-  game.run.shield = 0;
-  game.run.y = 1;
+  Object.assign(game.run, { jets: 0, state: 'crashed', crashedFor: 0 });
 });
 await page.waitForSelector('#naming:not([hidden])', { timeout: 20000 });
 await page.keyboard.type('Bo');

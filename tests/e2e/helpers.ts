@@ -31,12 +31,15 @@ declare global {
   }
 }
 
-export async function openGame(page: Page): Promise<string[]> {
+/** `allLevels` is the switch in the booth controls that opens every level to everyone. */
+export async function openGame(page: Page, { allLevels = false } = {}): Promise<string[]> {
   const problems: string[] = [];
   page.on('pageerror', (error) => problems.push(error.message));
   page.on('console', (message) => {
     if (message.type() === 'error') problems.push(message.text());
   });
+  if (allLevels)
+    await page.addInitScript(() => localStorage.setItem('last-swerve.all-levels', '1'));
   await page.goto('/#watch');
   await expect(page.locator('#title')).toBeVisible();
   return problems;

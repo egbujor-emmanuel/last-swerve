@@ -1,6 +1,6 @@
 /**
  * The three levels. Each is a whole game of its own, with nine lights, its own thing to do and
- * its own ending. The player chooses one before flying.
+ * its own ending. Winning one opens the next.
  */
 import { CLOUD9_GAMES, CLOUD9_STORY, JETBRAINS_STORY, type Moment } from './moments';
 

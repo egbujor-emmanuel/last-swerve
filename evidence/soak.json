@@ -1,6 +1,6 @@
 {
  "players": 6,
- "heapGrowthMB": 0.4,
+ "heapGrowthMB": 0.3,
  "problems": [],
  "log": [
   {
@@ -35,7 +35,7 @@
    "level": 1,
    "wins": false,
    "frameMs": 16.7,
-   "heapMB": 7.3,
+   "heapMB": 7.4,
    "geometries": 88,
    "textures": 11
   },

@@ -50,6 +50,7 @@ Words are left aligned. No cards: words sit on the scene, over a shade that fade
 
 - The picture is always live. No screen hides it completely.
 - One main button per screen, and one button in flight. Its right edge is cut like a swept wing.
+- A level that is still shut says what opens it, over a broken line. It is never only greyed out.
 - Motion answers something the player did: a light fills, a row overtakes, a number lands. Nothing loops for show.
 - `prefers-reduced-motion` turns off camera shake, blur and flashes, and rows change place at once.
 - Text is at least 4.5:1 against what is behind it, checked on real frames.

@@ -78,6 +78,7 @@ canvas.view {
 .levels label {
   position: relative;
   display: grid;
+  align-content: start;
   min-width: 128px;
   padding: 8px 0 9px;
   border-bottom: 4px solid rgb(243 239 233 / 32%);
@@ -100,6 +101,25 @@ canvas.view {
   color: var(--cloud);
 }
 
+/* Shut until the one before it is won. The words say so, and the broken line repeats it. */
+.levels .shut {
+  border-bottom-style: dashed;
+  cursor: default;
+}
+
+.levels .shut:hover {
+  border-color: rgb(243 239 233 / 32%);
+  color: var(--mist);
+}
+
+.levels .shut input {
+  cursor: default;
+}
+
+#new-player {
+  margin-left: 14px;
+}
+
 .levels label:has(:focus-visible) {
   outline: 3px solid var(--cloud);
   outline-offset: 4px;
@@ -115,7 +135,7 @@ canvas.view {
 
 .leaders {
   grid-area: 1 / 2 / 3 / 3;
-  width: 270px;
+  width: 340px;
 }
 
 .leaders h2 {

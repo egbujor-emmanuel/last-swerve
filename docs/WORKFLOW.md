@@ -62,3 +62,12 @@ Written as it happened. Each line says which tool did the work.
   easier than level 1, so it was made harder. The stand-in now wins 60%, 53% and 40% of its flights.
 - The pictures showed the rest. The moon stood behind the enemy jets and hid them, the player's own jet covered what it was
   shooting at, and broken rock hid the flagship. The moon moved, the camera went up, and the rock now flies out to the sides.
+
+### Played a fourth time: levels are earned
+
+- Two things came back from playing it. A player should not reach a level without winning the one before, and a flight that
+  fails should end with a name and a time too, not only "5 of 9".
+- Levels 2 and 3 are now shut until they are won, and say what opens them. A booth has many players, so this belongs to one
+  of them: **New player**, or a minute with nobody touching anything, shuts them again. Staff can open all three with F2.
+- The name is asked for after every flight, and the same player only has to confirm it. That made a new fault possible: a key held down to fire
+  would have confirmed it the moment the jet was lost. A key that is only repeating is now ignored there, with a test.

@@ -8,6 +8,7 @@ export async function openGame({
   page: path = '#watch',
   clock = null,
   day = null,
+  allLevels = false,
   ...context
 } = {}) {
   const server = await preview({ preview: { port: 0, host: '127.0.0.1' }, logLevel: 'error' });
@@ -39,6 +40,7 @@ export async function openGame({
   // a film moves time itself, and can choose the day, which chooses the canyon
   if (day) await ctx.clock.setFixedTime(new Date(day));
   if (clock) await ctx.addInitScript({ path: clock });
+  if (allLevels) await ctx.addInitScript(() => localStorage.setItem('last-swerve.all-levels', '1'));
   const page = await ctx.newPage();
   listen(page);
   await page.goto(base + path);

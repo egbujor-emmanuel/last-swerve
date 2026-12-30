@@ -17,8 +17,9 @@ export async function openRecorder({
   sharpness = 1,
   file = null,
   day = null,
+  allLevels = false,
 } = {}) {
-  const opened = await openGame({ width, height, clock: CLOCK, day });
+  const opened = await openGame({ width, height, clock: CLOCK, day, allLevels });
   const { page } = opened;
   const ms = 1000 / fps;
   let encoder = null;

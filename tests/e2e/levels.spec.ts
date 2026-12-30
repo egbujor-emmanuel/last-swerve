@@ -32,7 +32,7 @@ test('a win offers the next level, and that is the one that starts', async ({ pa
 test('a loss flies the same level again, and the list of levels is one press away', async ({
   page,
 }) => {
-  await openGame(page);
+  await openGame(page, { allLevels: true });
   await startLevel(page, 3);
   await flyAndName(page, 'Bo', 4, 30);
   await expect(page.locator('#onward')).toBeHidden();
@@ -45,7 +45,7 @@ test('a loss flies the same level again, and the list of levels is one press awa
 });
 
 test('the arrow keys choose a level and Enter flies it', async ({ page }) => {
-  await openGame(page);
+  await openGame(page, { allLevels: true });
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('#levels input:checked')).toHaveValue('1');
   await expect(page.locator('#pitch')).toContainText('Now you have guns');
@@ -57,7 +57,7 @@ test('the arrow keys choose a level and Enter flies it', async ({ page }) => {
 });
 
 test('level 2: holding the mouse button fires, and letting go stops', async ({ page }) => {
-  await openGame(page);
+  await openGame(page, { allLevels: true });
   await startLevel(page, 2);
   const shots = () =>
     page.evaluate(
@@ -74,7 +74,7 @@ test('level 2: holding the mouse button fires, and letting go stops', async ({ p
 
 test('level 2: a whole swarm is shot down through nets of missiles', async ({ page }) => {
   test.setTimeout(200_000);
-  const problems = await openGame(page);
+  const problems = await openGame(page, { allLevels: true });
   await startLevel(page, 2);
   await autopilot(page);
   await expect
@@ -88,7 +88,7 @@ test('level 2: a whole swarm is shot down through nets of missiles', async ({ pa
 test('level 3: a gate stands across the river until the missile breaks its lock', async ({
   page,
 }) => {
-  const problems = await openGame(page);
+  const problems = await openGame(page, { allLevels: true });
   await startLevel(page, 3);
   await autopilot(page);
   await expect.poll(() => shows(page, 'gate'), { timeout: 15_000 }).toBe(true);
@@ -99,7 +99,7 @@ test('level 3: a gate stands across the river until the missile breaks its lock'
 });
 
 test('level 3: a click stops time, and there are three of them', async ({ page }) => {
-  await openGame(page);
+  await openGame(page, { allLevels: true });
   await startLevel(page, 3);
   const stops = () => page.evaluate(() => window.lastSwerve.game.run.stops);
   const stopped = () => page.evaluate(() => window.lastSwerve.game.run.stopped);
@@ -118,7 +118,7 @@ test('level 3: the flagship loses its engines one by one, and then Cloud 9 opens
   page,
 }) => {
   test.setTimeout(150_000);
-  const problems = await openGame(page);
+  const problems = await openGame(page, { allLevels: true });
   await startLevel(page, 3);
   await page.evaluate(() => {
     const { run } = window.lastSwerve.game;
@@ -139,7 +139,7 @@ test('the big screen follows the level that is flown, and shows its list', async
   page,
   context,
 }) => {
-  await openGame(page);
+  await openGame(page, { allLevels: true });
   const board = await context.newPage();
   await board.goto('/board.html');
   await page.bringToFront();
@@ -154,7 +154,7 @@ test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
   test('the button for stopping time is on the screen in level 3 only', async ({ page }) => {
-    await openGame(page);
+    await openGame(page, { allLevels: true });
     await expect(page.locator('#play')).toBeInViewport({ ratio: 1 });
     await page.tap('#levels label:nth-of-type(3)');
     await expect(page.locator('#play')).toBeInViewport({ ratio: 1 });

@@ -1,7 +1,8 @@
 # Last Swerve
 
 A booth game for Cloud9 x JetBrains: Sky's The Limit 2026, Category 3 (Event Mini Game).
-Three levels, chosen on the start screen. Each has nine lights, and the ninth opens Cloud 9.
+Three levels. Winning one opens the next for that player, and staff can open them all with F2.
+Every flight, won or lost, ends with a name and a time. Each level has nine lights, and the ninth opens Cloud 9.
 
 1. The canyon: no guns. Line up with a ship, let the missile chase you, swerve, and it hits them.
    This is the version that was approved first, and it must stay as it is.

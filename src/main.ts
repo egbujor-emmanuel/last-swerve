@@ -4,7 +4,15 @@ import { keepsakeOf } from './core/keepsake';
 import { LEVELS } from './core/levels';
 import { NO_NAME } from './core/names';
 import { Pilot } from './core/pilot';
-import { LIST_LENGTH, canyonOfTheDay, dayOf, placeToday, type Score } from './core/scores';
+import {
+  LAST_LEVEL,
+  NEW_PLAYER,
+  afterFlight,
+  isNewPlayer,
+  readPlayer,
+  type Player,
+} from './core/player';
+import { canyonOfTheDay, dayOf, placeToday, type Score } from './core/scores';
 import { ScoreStore, type LiveRun } from './core/store';
 import { Game, type Mode, type RunResult } from './game/game';
 import { Input, type Aim } from './game/input';
@@ -20,8 +28,9 @@ import { Staff } from './ui/staff';
 /** A player who walks away must not leave the booth stuck. */
 const NAME_IDLE_MS = 30_000;
 const RESULT_IDLE_MS = 25_000;
-/** The next player starts with level one, whatever the last one was looking at. */
-const LEVEL_IDLE_MS = 40_000;
+/** Untouched this long, whoever comes next is somebody new, and starts with level one. */
+const PLAYER_GONE_MS = 60_000;
+const PLAYER = 'last-swerve.player';
 
 function publicUrl(): string | null {
   const configured = import.meta.env.VITE_PUBLIC_URL as string | undefined;
@@ -42,11 +51,19 @@ function start(): void {
   let finished: RunResult | null = null;
   /** The level chosen on the start screen, or the one being flown. */
   let level = 0;
+  /** Kept only in this window, so a reload does not take a level away. */
+  let player = readPlayer(sessionStorage.getItem(PLAYER));
   let live: LiveRun = { mode: 'waiting', level, lights: 0, jets: 0, seconds: 0 };
 
   const tellBoard = (run: LiveRun) => {
     live = run;
     store.sendLive(run);
+  };
+
+  const reach = () => (staff.allLevels ? LAST_LEVEL : player.reach);
+  const setPlayer = (next: Player) => {
+    player = next;
+    sessionStorage.setItem(PLAYER, JSON.stringify(next));
   };
 
   const onMode = (mode: Mode) => {
@@ -55,7 +72,8 @@ function start(): void {
     document.body.dataset.power = LEVELS[level]!.power;
     if (mode === 'title') {
       document.body.classList.remove('reached');
-      screens.showLevel(level);
+      screens.showLevel(level, reach());
+      find('new-player').hidden = isNewPlayer(player);
       screens.showLeaders(store.all(), Date.now(), level);
       screens.show('title');
       waiting = null;
@@ -63,14 +81,23 @@ function start(): void {
     } else if (mode === 'flying' || mode === 'ending') screens.show(null);
   };
 
-  const showResult = (name: string) => {
+  const showResult = (name: string, listed = true) => {
     if (!latest || !finished) return;
     latest = { ...latest, name };
     game.name = finished.won ? name : '';
-    store.add(latest);
-    screens.showResult(finished, latest, store.all(), publicUrl());
+    if (listed) store.add(latest);
+    screens.showResult(finished, latest, store.all(), publicUrl(), reach());
     waiting = 'result';
     input.lastUsed = performance.now();
+  };
+  const onNamed = (name: string) => {
+    setPlayer({ ...player, name });
+    showResult(name);
+  };
+  /** Nobody pressed the button, so whatever was typed goes up. An empty flight is not kept. */
+  const nameItself = () => {
+    const name = screens.typed;
+    showResult(name || NO_NAME, Boolean(name || latest?.lights));
   };
 
   const onFinish = (result: RunResult) => {
@@ -86,14 +113,9 @@ function start(): void {
     };
     tellBoard({ ...live, lights: result.lights, mode: 'ended' });
     input.lastUsed = performance.now();
-    const place = placeToday(store.all(), latest);
-    if (result.lights === 0 || place > LIST_LENGTH) {
-      screens.showResult(result, latest, store.all(), publicUrl());
-      waiting = 'result';
-      return;
-    }
+    setPlayer(afterFlight(player, level, result.won));
     waiting = 'name';
-    screens.askName(result, level, place, input.device, showResult);
+    screens.askName(latest, placeToday(store.all(), latest), input.device, player.name, onNamed);
   };
 
   const game = new Game(
@@ -131,7 +153,7 @@ function start(): void {
   };
   staff.onChange = holdStill;
   pause.onChange = holdStill;
-  pause.onLeave = () => game.showTitle();
+  pause.onLeave = () => game.showTitle(level);
 
   // a touch screen gets a button to pause with, everything else gets a key
   addEventListener('pointerdown', (event) =>
@@ -141,16 +163,27 @@ function start(): void {
   const play = (next = level) => {
     if (game.mode === 'flying' || game.mode === 'ending' || waiting === 'name' || staff.isOpen)
       return;
+    if (next > reach()) return;
     document.body.classList.remove('reached');
     waiting = null;
     game.play(canyonOfTheDay(Date.now()), next);
   };
   const choose = (next: number) => {
-    if (game.mode === 'title' && next !== level) game.showTitle(next);
+    if (game.mode === 'title' && next !== level && next <= reach()) game.showTitle(next);
   };
   const chooseBeside = (step: number) => {
-    choose((level + step + LEVELS.length) % LEVELS.length);
+    const open = reach() + 1;
+    choose((level + step + open) % open);
     find('levels').querySelector<HTMLInputElement>('input:checked')?.focus();
+  };
+
+  const startOver = () => {
+    setPlayer(NEW_PLAYER);
+    game.showTitle();
+  };
+  find('new-player').addEventListener('click', startOver);
+  staff.onLevels = () => {
+    if (game.mode === 'title') game.showTitle(Math.min(level, reach()));
   };
 
   find('launch').addEventListener('submit', (event) => {
@@ -163,7 +196,7 @@ function start(): void {
   // after a win the next level is already chosen
   find('choose').addEventListener('click', () => {
     waiting = null;
-    game.showTitle(finished?.won ? Math.min(level + 1, LEVELS.length - 1) : level);
+    game.showTitle(finished?.won ? Math.min(level + 1, LAST_LEVEL) : level);
   });
   // the finger that steers stays where it is, and another one presses this
   find('stop-time').addEventListener('pointerdown', (event) => {
@@ -185,20 +218,33 @@ function start(): void {
     const screen = openScreen();
     if (screen) moveFocus(screen, dx, dy);
     else if (game.mode === 'title' && dx) chooseBeside(dx);
+    else if (game.mode === 'title') {
+      const other = find('new-player');
+      const toOther = document.activeElement === find('play') && !other.hidden;
+      (toOther ? other : find('play')).focus();
+    }
   };
   input.onStart = (menu) => {
     if (staff.isOpen) return void pressFocused(find('staff'));
     if (game.mode === 'ending') return game.skipEnding();
     if (game.mode === 'flying' && !pause.isOn) return void (menu && pause.start());
     const screen = openScreen();
-    if (screen && pressFocused(screen)) return;
+    if (pressFocused(screen ?? find('title'))) return;
     play();
   };
   addEventListener('pointerdown', () => game.skipEnding());
+  // a key still held down from the flight must not press the buttons that come after it
+  addEventListener(
+    'keydown',
+    (event) => {
+      if (event.repeat && event.key === 'Enter' && game.mode !== 'flying') event.preventDefault();
+    },
+    true,
+  );
   addEventListener('keydown', (event) => {
     const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
     if (step && game.mode === 'title' && !staff.isOpen) return chooseBeside(step);
-    if (event.key !== 'Enter' && event.key !== ' ') return;
+    if (event.repeat || (event.key !== 'Enter' && event.key !== ' ')) return;
     game.skipEnding();
     if (document.activeElement === document.body) play();
   });
@@ -215,9 +261,11 @@ function start(): void {
   setInterval(() => {
     if (staff.isOpen) return;
     const idle = performance.now() - input.lastUsed;
-    if (game.mode === 'title' && level > 0 && idle > LEVEL_IDLE_MS) game.showTitle();
-    if (waiting === 'name' && idle > NAME_IDLE_MS) showResult(screens.typed || NO_NAME);
-    else if (waiting === 'result' && idle > RESULT_IDLE_MS) game.showTitle();
+    if (game.mode === 'title' && idle > PLAYER_GONE_MS && (level > 0 || !isNewPlayer(player)))
+      startOver();
+    if (waiting === 'name' && idle > NAME_IDLE_MS) nameItself();
+    else if (waiting === 'result' && idle > RESULT_IDLE_MS)
+      game.showTitle(Math.min(level, reach()));
   }, 500);
 
   keepUp(stage);

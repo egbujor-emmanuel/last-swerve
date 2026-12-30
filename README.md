@@ -31,11 +31,13 @@ npm run booth
 
 The game opens at http://localhost:4173. Then:
 
-1. Pick a level and press **Fly**. The jet goes where you point. These steps are for level 1.
+1. Press **Fly**. The jet goes where you point. You start on level 1, and winning it opens level 2.
 2. Get in line behind the ship ahead and stay there. A red ring closes around your jet.
 3. When you see **SWERVE**, move away. The missile misses you and hits the ship.
-4. Press **F2** and choose **Open the big screen**. Put that window on another monitor and it follows the game live.
-5. Turn off the Wi-Fi and reload both windows. Everything still works.
+4. Win or lose, put your name up. Your time goes on today's list.
+5. Press **F2** and choose **Open the big screen**. Put that window on another monitor and it follows the game live.
+6. To see levels 2 and 3 without winning first, press **F2** and choose **Levels open one by one**. It changes to **All levels are open**.
+7. Turn off the Wi-Fi and reload both windows. Everything still works.
 
 It plays with a mouse, a finger, the arrow keys or a gamepad. In levels 2 and 3 there is one button as well: the mouse
 button, **Enter**, or any main button on a gamepad. **Space** pauses.
@@ -48,8 +50,8 @@ button, **Enter**, or any main button on a gamepad. **Space** pauses.
 | How long is a winning flight? | Levels 1, 2 and 3 take 77, 62 and 57 seconds on average. The longest of 3,285 flights took 128 seconds | [fairness.json](evidence/fairness.json) |
 | Does it get harder? | Yes. That stand-in wins 60%, 53% and 40% of its flights on levels 1, 2 and 3 | [fairness.json](evidence/fairness.json) |
 | Does it slow down as players come and go? | No. 60 frames a second and steady memory through 6 players in a row | [soak.json](evidence/soak.json), on a laptop with Intel HD 4400 graphics, a chip from 2013 |
-| Do the rules do what they say? | 91 tests on the rules, scores and names | `npm test` |
-| Does the whole game work? | 44 tests that play the built game in a real browser | `npm run test:e2e` |
+| Do the rules do what they say? | 102 tests on the rules, scores and names | `npm test` |
+| Does the whole game work? | 53 tests that play the built game in a real browser | `npm run test:e2e` |
 
 `npm run claims` reads each number in this table again from its file and fails if one does not match.
 
@@ -71,13 +73,15 @@ button, **Enter**, or any main button on a gamepad. **Space** pauses.
 - **Everyone flies the same levels all day**, so your time and your friend's can be compared. Tomorrow brings a new one.
 - **It measures something players care about.** The result shows your fastest reaction in seconds and how close a missile
   came. Reactions under a tenth of a second are guesses, the same limit athletics uses for a false start, so they do not count.
+- **Levels are earned.** Win one and the next one opens, until the next player steps up.
 - **There is always one name just above yours.** The result says whose it is and what you need to beat it.
 
 ## At the booth
 
 - One ordinary laptop, a mouse and a second monitor. No server, no account, no internet.
-- If a player walks away in the middle, the game goes back to the start by itself.
-- **F2** opens the booth controls: big screen, full screen, sound, remove a name, save the scores as a spreadsheet.
+- If a player walks away in the middle, the game goes back to the start by itself. **New player** does it at once: level 1, no name.
+- Every flight is kept with a name and a time, the ones that failed too.
+- **F2** opens the booth controls: big screen, full screen, sound, open every level, remove a name, save the scores as a spreadsheet.
 - Swear words are refused before they reach the big screen, spaced-out ones too.
 - Winners keep a picture. When the game is hosted on a website, they scan a code and their own phone draws it.
 - Names and scores stay on that computer. Nothing about a player is sent anywhere.

@@ -41,7 +41,8 @@ export class SkillMeter {
     this.closest = this.closest === null ? distance : Math.min(this.closest, distance);
   }
 
-  crash(): void {
+  /** The jet was lost or the game was paused, so this swerve has no honest reaction time. */
+  forget(): void {
     this.locked = null;
   }
 

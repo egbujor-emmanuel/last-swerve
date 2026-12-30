@@ -12,6 +12,11 @@ test('every screen passes the automatic accessibility check', async ({ page, con
   await page.waitForTimeout(500);
   expect(await faults(page)).toEqual([]);
   await page.click('#play');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#paused')).toBeVisible();
+  expect(await faults(page)).toEqual([]);
+  await page.click('#carry-on');
+  await expect(page.locator('#paused-count')).toBeHidden();
   await flyAndName(page, 'Ada', 7, 50);
   await page.waitForTimeout(1200);
   expect(await faults(page)).toEqual([]);

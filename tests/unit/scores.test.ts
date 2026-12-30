@@ -147,7 +147,7 @@ describe('skill', () => {
     meter.lock(1000, 0, 50);
     meter.point(1040, 40, 50);
     meter.lock(2000, 0, 50);
-    meter.crash();
+    meter.forget();
     meter.point(2300, 40, 50);
     expect(meter.report()).toEqual({ reactionMs: null, typicalMs: null, closest: null });
   });

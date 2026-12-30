@@ -27,6 +27,8 @@ function offline(): Plugin {
 
 export default defineConfig({
   base: './',
+  // three separate pages: an address that does not exist is an error, not the game
+  appType: 'mpa',
   plugins: [offline()],
   build: {
     target: 'es2022',

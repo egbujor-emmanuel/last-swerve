@@ -18,6 +18,8 @@ const STEP_AT = 0.6;
 const STEP_AGAIN_MS = 230;
 /** The cross on a standard gamepad: up, down, left, right. */
 const CROSS = [12, 13, 14, 15] as const;
+/** Select and Start on a standard gamepad. */
+const MENU = [8, 9] as const;
 
 const LEFT = new Set(['ArrowLeft', 'KeyA']);
 const RIGHT = new Set(['ArrowRight', 'KeyD']);
@@ -61,7 +63,8 @@ export class Input {
   device: Device = 'pointer';
   /** When the player last did anything, for the booth's own reset. */
   lastUsed = performance.now();
-  onStart: () => void = () => {};
+  /** A gamepad button was pressed. `menu` is true for Start and Select. */
+  onStart: (menu: boolean) => void = () => {};
   /** The gamepad asks for the next button in this direction. */
   onStep: (dx: number, dy: number) => void = () => {};
   private readonly held = new Set<string>();
@@ -163,7 +166,7 @@ export class Input {
     const down = pad.buttons.some(
       (button, i) => button.pressed && !(CROSS as readonly number[]).includes(i),
     );
-    if (down && !this.padButton) this.onStart();
+    if (down && !this.padButton) this.onStart(MENU.some((i) => pad.buttons[i]?.pressed));
     this.padButton = down;
   }
 

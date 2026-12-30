@@ -99,6 +99,95 @@ canvas.view {
   color: var(--mist);
 }
 
+/* ---- pause ---- */
+
+.held[data-mode='flying'] {
+  cursor: auto;
+}
+
+#paused {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+#paused::before {
+  background: rgb(22 33 43 / 82%);
+}
+
+#paused h1 {
+  font-size: 43px;
+}
+
+#paused .go {
+  margin: 14px 0 4px;
+}
+
+#paused-count {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  font-size: 96px;
+  font-weight: 700;
+  text-shadow: 0 0 24px rgb(22 33 43 / 90%);
+}
+
+/* Under the clock. A mouse steers the jet, so it cannot also press a button: keys pause. */
+#pause-hint {
+  display: none;
+  position: fixed;
+  top: 58px;
+  right: 24px;
+  margin: 0;
+  font-size: 17px;
+  text-shadow: 0 0 6px rgb(5 7 11 / 90%);
+  pointer-events: none;
+}
+
+[data-mode='flying']:not(.held, .touch) #pause-hint {
+  display: block;
+}
+
+/* A finger can lift off and press */
+#pause {
+  display: none;
+  position: fixed;
+  top: 60px;
+  right: 16px;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 2px solid rgb(243 239 233 / 70%);
+  border-radius: 50%;
+  background: rgb(22 33 43 / 60%);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#pause::before {
+  content: '';
+  display: block;
+  width: 18px;
+  height: 22px;
+  margin: auto;
+  border: solid var(--cloud);
+  border-width: 0 6px;
+}
+
+#pause:hover {
+  border-color: var(--cloud);
+  background: var(--storm);
+}
+
+[data-mode='flying'].touch:not(.held) #pause {
+  display: block;
+}
+
 /* ---- name ---- */
 
 #naming {

@@ -175,10 +175,12 @@ export class Game {
     return this.paused;
   }
 
-  /** While the booth controls are open the run stands still, silent, and nothing is lost. */
+  /** Paused, or behind the booth controls, the run stands still, silent, and nothing is lost. */
   pause(paused: boolean): void {
     if (paused === this.paused) return;
     this.paused = paused;
+    // time to think is not a reaction, so a swerve that was waited for is never measured
+    if (paused) this.skill.forget();
     this.sound.hold(paused);
   }
 
@@ -282,7 +284,7 @@ export class Game {
         this.events.onProgress(run);
         break;
       case 'crash':
-        this.skill.crash();
+        this.skill.forget();
         hud.say(run.jets ? (CRASH_WORDS[event.cause] ?? 'You hit the rock') : '', 1.35);
         this.events.onProgress(run);
         break;

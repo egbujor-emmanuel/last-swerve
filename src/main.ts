@@ -12,6 +12,7 @@ import { Stage } from './game/stage';
 import { PICTURE, download, drawPicture, toBlob } from './share/picture';
 import { find } from './ui/dom';
 import { moveFocus, pressFocused } from './ui/focus';
+import { Pause } from './ui/pause';
 import { Screens } from './ui/screens';
 import { Staff } from './ui/staff';
 
@@ -100,13 +101,27 @@ function start(): void {
     localStorage,
   );
 
-  // the run stands still behind the booth controls, and the jet goes back where it was pointed
+  const pause = new Pause(
+    () => game.mode === 'flying' && !staff.isOpen,
+    () => input.lastUsed,
+  );
+  // the run stands still behind either screen, and the jet goes back where it was pointed
   let aim: Aim | null = null;
-  staff.onChange = (open) => {
-    game.pause(open);
-    if (open) aim = input.snapshot();
-    else if (aim) input.restore(aim);
+  const holdStill = () => {
+    const held = staff.isOpen || pause.isOn;
+    if (held === game.isPaused) return;
+    game.pause(held);
+    if (held) aim = input.snapshot();
+    else if (aim && input.lastUsed <= pause.handsOff) input.restore(aim);
   };
+  staff.onChange = holdStill;
+  pause.onChange = holdStill;
+  pause.onLeave = () => game.showTitle();
+
+  // a touch screen gets a button to pause with, everything else gets a key
+  addEventListener('pointerdown', (event) =>
+    document.body.classList.toggle('touch', event.pointerType === 'touch'),
+  );
 
   const play = () => {
     if (game.mode === 'flying' || game.mode === 'ending' || waiting === 'name' || staff.isOpen)
@@ -119,22 +134,25 @@ function start(): void {
   find('play').addEventListener('click', play);
   find('again').addEventListener('click', play);
   // a gamepad flies the jet, and between runs and in the booth controls it moves around the buttons
-  const menu = () =>
+  const openScreen = () =>
     staff.isOpen
       ? find('staff')
-      : waiting === 'name'
-        ? find('naming')
-        : waiting
-          ? find('result')
-          : null;
+      : pause.isOn
+        ? find('paused')
+        : waiting === 'name'
+          ? find('naming')
+          : waiting
+            ? find('result')
+            : null;
   input.onStep = (dx, dy) => {
-    const screen = menu();
+    const screen = openScreen();
     if (screen) moveFocus(screen, dx, dy);
   };
-  input.onStart = () => {
+  input.onStart = (menu) => {
     if (staff.isOpen) return void pressFocused(find('staff'));
     if (game.mode === 'ending') return game.skipEnding();
-    const screen = menu();
+    if (game.mode === 'flying' && !pause.isOn) return void (menu && pause.start());
+    const screen = openScreen();
     if (screen && pressFocused(screen)) return;
     play();
   };

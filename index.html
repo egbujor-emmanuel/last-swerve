@@ -48,6 +48,17 @@
         </aside>
       </section>
 
+      <p id="pause-hint">Space to pause</p>
+      <button id="pause" type="button" aria-label="Pause"></button>
+
+      <section id="paused" class="screen" aria-labelledby="paused-title" hidden>
+        <h1 id="paused-title">Paused</h1>
+        <p>The missile waits too.</p>
+        <button id="carry-on" class="go" type="button">Carry on</button>
+        <button id="leave" class="plain" type="button">Back to the start</button>
+      </section>
+      <p id="paused-count" class="number" role="status" hidden></p>
+
       <section id="naming" class="screen" hidden>
         <h1 id="naming-title"></h1>
         <form id="name-form">

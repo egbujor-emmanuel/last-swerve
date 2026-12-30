@@ -12,5 +12,9 @@ stl-hackathon-2026-grid-starter/
 *.sqlite
 *.duckdb
 
-# personal editor settings; the shared run buttons are in .run
-.idea/
+# WebStorm's shared settings are kept; its personal ones are left out by .idea/.gitignore
+.idea/workspace.xml
+
+# film frames and drafts
+video/work/
+*.pcm

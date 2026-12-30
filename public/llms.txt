@@ -1,0 +1,9 @@
+# Last Swerve
+
+> A browser game for an event booth. The player flies a jet with no guns through a canyon, gets in line behind an enemy ship, and swerves so that the missile chasing them hits the ship. Nine ships, about 75 seconds.
+
+- [Play](index.html): press Fly, then steer with a mouse, a finger, the arrow keys or a gamepad. F2 opens the booth controls.
+- [Big screen](board.html): today's list for a second monitor. It updates from the game in another window on the same computer, with no internet.
+- [Kept picture](moment.html): the page a winner opens from the code on the screen. Everything it shows is in the link.
+
+Names and scores stay on the computer the game runs on. There is no server and no tracking.

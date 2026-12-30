@@ -2,7 +2,7 @@
 
 | Time | Do this | You should see |
 |---|---|---|
-| 0:00 | `npm install`, then `npm run booth` | The game opens at http://localhost:4173, with a jet flying towards you |
+| 0:00 | `git clone https://github.com/egbujor-emmanuel/last-swerve`, `cd last-swerve`, `npm install`, then `npm run booth` | The game opens at http://localhost:4173, with a jet flying towards you |
 | 0:30 | Press **Fly** and follow the ship | A red ring closes, time slows, and the screen says SWERVE. Move, and the missile hits the ship |
 | 1:00 | Keep going, or crash three times on purpose | The game asks for your name, won or lost. Then your ships, your time, your fastest swerve and who is just ahead of you |
 | 2:00 | Levels 2 and 3 open when you win the one before. To skip that, press **F2** and **Levels open one by one**, so that it says **All levels are open**. Go back to the start, pick **Level 2** and hold the mouse button | Nine jets to shoot down, and nets of missiles to fly through. Level 3 swaps the guns for a click that stops time |

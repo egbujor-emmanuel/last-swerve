@@ -1,5 +1,8 @@
 <h1><img src="public/mark.svg" width="34" alt="" /> Last Swerve</h1>
 
+[![checks](https://github.com/egbujor-emmanuel/last-swerve/actions/workflows/checks.yml/badge.svg)](https://github.com/egbujor-emmanuel/last-swerve/actions/workflows/checks.yml)
+[![MIT licence](https://img.shields.io/github/license/egbujor-emmanuel/last-swerve)](LICENSE)
+
 **A missile behind you, an enemy ship in front. Can you make one hit the other?**
 
 ![One swerve: the missile closes in on the jet, the word SWERVE appears, the jet breaks left, and the missile flies on into the enemy ship](docs/images/play.webp)
@@ -25,6 +28,8 @@ the story of Cloud9 or JetBrains, and after the ninth, their own name flies with
 You need [Node.js](https://nodejs.org) 22 or newer.
 
 ```
+git clone https://github.com/egbujor-emmanuel/last-swerve
+cd last-swerve
 npm install
 npm run booth
 ```
@@ -60,7 +65,9 @@ button, **Enter**, or any main button on a gamepad. **Space** pauses.
 | | |
 |---|---|
 | ![The start screen: the jet flies towards you, with the words Eight moments made Cloud9, the ninth is yours](docs/images/title.jpg) | ![In flight: the red ring has closed on the jet, the missile's path runs past it to the enemy ship, and the screen says SWERVE](docs/images/swerve.jpg) |
-| **Start.** One sentence, three levels, one button. | **Fly.** The first two swerves happen in slow motion, so nobody needs a tutorial. |
+| **Start.** One sentence, one button, and two levels to earn. | **Level 1.** The first two swerves happen in slow motion, so nobody needs a tutorial. |
+| ![Above dark blue clouds, the jet fires at two enemy jets while red circles mark where a net of missiles will pass, and the screen says Fly between the circles](docs/images/swarm.jpg) | ![In a red canyon, a missile locked on the jet lines up with a glowing engine of the flagship, and the screen says SWERVE](docs/images/flagship.jpg) |
+| **Level 2.** Guns at last, and a net of missiles with one gap in it. | **Level 3.** Put the glowing engine in front of you and let their missile do the work. |
 | ![Nine jets above evening clouds. Eight carry a year, and the one in front carries the name Ada](docs/images/cloud9.jpg) | ![The big screen: today's list with names and times on the left, and nine jets filling up on the right for the person flying now](docs/images/big-screen.jpg) |
 | **Win.** Eight jets, one for each moment, and yours in front. | **Big screen.** The crowd sees today's list and how far the current player is. The names here are made up. |
 

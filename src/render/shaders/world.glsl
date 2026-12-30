@@ -1,6 +1,6 @@
 precision highp sampler2DShadow;
 uniform vec3 sun;
-uniform float time, lift, mood;
+uniform float time, lift, mood, stars;
 uniform vec4 jet;
 uniform sampler2D rockMap, softMap;
 uniform sampler2DShadow shadowNear, shadowFar;
@@ -17,9 +17,9 @@ vec3 sky(vec3 d) {
   c = mix(s, c, mood);
   c += vec3(1., .50, .19)*(pow(g, 5.)*.40+pow(g, 40.)*1.1)*(.62+.38*mood);
   // above the clouds: an orange band on the horizon under a deep evening blue
-  vec3 evening = mix(vec3(.92, .37, .14), vec3(.30, .19, .30), smoothstep(0., .16, h));
+  vec3 evening = mix(mix(vec3(.92, .37, .14), vec3(.70, .66, .40), stars), mix(vec3(.30, .19, .30), vec3(.22, .24, .20), stars), smoothstep(0., .16, h));
   evening = mix(evening, vec3(.030, .060, .185), smoothstep(.10, .46, h));
-  evening += vec3(1., .46, .15)*(pow(g, 9.)*.34+pow(g, 90.)*1.5);
+  evening += vec3(1., .46, .15)*(pow(g, 9.)*.34*(1.-.7*stars)+pow(g, 90.)*1.5);
   return mix(c, evening, lift)*air;
 }
 
@@ -47,7 +47,7 @@ vec3 haze(vec3 c, vec3 p) {
   vec3 f = mix(mix(vec3(.135, .115, .12), vec3(.62, .36, .21), pow(g, 3.)), mix(vec3(.30, .27, .33), vec3(1.25, .72, .40), pow(g, 3.)), mood);
   float k = 1.-exp(-d*.00046-d*d*3.6e-7);
   k = max(k, (1.-exp(-d*.0034))*exp(-max(p.y, 0.)*.06)*.42);
-  f = mix(f, vec3(.40, .22, .22)+vec3(.85, .38, .12)*pow(g, 6.), lift);
+  f = mix(f, mix(vec3(.40, .22, .22), vec3(.50, .40, .26), stars)+vec3(.85, .38, .12)*pow(g, 6.), lift);
   k *= 1.-lift*.62;
   return mix(c, f*air, k);
 }

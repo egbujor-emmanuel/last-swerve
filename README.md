@@ -1,13 +1,24 @@
-# Last Swerve
+<h1><img src="public/mark.svg" width="34" alt="" /> Last Swerve</h1>
 
-**Nine enemy ships, one jet, no guns. The only thing that can bring them down is the missile chasing you.**
+**A missile behind you, an enemy ship in front. Can you make one hit the other?**
 
-![Nine jets above the clouds at sunset](public/nine-jets.jpg)
+![One swerve: the missile closes in on the jet, the word SWERVE appears, the jet breaks left, and the missile flies on into the enemy ship](docs/images/play.webp)
 
-Someone walks up to the booth and presses Fly. A ship drops in ahead, and a missile starts closing from behind.
-They stay in line, wait, and swerve at the last moment. It misses them and hits the ship.
+A fan is waiting in line at the Cloud9 booth. They press **Fly**, and the whole line can see the missile
+coming. Nine targets stand between them and Cloud 9. Each one they bring down shows a true moment from
+the story of Cloud9 or JetBrains, and after the ninth, their own name flies with the other eight.
 
-Each ship brings back one true moment from Cloud9's history. After the ninth, their own name joins the other eight.
+| Level | What you can do | What is after you |
+|---|---|---|
+| **1. The canyon** | You have no guns. Get in line behind a ship and swerve, so that the missile chasing you hits it | Nine ships, one missile at a time |
+| **2. The swarm** | Hold the button to shoot | Nine jets above the clouds, in packs of two, three and four, firing nets of missiles |
+| **3. The flagship** | Click to stop time and step out of the way | Three gates and six engines that only its own missiles can break, with nets and mines in between |
+
+| | |
+|---|---|
+| **Play it** | [Two commands](#try-it), or [the five-minute tour for judges](JUDGES.md) |
+| **Run it at a booth** | [One laptop, one mouse, one extra monitor, no internet](#at-the-booth) |
+| **How it was built** | [Building it with AI inside WebStorm](AI_SHOWCASE.md), and [the day-by-day log](docs/WORKFLOW.md) |
 
 ## Try it
 
@@ -18,43 +29,101 @@ npm install
 npm run booth
 ```
 
-The game opens at http://localhost:4173.
+The game opens at http://localhost:4173. Then:
 
-1. Press **Fly**. The jet goes where you point.
+1. Pick a level and press **Fly**. The jet goes where you point. These steps are for level 1.
 2. Get in line behind the ship ahead and stay there. A red ring closes around your jet.
-3. When you see **SWERVE**, move away. The missile hits the ship.
-4. Press **F2** and choose **Open the big screen** to see today's list on a second monitor.
-5. Turn off the Wi-Fi and reload. Everything still works.
+3. When you see **SWERVE**, move away. The missile misses you and hits the ship.
+4. Press **F2** and choose **Open the big screen**. Put that window on another monitor and it follows the game live.
+5. Turn off the Wi-Fi and reload both windows. Everything still works.
 
-It also plays with a finger, the arrow keys, or a gamepad.
+It plays with a mouse, a finger, the arrow keys or a gamepad. In levels 2 and 3 there is one button as well: the mouse
+button, **Enter**, or any main button on a gamepad. **Space** pauses.
 
-## Check it
+## Measured
 
-| Command | What it does |
+| What | Result | Where it comes from |
+|---|---|---|
+| Can every level be won, every day? | All three levels, on 365 of 365 days in 2027 | [fairness.json](evidence/fairness.json): a stand-in player with a 0.25 s reaction and an unsteady hand |
+| How long is a winning flight? | Levels 1, 2 and 3 take 77, 62 and 57 seconds on average. The longest of 3,285 flights took 128 seconds | [fairness.json](evidence/fairness.json) |
+| Does it get harder? | Yes. That stand-in wins 60%, 53% and 40% of its flights on levels 1, 2 and 3 | [fairness.json](evidence/fairness.json) |
+| Does it slow down as players come and go? | No. 60 frames a second and steady memory through 9 players in a row | [soak.json](evidence/soak.json), on a laptop with Intel HD 4400 graphics, a chip from 2013 |
+| Do the rules do what they say? | 91 tests on the rules, scores and names | `npm test` |
+| Does the whole game work? | 44 tests that play the built game in a real browser | `npm run test:e2e` |
+
+`npm run claims` reads each number in this table again from its file and fails if one does not match.
+
+## What it looks like
+
+| | |
 |---|---|
-| `npm test` | Tests the rules, scores, names and storage |
-| `npm run test:e2e` | Plays the built game in a real browser: a full win, two screens with the network cut, a phone, a gamepad |
-| `npm run fairness` | Flies every day of 2027 with a quarter-second reaction time, to show that each day's canyon can be won |
-| `npm run soak` | Sends one player after another through the booth and watches memory and frame time |
+| ![The start screen: the jet flies towards you, with the words Eight moments made Cloud9, the ninth is yours](docs/images/title.jpg) | ![In flight: the red ring has closed on the jet, the missile's path runs past it to the enemy ship, and the screen says SWERVE](docs/images/swerve.jpg) |
+| **Start.** One sentence, three levels, one button. | **Fly.** The first two swerves happen in slow motion, so nobody needs a tutorial. |
+| ![Nine jets above evening clouds. Eight carry a year, and the one in front carries the name Ada](docs/images/cloud9.jpg) | ![The big screen: today's list with names and times on the left, and nine jets filling up on the right for the person flying now](docs/images/big-screen.jpg) |
+| **Win.** Eight jets, one for each moment, and yours in front. | **Big screen.** The crowd sees today's list and how far the current player is. The names here are made up. |
 
-The browser tests need a browser once: `npx playwright install chromium`.
+## Why it is fun more than once
+
+- **Their missile is your weapon.** Move too early and it follows you. Move too late and it gets you.
+  The best swerve is the last possible one, which is also the scariest.
+- **Each level changes what the button does**, from no button, to guns, to stopping time. What you learned in the last
+  one still counts.
+- **Everyone flies the same levels all day**, so your time and your friend's can be compared. Tomorrow brings a new one.
+- **It measures something players care about.** The result shows your fastest reaction in seconds and how close a missile
+  came. Reactions under a tenth of a second are guesses, the same limit athletics uses for a false start, so they do not count.
+- **There is always one name just above yours.** The result says whose it is and what you need to beat it.
 
 ## At the booth
 
-- One ordinary laptop, a mouse and a second monitor. No server and no internet.
-- Everyone flies the same canyon all day, so times can be compared. Tomorrow brings a new one.
-- If a player walks away, the game goes back to the start by itself.
+- One ordinary laptop, a mouse and a second monitor. No server, no account, no internet.
+- If a player walks away in the middle, the game goes back to the start by itself.
 - **F2** opens the booth controls: big screen, full screen, sound, remove a name, save the scores as a spreadsheet.
-- Names and scores stay on that computer.
+- Swear words are refused before they reach the big screen, spaced-out ones too.
+- Winners keep a picture. When the game is hosted on a website, they scan a code and their own phone draws it.
+- Names and scores stay on that computer. Nothing about a player is sent anywhere.
+
+## How it works
+
+1. **The rules know nothing about the picture.** [`src/core/run.ts`](src/core/run.ts) moves the jets and the missiles
+   120 times a second. The same rules run in the browser and in the tests, where a stand-in player flies a whole year.
+2. **The missile chases, then commits.** Once it locks it flies dead straight. If the jet is gone and the ship is within
+   25 metres of its path, the ship is hit.
+3. **The day chooses the canyon.** The date becomes a number, and the number decides every bend, pillar and arch.
+4. **Everything you see and hear is made by code.** Rock, water, clouds, aircraft and fire are shaders and shapes in
+   [`src/render`](src/render), and the sounds are built live in [`src/game/sound.ts`](src/game/sound.ts). The whole game is about a megabyte.
+5. **The picture gets softer, never slower.** [`src/game/quality.ts`](src/game/quality.ts) watches the frame time and changes the
+   sharpness, so an old laptop still runs smoothly.
+6. **The two windows talk without a network.** [`src/core/store.ts`](src/core/store.ts) shares the scores through the browser itself, and
+   [`src/offline/sw.js`](src/offline/sw.js) keeps a full copy of the game on the computer.
+
+## Built with JetBrains WebStorm
+
+| Part of WebStorm | What it did here |
+|---|---|
+| Air, with Claude Code | Reviewed the booth controls and input code and found five real faults, then fixed them with a test for each: [the log](docs/WORKFLOW.md) |
+| Run buttons | One press for the booth, the rule tests, the browser tests and the year-long fairness check: [`.run`](.run) |
+| Project settings | Code style, Prettier and Git, shared in [`.idea`](.idea) |
+
+The full story, with what the AI got wrong, is in [AI_SHOWCASE.md](AI_SHOWCASE.md).
+
+## For judges
+
+| Criterion | Where to look |
+|---|---|
+| Technological Implementation | [Rules apart from drawing](src/core), [a year of flights](evidence/fairness.json), [browser tests with the network cut](tests/e2e/booth.spec.ts) |
+| Design | [The first ten seconds](#try-it) of a flight, and the [design system](DESIGN_SYSTEM.md) |
+| Potential Impact | [What a booth needs](#at-the-booth): staff controls, clean resets, no internet, any laptop |
+| Quality of the Idea | [The missile chasing you is your weapon](#why-it-is-fun-more-than-once) |
+| Presentation | [Eight true moments](src/core/moments.ts) in each level, each with its source, and the ninth is the player's |
 
 ## Folders
 
 | Folder | What is in it |
 |---|---|
-| `src/core` | The rules, with no drawing in them |
-| `src/render` | Canyon, water, sky, aircraft and explosions, all made by code |
-| `src/game` | The loop, camera, sound and the flight above the clouds |
-| `src/ui`, `src/board`, `src/share` | The screens, the second monitor, and the picture a winner keeps |
-| `tests`, `scripts`, `evidence` | The tests, the measuring scripts, and what they measured |
+| [`src/core`](src/core) | The rules, with no drawing in them |
+| [`src/render`](src/render) | Canyon, water, sky, aircraft and explosions |
+| [`src/game`](src/game) | The loop, camera, sound, input and the flight above the clouds |
+| [`src/ui`](src/ui), [`src/board`](src/board), [`src/share`](src/share) | The screens, the second monitor, and the picture a winner keeps |
+| [`tests`](tests), [`scripts`](scripts), [`evidence`](evidence) | The tests, the measuring scripts, and what they measured |
 
 [MIT licence](LICENSE). Credits are in [THIRD_PARTY.md](THIRD_PARTY.md).

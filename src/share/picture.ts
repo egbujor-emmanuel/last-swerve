@@ -1,4 +1,5 @@
 /** Draws the picture a winner keeps: nine jets above the clouds, their name, and their time. */
+import { LEVELS } from '../core/levels';
 import { longDay, type Keepsake } from '../core/keepsake';
 
 export const PICTURE = { width: 1600, height: 900 } as const;
@@ -27,12 +28,13 @@ export async function drawPicture(
   ink.textBaseline = 'alphabetic';
   ink.fillStyle = '#7fd6ff';
   ink.font = `400 44px ${FONT}`;
-  ink.fillText('Eight moments made Cloud9. This is the ninth.', 70, 634);
+  const { line, feat } = LEVELS[keepsake.level]!.picture;
+  ink.fillText(line, 70, 634);
   ink.fillStyle = '#f3efe9';
   ink.font = `700 132px ${FONT}`;
   ink.fillText(keepsake.name, 64, 762);
   ink.font = `400 44px ${FONT}`;
-  ink.fillText(`Three levels and no guns, in ${keepsake.seconds.toFixed(2)} seconds`, 70, 842);
+  ink.fillText(`${feat}, in ${keepsake.seconds.toFixed(2)} seconds`, 70, 842);
   ink.textAlign = 'right';
   ink.fillText(longDay(keepsake.day), PICTURE.width - 70, 842);
   ink.font = `700 44px ${FONT}`;

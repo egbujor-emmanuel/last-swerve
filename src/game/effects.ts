@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { archHeight, wallDistance, type Obstacle, type Point } from '../core/canyon';
 import { clamp } from '../core/math';
+import { ARMOUR } from '../core/pack';
 import { LIGHTS, forwardSpeed, taskOf, type Run, type RunEvent } from '../core/run';
 import { ENGINES } from '../core/targets';
 import { shared } from '../render/world';
@@ -11,6 +12,7 @@ import type { Stage } from './stage';
 
 const around = (size: number) => (Math.random() - 0.5) * size;
 const TRAIL_EVERY = 0.022;
+const SMOKES_AT = ARMOUR / 2;
 
 export class Effects {
   flash = 0;
@@ -19,6 +21,7 @@ export class Effects {
   private slowTo = 1;
   private untilFlak = 1.5;
   private sinceTrail = 0;
+  private evenTurn = false;
 
   constructor(
     private readonly stage: Stage,
@@ -43,6 +46,7 @@ export class Effects {
     switch (event.type) {
       case 'hit':
         if (event.task === 'ship') return this.shipDown(event, run, heard);
+        if (event.task === 'pack') return this.banditDown(event, run, heard);
         if (event.task === 'flagship') return this.engineDown(event, run, heard);
         // the gate itself comes apart in 'open'
         if (heard) this.sound.climb(event.lights);
@@ -52,8 +56,32 @@ export class Effects {
       case 'armour':
         if (heard) this.sound.clang(0.8);
         return;
-      case 'level':
-        if (heard) this.sound.level();
+      case 'leg':
+        if (heard) this.sound.nextLeg();
+        return;
+      case 'pack':
+        this.rig.bump(0.7);
+        if (heard) this.sound.flyover();
+        return;
+      case 'volley':
+        return this.volleyLeaves(event, run, heard);
+      case 'whizz':
+        if (event.distance > 26) return;
+        this.rig.bump(0.45);
+        if (heard) this.sound.whoosh(0.4);
+        return;
+      case 'shot':
+        if (heard) this.sound.shot();
+        return;
+      case 'spark':
+        return this.shotLands(event, run, heard);
+      case 'burst':
+        return this.rocketBursts(event, run, heard);
+      case 'stop':
+        if (heard) this.sound.stopTime();
+        return;
+      case 'go':
+        if (heard) this.sound.startTime();
         return;
       case 'ship':
         if (heard && taskOf(run) === 'flagship') this.sound.flyover();
@@ -142,16 +170,74 @@ export class Effects {
     this.sound.climb(Math.min(event.lights, LIGHTS));
   }
 
-  /** An engine goes. The third takes the whole ship with it. */
+  private banditDown(event: Extract<RunEvent, { type: 'hit' }>, run: Run, heard: boolean): void {
+    const at = run.canyon.position(event.s, event.u, event.y);
+    this.explode(at, 34, 1.4);
+    const push = this.forward(run, event.s, forwardSpeed(run) * 0.75);
+    push.y += 8;
+    const heading = run.canyon.heading(event.s);
+    this.stage.shards.break({ at, size: [12, 2.4, 11], heading, push, made: 'metal' });
+    this.rig.bump(1.1);
+    this.flash = 0.24;
+    // short: the others are still firing
+    this.slowFor = event.lights === LIGHTS ? 0.9 : 0.3;
+    this.slowTo = 0.35;
+    if (!heard) return;
+    this.sound.explosion(0.9);
+    this.sound.climb(event.lights);
+  }
+
+  private volleyLeaves(
+    event: Extract<RunEvent, { type: 'volley' }>,
+    run: Run,
+    heard: boolean,
+  ): void {
+    const at = run.canyon.position(run.s + event.ahead, event.u, event.y);
+    this.stage.fireballs.add(at, 9, 0.5);
+    if (heard) this.sound.volley(event.count);
+  }
+
+  private shotLands(event: Extract<RunEvent, { type: 'spark' }>, run: Run, heard: boolean): void {
+    const { x, z } = this.forward(run, event.s, forwardSpeed(run));
+    for (let i = 0; i < 3; i++)
+      this.stage.mist.add({
+        at: run.canyon.position(event.s - 3, event.u, event.y),
+        size: 0.9 + Math.random(),
+        opacity: 0.95,
+        life: 0.28,
+        velocity: [x + around(70), around(70), z + around(70)],
+        white: 0.3,
+        heat: 1,
+        grow: 0.6,
+      });
+    if (heard) this.sound.spark();
+  }
+
+  private rocketBursts(
+    event: Extract<RunEvent, { type: 'burst' }>,
+    run: Run,
+    heard: boolean,
+  ): void {
+    const at = run.canyon.position(event.s, event.u, event.y);
+    this.stage.fireballs.add(at, 11, 0.9);
+    shared.burst.value.set(...at, 0.5);
+    if (heard) this.sound.explosion(0.3);
+  }
+
+  /** An engine goes. The sixth takes the whole ship with it. */
   private engineDown(event: Extract<RunEvent, { type: 'hit' }>, run: Run, heard: boolean): void {
     const last = event.lights === LIGHTS;
     const { canyon } = run;
     const at = canyon.position(event.s, event.u, event.y);
     this.explode(at, last ? 80 : 40, last ? 2.6 : 1.7);
     const heading = canyon.heading(event.s);
-    const push = this.forward(run, event.s, forwardSpeed(run) * 0.8);
+    // the pieces go out to the side that the engine was on, and not into the player's view
+    const aside = (event.u < (run.ship?.u ?? 0) ? -1 : 1) * 70;
+    const push = this.forward(run, event.s, forwardSpeed(run) * (last ? 0.8 : 1));
+    push.x += Math.cos(heading) * aside;
+    push.z += Math.sin(heading) * aside;
     push.y += 14;
-    this.stage.shards.break({ at, size: [15, 13, 13], heading, push, made: 'metal' });
+    this.stage.shards.break({ at, size: [9, 8, 8], heading, push, made: 'metal' });
     if (last)
       for (const [ahead, u, y] of [
         [18, -52, 2],
@@ -237,11 +323,8 @@ export class Effects {
     const { canyon } = run;
     this.stage.removeObstacle(rock.id);
     const pillar = rock.kind === 'pillar';
-    // what the flagship breaks is thrown on ahead, clear of the jet behind it
-    const push =
-      taskOf(run) === 'flagship'
-        ? this.forward(run, rock.s, forwardSpeed(run) * 1.5)
-        : new THREE.Vector3(0, -6, 0);
+    if (taskOf(run) === 'flagship') return this.rockThrown(rock, run, heard);
+    const push = new THREE.Vector3(0, -6, 0);
     this.stage.shards.break({
       at: pillar
         ? canyon.position(rock.s, rock.u, rock.height / 2)
@@ -268,6 +351,34 @@ export class Effects {
         white: 0.55,
         grow: 2,
       });
+    if (heard) this.sound.rockfall();
+  }
+
+  /** What the flagship breaks goes out to both sides, so that it never hides the engines. */
+  private rockThrown(rock: Obstacle, run: Run, heard: boolean): void {
+    const { canyon } = run;
+    const heading = canyon.heading(rock.s);
+    for (const side of [-1, 1]) {
+      const push = this.forward(run, rock.s, forwardSpeed(run));
+      push.x += Math.cos(heading) * side * 230;
+      push.z += Math.sin(heading) * side * 230;
+      push.y += 20;
+      const pillar = rock.kind === 'pillar';
+      const at = pillar
+        ? canyon.position(rock.s, rock.u + side * 9, 78)
+        : canyon.position(rock.s, side * 48, archHeight(rock, side * 48));
+      this.stage.shards.break({ at, size: pillar ? [5, 20, 6] : [18, 9, 8], heading, push });
+      for (let i = 0; i < 5; i++)
+        this.stage.mist.add({
+          at: canyon.position(rock.s, side * (30 + Math.random() * 60), 20 + Math.random() * 90),
+          size: 10 + Math.random() * 9,
+          opacity: 0.45,
+          life: 1.1 + Math.random() * 0.6,
+          velocity: [push.x * 0.7, 8, push.z * 0.7],
+          white: 0.5,
+          grow: 2,
+        });
+    }
     if (heard) this.sound.rockfall();
   }
 
@@ -320,12 +431,14 @@ export class Effects {
       -side * Math.sin(heading) * speed,
     ];
     const [x, z] = inwards(24);
-    shards.break({
-      at,
-      size: [7 + Math.random() * 5, 9 + Math.random() * 8, 7 + Math.random() * 4],
-      heading,
-      push: new THREE.Vector3(x, 6, z),
-    });
+    // the flagship throws enough about already
+    if (title || taskOf(run) !== 'flagship')
+      shards.break({
+        at,
+        size: [7 + Math.random() * 5, 9 + Math.random() * 8, 7 + Math.random() * 4],
+        heading,
+        push: new THREE.Vector3(x, 6, z),
+      });
     for (let i = 0; i < 6; i++) {
       const [vx] = inwards(6 + Math.random() * 16);
       const [, vz] = inwards(6 + Math.random() * 16);
@@ -344,12 +457,13 @@ export class Effects {
     if (!title) this.sound.explosion(0.22 + Math.random() * 0.16);
   }
 
-  /** Spray under a low jet, and smoke behind the missile and the ship. */
+  /** Spray under a low jet, and smoke behind everything that flies at it. */
   trails(run: Run, dt: number): void {
     this.sinceTrail += dt;
     if (this.sinceTrail <= TRAIL_EVERY) return;
     this.sinceTrail = 0;
-    if (run.state === 'flying' && run.y < 44) this.spray(run);
+    if (run.state === 'flying' && run.y < 44 && !run.canyon.open) this.spray(run);
+    this.rocketTrails(run);
     const { mist } = this.stage;
     const { missile, ship } = run;
     if (missile) {
@@ -383,13 +497,49 @@ export class Effects {
     }
   }
 
+  /** Each rocket leaves smoke on every second turn, so a full net costs no more than one missile. */
+  private rocketTrails(run: Run): void {
+    this.evenTurn = !this.evenTurn;
+    for (const { id, age, ahead, u, y } of run.rockets) {
+      if (age <= 0 || ahead < -20 || (id % 2 === 0) !== this.evenTurn) continue;
+      const s = run.s + ahead;
+      const { x, z } = this.forward(run, s, 40);
+      this.stage.mist.add({
+        at: run.canyon.position(s + 7, u, y),
+        size: 1.3,
+        opacity: 0.5,
+        life: 0.62,
+        velocity: [x, 2, z],
+        white: 0.66,
+        heat: 0.9,
+        grow: 2.6,
+      });
+    }
+    for (const bandit of run.bandits) {
+      // a jet that is nearly done for smokes
+      if (bandit.armour > SMOKES_AT) continue;
+      const s = run.s + bandit.ahead;
+      const { x, z } = this.forward(run, s, 110);
+      this.stage.mist.add({
+        at: run.canyon.position(s - 9, bandit.u, bandit.y),
+        size: 2.4,
+        opacity: 0.5,
+        life: 0.8,
+        velocity: [x, 5, z],
+        white: 0.05,
+        heat: 0.6,
+        grow: 2.4,
+      });
+    }
+  }
+
   /** Broken engines pour out fire and black smoke for the rest of the fight. */
   private burningEngines(run: Run): void {
     const { ship } = run;
     if (!ship) return;
     const s = run.s + ship.ahead;
     const { x, z } = this.forward(run, s, 60);
-    for (const { u, y } of ENGINES.slice(0, run.lights - run.levelStart))
+    for (const { u, y } of ENGINES.slice(0, run.lights - run.legStart))
       this.stage.mist.add({
         at: run.canyon.position(s - 2, ship.u + u + around(6), ship.y + y + around(6)),
         size: 5 + Math.random() * 3,

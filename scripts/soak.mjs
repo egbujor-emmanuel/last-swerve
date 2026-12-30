@@ -1,4 +1,5 @@
-// A long day at the booth, sped up: many players one after another, some winning, some losing.
+// A long day at the booth, sped up: many players one after another, on every level, some winning,
+// some losing.
 // Watches memory and frame time. Usage: npm run soak [players]
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { openGame } from './browser.mjs';
@@ -36,22 +37,33 @@ const frames = (ms) =>
 
 const log = [];
 for (let i = 0; i < players; i++) {
-  const wins = i % 3 === 0;
-  await page.click(i ? '#again' : '#play');
+  const level = (i % 3) + 1;
+  const wins = i % 4 < 2;
+  if (i) await page.click('#choose');
+  await page.click(`#levels label:nth-of-type(${level})`);
+  await page.click('#play');
   await page.evaluate(() => {
     const { game, Pilot } = window.lastSwerve;
+    game.run.untilShip = 0.3; // the busy part, at once
     game.autopilot = new Pilot({ delay: 0.1, shake: 3 });
   });
-  const frameMs = await frames(2500);
+  const frameMs = await frames(4000);
   await page.evaluate((won) => {
     const { game } = window.lastSwerve;
     game.autopilot = null;
     const { run } = game;
     run.lastHitAt = 60 + Math.random() * 20;
     if (won) {
-      Object.assign(run, { lights: 9, state: 'won', ship: null, missile: null });
+      Object.assign(run, {
+        lights: 9,
+        state: 'won',
+        ship: null,
+        missile: null,
+        bandits: [],
+        rockets: [],
+      });
       run.events.push({ type: 'won' });
-    } else Object.assign(run, { lights: 5, jets: 1, shield: 0, y: 1 });
+    } else Object.assign(run, { lights: 5, jets: 0, state: 'crashed', crashedFor: 0 });
   }, wins);
   if (wins) {
     await page.waitForTimeout(3600);
@@ -65,7 +77,7 @@ for (let i = 0; i < players; i++) {
     await page.keyboard.press('Enter');
   }
   await page.waitForSelector('#result:not([hidden])');
-  log.push({ player: i + 1, wins, frameMs, ...(await memory()) });
+  log.push({ player: i + 1, level, wins, frameMs, ...(await memory()) });
 }
 const settled = log.slice(3);
 const growth = +(settled.at(-1).heapMB - settled[0].heapMB).toFixed(1);

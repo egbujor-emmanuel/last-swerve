@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "A booth game with no guns: make the missile chasing you hit the ship in front.",
+  "description": "A booth game in three levels: make the missile chasing you hit the ship in front.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
@@ -15,8 +15,9 @@
     "test:e2e": "vite build && playwright test",
     "fairness": "node scripts/fairness.mjs",
     "soak": "node scripts/soak.mjs",
+    "claims": "node scripts/claims.mjs",
     "assets": "vite build && node scripts/assets.mjs",
-    "format": "prettier --write src tests scripts"
+    "format": "prettier --write src tests scripts video"
   },
   "dependencies": {
     "@fontsource/b612": "^6.0.0",

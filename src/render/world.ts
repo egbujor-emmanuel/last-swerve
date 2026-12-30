@@ -1,38 +1,60 @@
 /** The light, the time and the shadows that every material shares. Change one value, all follow. */
 import * as THREE from 'three';
+import { LEVELS, type Level } from '../core/levels';
 import { world } from './shaders';
 
 const CANYON_SUN = new THREE.Vector3(0.5, 0.47, -0.73).normalize();
 /** Low in the evening, a little to the right of straight ahead. */
 const CLOUD9_SUN = new THREE.Vector3(0.2, 0.155, -1).normalize();
+/** High on the right, so that nothing the player has to see is in front of it. */
+const MOON = new THREE.Vector3(0.74, 0.62, -0.9).normalize();
 export const SUN = CANYON_SUN.clone();
 
-/** The light of each level: late sun in a storm, then cold rain light, then fire. */
-const LIGHTS = [
-  { sun: new THREE.Vector3(4.6, 3.2, 2.15), air: new THREE.Vector3(1, 1, 1) },
-  { sun: new THREE.Vector3(1.7, 3.1, 5), air: new THREE.Vector3(0.4, 0.85, 1.4) },
-  { sun: new THREE.Vector3(6.6, 2.5, 1.1), air: new THREE.Vector3(1.75, 0.72, 0.5) },
-] as const;
-
-/** `share` is how much of the way to go now: 1 changes the light at once. */
-export function setLevelLight(level: number, share: number): void {
-  const { sun, air } = LIGHTS[Math.min(LIGHTS.length - 1, level)]!;
-  shared.sunlight.value.lerp(sun, share);
-  shared.air.value.lerp(air, share);
+interface Hour {
+  /** The colour of the sun or moon, and what it does to the air. */
+  readonly sun: THREE.Vector3;
+  readonly air: THREE.Vector3;
+  readonly stars: number;
 }
+const hour = (sun: [number, number, number], air: [number, number, number], stars = 0): Hour => ({
+  sun: new THREE.Vector3(...sun),
+  air: new THREE.Vector3(...air),
+  stars,
+});
 
-/** 0 is inside the canyon, 1 is above the clouds, where the sun is lower. */
-export function setAboveClouds(above: boolean): void {
-  SUN.copy(above ? CLOUD9_SUN : CANYON_SUN);
+const LATE_SUN = hour([4.6, 3.2, 2.15], [1, 1, 1]);
+const MOONLIGHT = hour([1.5, 2.3, 4.1], [0.1, 0.27, 0.86], 1);
+const DAWN = hour([5.2, 2.7, 2.5], [1.1, 0.86, 1.25], 0.25);
+const FIRE = hour([6.6, 2.5, 1.1], [1.75, 0.72, 0.5]);
+const MORNING = hour([4.4, 4.3, 4.6], [0.72, 1.35, 2.9]);
+
+/** The light each level is flown in, and the light it ends in. */
+const HOURS: Record<'flying' | 'ending', readonly Hour[]> = {
+  flying: [LATE_SUN, MOONLIGHT, FIRE],
+  ending: [LATE_SUN, DAWN, MORNING],
+};
+
+/** Sets the light: inside the canyon, or above the clouds, where the sun is lower. */
+export function setPlace(level: Level, when: 'flying' | 'ending'): void {
+  const above = when === 'ending' || level.place === 'sky';
+  const { sun, air, stars } = HOURS[when][LEVELS.indexOf(level)] ?? LATE_SUN;
+  SUN.copy(when === 'ending' ? CLOUD9_SUN : above ? MOON : CANYON_SUN);
   shared.lift.value = above ? 1 : 0;
-  setLevelLight(0, 1);
+  // nothing above the clouds casts a shadow, and the last ones from below must not stay on the jets
+  if (above)
+    for (const { value } of [shared.nearMatrix, shared.farMatrix])
+      value.makeScale(0, 0, 0).setPosition(9, 9, 9);
+  shared.sunlight.value.copy(sun);
+  shared.air.value.copy(air);
+  shared.stars.value = stars;
 }
 
 export const shared = {
   sun: { value: SUN },
   time: { value: 0 },
-  sunlight: { value: LIGHTS[0].sun.clone() },
-  air: { value: LIGHTS[0].air.clone() },
+  sunlight: { value: LATE_SUN.sun.clone() },
+  air: { value: LATE_SUN.air.clone() },
+  stars: { value: 0 },
   rockMap: { value: null as THREE.Texture | null },
   softMap: { value: null as THREE.Texture | null },
   shadowNear: { value: null as THREE.Texture | null },

@@ -1,6 +1,7 @@
 import './ui/theme.css';
 import './ui/game.css';
 import { keepsakeOf } from './core/keepsake';
+import { LEVELS } from './core/levels';
 import { NO_NAME } from './core/names';
 import { Pilot } from './core/pilot';
 import { LIST_LENGTH, canyonOfTheDay, dayOf, placeToday, type Score } from './core/scores';
@@ -19,6 +20,8 @@ import { Staff } from './ui/staff';
 /** A player who walks away must not leave the booth stuck. */
 const NAME_IDLE_MS = 30_000;
 const RESULT_IDLE_MS = 25_000;
+/** The next player starts with level one, whatever the last one was looking at. */
+const LEVEL_IDLE_MS = 40_000;
 
 function publicUrl(): string | null {
   const configured = import.meta.env.VITE_PUBLIC_URL as string | undefined;
@@ -37,7 +40,9 @@ function start(): void {
   let waiting: 'name' | 'result' | null = null;
   let latest: Score | null = null;
   let finished: RunResult | null = null;
-  let live: LiveRun = { mode: 'waiting', lights: 0, jets: 0, seconds: 0 };
+  /** The level chosen on the start screen, or the one being flown. */
+  let level = 0;
+  let live: LiveRun = { mode: 'waiting', level, lights: 0, jets: 0, seconds: 0 };
 
   const tellBoard = (run: LiveRun) => {
     live = run;
@@ -46,12 +51,15 @@ function start(): void {
 
   const onMode = (mode: Mode) => {
     document.body.dataset.mode = mode;
+    level = game.level;
+    document.body.dataset.power = LEVELS[level]!.power;
     if (mode === 'title') {
       document.body.classList.remove('reached');
-      screens.showLeaders(store.all(), Date.now());
+      screens.showLevel(level);
+      screens.showLeaders(store.all(), Date.now(), level);
       screens.show('title');
       waiting = null;
-      tellBoard({ mode: 'waiting', lights: 0, jets: 0, seconds: 0 });
+      tellBoard({ mode: 'waiting', level, lights: 0, jets: 0, seconds: 0 });
     } else if (mode === 'flying' || mode === 'ending') screens.show(null);
   };
 
@@ -70,6 +78,7 @@ function start(): void {
     latest = {
       id: crypto.randomUUID(),
       name: NO_NAME,
+      level,
       lights: result.lights,
       seconds: result.seconds,
       reactionMs: result.skill.reactionMs,
@@ -84,7 +93,7 @@ function start(): void {
       return;
     }
     waiting = 'name';
-    screens.askName(result, place, input.device, showResult);
+    screens.askName(result, level, place, input.device, showResult);
   };
 
   const game = new Game(
@@ -96,7 +105,13 @@ function start(): void {
       onMode,
       onFinish,
       onProgress: (run) =>
-        tellBoard({ mode: 'flying', lights: run.lights, jets: run.jets, seconds: run.seconds }),
+        tellBoard({
+          mode: 'flying',
+          level: game.level,
+          lights: run.lights,
+          jets: run.jets,
+          seconds: run.seconds,
+        }),
     },
     localStorage,
   );
@@ -123,16 +138,38 @@ function start(): void {
     document.body.classList.toggle('touch', event.pointerType === 'touch'),
   );
 
-  const play = () => {
+  const play = (next = level) => {
     if (game.mode === 'flying' || game.mode === 'ending' || waiting === 'name' || staff.isOpen)
       return;
     document.body.classList.remove('reached');
     waiting = null;
-    game.play(canyonOfTheDay(Date.now()));
+    game.play(canyonOfTheDay(Date.now()), next);
+  };
+  const choose = (next: number) => {
+    if (game.mode === 'title' && next !== level) game.showTitle(next);
+  };
+  const chooseBeside = (step: number) => {
+    choose((level + step + LEVELS.length) % LEVELS.length);
+    find('levels').querySelector<HTMLInputElement>('input:checked')?.focus();
   };
 
-  find('play').addEventListener('click', play);
-  find('again').addEventListener('click', play);
+  find('launch').addEventListener('submit', (event) => {
+    event.preventDefault();
+    play();
+  });
+  screens.onLevel = choose;
+  find('again').addEventListener('click', () => play());
+  find('onward').addEventListener('click', () => play(level + 1));
+  // after a win the next level is already chosen
+  find('choose').addEventListener('click', () => {
+    waiting = null;
+    game.showTitle(finished?.won ? Math.min(level + 1, LEVELS.length - 1) : level);
+  });
+  // the finger that steers stays where it is, and another one presses this
+  find('stop-time').addEventListener('pointerdown', (event) => {
+    event.stopPropagation();
+    input.press(event.pointerId);
+  });
   // a gamepad flies the jet, and between runs and in the booth controls it moves around the buttons
   const openScreen = () =>
     staff.isOpen
@@ -147,6 +184,7 @@ function start(): void {
   input.onStep = (dx, dy) => {
     const screen = openScreen();
     if (screen) moveFocus(screen, dx, dy);
+    else if (game.mode === 'title' && dx) chooseBeside(dx);
   };
   input.onStart = (menu) => {
     if (staff.isOpen) return void pressFocused(find('staff'));
@@ -158,6 +196,8 @@ function start(): void {
   };
   addEventListener('pointerdown', () => game.skipEnding());
   addEventListener('keydown', (event) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (step && game.mode === 'title' && !staff.isOpen) return chooseBeside(step);
     if (event.key !== 'Enter' && event.key !== ' ') return;
     game.skipEnding();
     if (document.activeElement === document.body) play();
@@ -166,15 +206,16 @@ function start(): void {
     if (finished?.won) game.name = name;
   };
   store.watchHello(() => store.sendLive(live));
-  store.watchScores((scores) => screens.showLeaders(scores, Date.now()));
+  store.watchScores((scores) => screens.showLeaders(scores, Date.now(), level));
 
   find('save').addEventListener('click', () => {
     if (latest) void savePicture(game, latest);
   });
 
   setInterval(() => {
-    if (!waiting || staff.isOpen) return;
+    if (staff.isOpen) return;
     const idle = performance.now() - input.lastUsed;
+    if (game.mode === 'title' && level > 0 && idle > LEVEL_IDLE_MS) game.showTitle();
     if (waiting === 'name' && idle > NAME_IDLE_MS) showResult(screens.typed || NO_NAME);
     else if (waiting === 'result' && idle > RESULT_IDLE_MS) game.showTitle();
   }, 500);

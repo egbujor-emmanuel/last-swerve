@@ -1,11 +1,24 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { flyAndName, openGame } from './helpers';
+import { flyAndName, openGame, startLevel } from './helpers';
 
 const faults = async (page: Page) =>
   (await new AxeBuilder({ page }).analyze()).violations.map(
     ({ id, nodes }) => `${id}: ${nodes.map((node) => node.target).join(', ')}`,
   );
+
+test('the start of every level passes the automatic accessibility check', async ({ page }) => {
+  await openGame(page);
+  for (const level of [2, 3] as const) {
+    await page.click(`#levels label:nth-of-type(${level})`);
+    await page.waitForTimeout(500);
+    expect(await faults(page)).toEqual([]);
+  }
+  await startLevel(page, 2);
+  await flyAndName(page, 'Ada', 9, 50);
+  await page.waitForTimeout(1200);
+  expect(await faults(page)).toEqual([]);
+});
 
 test('every screen passes the automatic accessibility check', async ({ page, context }) => {
   await openGame(page);

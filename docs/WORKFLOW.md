@@ -45,3 +45,20 @@ Written as it happened. Each line says which tool did the work.
   showed that the last level was lost almost only to the missile, which locked too late there, and that was changed.
 - The first pictures showed what the tests could not: a spotted fire pattern on the broken gate, a gate too dark to see,
   and a flagship that looked like a cruise ship. All three were redrawn.
+
+### Played a third time: three levels to choose from
+
+- One long flight through three kinds of target was the wrong answer. The person playing it wanted the first version left
+  alone, with its own ending, and then two levels that feel like other games. So the player now picks a level on the start screen.
+- **Level 1** is the first version again. The six recorded flights still match it to six decimal places.
+- **Level 2** is new: guns, nine jets above the clouds in packs of two, three and four, and their missiles come in nets.
+- **Level 3** is new too: three gates and a flagship with six engines. Guns are gone again. The button stops time, a red dot at
+  a time, like a breakpoint in a debugger.
+- The stand-in player learned both levels before they were drawn, and its flights set the difficulty. In the first try it won
+  level 2 every time in twenty seconds, so the jets got armour, learned to dodge, and began to fire two nets at once.
+- Flying every level on every day of 2027 found what forty days had not. Two days of level 3 could not be won at all: a rock
+  stood where the jet had to line up with a gate, and the lock slid away while the missile was already on its last stretch.
+  Gates now choose a clear stretch, and unfair misses went from 123 in a year to 2. The same run showed that level 2 was
+  easier than level 1, so it was made harder. The stand-in now wins 60%, 53% and 40% of its flights.
+- The pictures showed the rest. The moon stood behind the enemy jets and hid them, the player's own jet covered what it was
+  shooting at, and broken rock hid the flagship. The moon moved, the camera went up, and the rock now flies out to the sides.

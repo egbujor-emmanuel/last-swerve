@@ -153,3 +153,9 @@ aside {
     height: 62vh;
   }
 }
+
+#best-level {
+  margin-top: 0.2em;
+  color: var(--mist);
+  font-size: 1.15em;
+}

@@ -1,7 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { MOMENTS } from '../../src/core/moments';
 import { cleanName, isFriendlyName, NAME_LENGTH } from '../../src/core/names';
-import { LIGHTS } from '../../src/core/run';
 import {
   MOST_KEPT,
   addScore,
@@ -21,6 +19,7 @@ const noon = new Date(2027, 0, 12, 12).getTime();
 const score = (id: string, lights: number, seconds: number, more: Partial<Score> = {}): Score => ({
   id,
   name: id,
+  level: 0,
   lights,
   seconds,
   reactionMs: null,
@@ -36,13 +35,13 @@ describe('the list', () => {
       score('few', 3, 10),
       score('first', 9, 60),
     ];
-    expect(scoresOfDay(list, noon).map((s) => s.id)).toEqual(['first', 'late', 'slow', 'few']);
+    expect(scoresOfDay(list, noon, 0).map((s) => s.id)).toEqual(['first', 'late', 'slow', 'few']);
   });
 
   test('starts again each day', () => {
     const yesterday = score('old', 9, 50, { at: noon - 86_400_000 });
     const list = [yesterday, score('new', 1, 20)];
-    expect(scoresOfDay(list, noon).map((s) => s.id)).toEqual(['new']);
+    expect(scoresOfDay(list, noon, 0).map((s) => s.id)).toEqual(['new']);
     expect(withoutDay(list, noon)).toEqual([yesterday]);
   });
 
@@ -50,6 +49,18 @@ describe('the list', () => {
     const list = [score('a', 9, 60), score('b', 5, 40)];
     expect(placeToday(list, score('me', 7, 40))).toBe(2);
     expect(placeToday(addScore(list, score('me', 7, 40)), score('me', 7, 40))).toBe(2);
+  });
+
+  test('is kept for each level on its own', () => {
+    const list = [
+      score('a', 9, 60),
+      score('b', 9, 40, { level: 1 }),
+      score('c', 2, 9, { level: 1 }),
+    ];
+    expect(scoresOfDay(list, noon, 1).map((s) => s.id)).toEqual(['b', 'c']);
+    expect(scoresOfDay(list, noon, 2)).toEqual([]);
+    expect(placeToday(list, score('me', 5, 40, { level: 1 }))).toBe(2);
+    expect(placeToday(list, score('me', 5, 40, { level: 2 }))).toBe(1);
   });
 
   test('adding twice keeps one, removing removes, and it never grows without end', () => {
@@ -82,8 +93,13 @@ describe('reading a stored list', () => {
       { ...good, seconds: 'fast' },
       { ...good, name: 4 },
       { ...good, at: -1 },
+      { ...good, level: 3 },
     ]);
     expect(parseScores(stored)).toEqual([good]);
+  });
+  test('counts a run from before there were levels as level one', () => {
+    const { level: _, ...old } = score('old', 6, 50);
+    expect(parseScores(JSON.stringify([old]))[0]!.level).toBe(0);
   });
   test.each([[null], [''], ['{broken'], ['{"a":1}']])('gives an empty list for %s', (text) => {
     expect(parseScores(text)).toEqual([]);
@@ -127,7 +143,7 @@ describe('names', () => {
 
 test('a spreadsheet cannot be made to run a name as a formula', () => {
   const csv = toCsv([score('a', 9, 61.234, { name: '-1+1', reactionMs: 212.6 })]);
-  expect(csv.split('\r\n')[1]).toMatch(/^2027-01-12,"'-1\+1",9,61\.23,213,/);
+  expect(csv.split('\r\n')[1]).toMatch(/^2027-01-12,1,"'-1\+1",9,61\.23,213,/);
 });
 
 describe('skill', () => {
@@ -140,7 +156,19 @@ describe('skill', () => {
     meter.lock(5000, 0, 50);
     meter.point(5400, 0, 80);
     meter.pass(12);
-    expect(meter.report()).toEqual({ reactionMs: 240, typicalMs: 400, closest: 8.4 });
+    expect(meter.report()).toEqual({
+      reactionMs: 240,
+      typicalMs: 400,
+      closest: 8.4,
+      accuracy: null,
+    });
+  });
+  test('counts the shots that hit', () => {
+    const meter = new SkillMeter();
+    for (let i = 0; i < 8; i++) meter.shot();
+    for (let i = 0; i < 2; i++) meter.onTarget();
+    meter.near(6);
+    expect(meter.report()).toMatchObject({ accuracy: 0.25, closest: 6 });
   });
   test('does not count a guess, or a swerve that never came', () => {
     const meter = new SkillMeter();
@@ -149,11 +177,11 @@ describe('skill', () => {
     meter.lock(2000, 0, 50);
     meter.forget();
     meter.point(2300, 40, 50);
-    expect(meter.report()).toEqual({ reactionMs: null, typicalMs: null, closest: null });
+    expect(meter.report()).toEqual({
+      reactionMs: null,
+      typicalMs: null,
+      closest: null,
+      accuracy: null,
+    });
   });
-});
-
-test('there are eight moments, each with a page to check it on, and one is left', () => {
-  expect(MOMENTS).toHaveLength(LIGHTS - 1);
-  for (const moment of MOMENTS) expect(moment.source).toMatch(/^https:\/\/cloud9\.gg\//);
 });

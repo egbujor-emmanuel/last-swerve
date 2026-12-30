@@ -1,51 +1,66 @@
-// Pictures of one level as it is flown. Usage: node scripts/levelshots.mjs <level 0-2> <folder>
+// Pictures of one level as it is flown. Usage: node scripts/levelshots.mjs <level 1-3> <folder>
 import { openRecorder } from '../video/recorder.mjs';
 
-const [, , level = '1', out = 'video/work'] = process.argv;
+const [, , level = '1', out = 'video/work', leg = '0'] = process.argv;
+/** What to wait for, in seconds or as a test on the run, and what to call the picture. */
 const MOMENTS = {
-  0: [
-    [2, 'a'],
-    [3, 'b'],
+  '1.0': [
+    [2, 'start'],
+    ['run.missile?.locked && run.missile.ahead > -50', 'swerve'],
+    ['run.lights === 1', 'hit'],
+    [0.2, 'fire'],
   ],
-  1: [
+  '2.0': [
     [1.2, 'card'],
-    [3.4, 'gate'],
-    ['run.missile?.locked && run.missile.ahead > -50', 'swerve'],
-    ['run.lights === 4', 'hit'],
-    [0.22, 'open'],
-    [0.3, 'through'],
-    ['run.lights === 6', 'third'],
+    ['run.bandits.some((b) => b.ahead > 20)', 'past'],
+    ['run.shots.length > 4', 'guns'],
+    ['run.rockets.length && run.rockets.some((r) => r.cross)', 'net'],
+    [0.5, 'gap'],
+    ['run.lights === 1', 'hit'],
   ],
-  2: [
+  2.2: [
+    ['run.bandits.length === 4 && run.bandits.every((b) => b.ahead > 180)', 'four'],
+    ['run.rockets.length > 6', 'nets'],
+    [0.5, 'nets2'],
+    ['run.lights === 9', 'last'],
+  ],
+  '3.0': [
+    [1.2, 'card'],
+    ['run.gate && run.gate.s - run.s < 700', 'gate'],
+    ['run.lights === 1', 'open'],
+  ],
+  3.1: [
     ['run.ship && run.ship.ahead > -30', 'over'],
-    [0.7, 'past'],
     ['run.missile?.locked && run.missile.ahead > -50', 'swerve'],
-    ['run.lights === 7', 'hit'],
-    [1.6, 'burning'],
+    ['run.rockets.length && run.rockets.some((r) => r.cross)', 'net'],
+    ['run.stopped > 0 && run.stopped < 1.2', 'stopped'],
+    ['run.lights === 7', 'burning'],
     ['run.lights === 9', 'last'],
     [0.5, 'down'],
   ],
 };
+const key = `${level}.${leg}`;
 const film = await openRecorder({ width: 1100, height: 619 });
+const shot = (name) =>
+  film.page.screenshot({ path: `${out}/L${key}-${name}.jpg`, type: 'jpeg', quality: 80 });
+await film.click(`#levels label:nth-of-type(${level})`, 0.1);
+await film.wait(1);
+if (leg === '0') await shot('title');
 await film.click('#play', 0.1);
 film.show(false);
-await film.page.evaluate((n) => {
+await film.page.evaluate((index) => {
   const { run } = window.lastSwerve.game;
-  if (n) {
-    Object.assign(run, { level: n - 1, lights: n * 3, levelStart: n * 3, untilShip: 1.6, s: 5000 });
-    Object.assign(run, { level: n, shield: 3, seconds: 20 * n });
-    run.events.push({ type: 'level', level: n, jet: true });
-  }
-}, +level);
-for (const [when, name] of MOMENTS[level]) {
+  if (!index) return;
+  const lights = run.level.legs.slice(0, index).reduce((sum, { lights }) => sum + lights, 0);
+  Object.assign(run, { leg: index, lights, legStart: lights, untilShip: 1.6, shield: 3 });
+  if (!run.canyon.open) run.s = 5000;
+  run.events.push({ type: 'leg', leg: index, jet: true });
+}, +leg);
+for (const [when, name] of MOMENTS[key]) {
   await film.fly(
-    typeof when === 'number' ? { until: 'false', limit: when } : { until: when, limit: 12 },
+    typeof when === 'number' ? { until: 'false', limit: when } : { until: when, limit: 14 },
   );
-  await film.page.screenshot({
-    path: `${out}/L${+level + 1}-${name}.jpg`,
-    type: 'jpeg',
-    quality: 80,
-  });
+  await shot(name);
 }
-console.log(film.problems ?? '');
+console.log(key, film.problems.join('\n') || 'no errors');
 await film.stop();

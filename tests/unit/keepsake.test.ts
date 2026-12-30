@@ -4,6 +4,7 @@ import { keepsakeLink, keepsakeOf, longDay, readKeepsake } from '../../src/core/
 const score = {
   id: 'a',
   name: 'Zoë Bo',
+  level: 1,
   lights: 9,
   seconds: 61.234,
   reactionMs: 213,
@@ -17,6 +18,7 @@ describe('the link in a winner’s code', () => {
     expect(link.search).toBe('');
     expect(readKeepsake(link.hash)).toEqual({
       name: 'Zoë Bo',
+      level: 1,
       seconds: 61.23,
       day: '2027-01-12',
     });
@@ -30,6 +32,7 @@ describe('the link in a winner’s code', () => {
     '#t=1e9&d=2027-01-12',
     '#t=60',
     '#t=60&d=2027-13-45',
+    '#t=60&d=2027-01-12&l=4',
   ])('a damaged link %j is refused', (hash) => expect(readKeepsake(hash)).toBeNull());
 
   test('a link written by hand cannot put a rude word or code in the picture', () => {

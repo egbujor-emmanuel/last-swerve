@@ -7,14 +7,16 @@ const STEEL: Paint = [0.15, 0.16, 0.175, 0.25];
 const PLATE: Paint = [0.23, 0.24, 0.26, 0.2];
 const DARK: Paint = [0.03, 0.033, 0.04, 0.3];
 const STRIPE: Paint = [0.62, 0.3, 0.03, 0.25];
-/** The flagship is darker than the gate. */
-const HULL: Paint = [0.07, 0.072, 0.085, 0.35];
-const DECK: Paint = [0.11, 0.112, 0.13, 0.3];
+/** The flagship is colder than the gate, so that it stands out from red rock. */
+const HULL: Paint = [0.12, 0.14, 0.175, 0.35];
+const DECK: Paint = [0.2, 0.225, 0.27, 0.3];
 const FIRE: Paint = [2.1, 0.42, 0.05, 2];
 const WHITE_HOT: Paint = [5, 2.4, 0.7, 2];
 /** An engine that is shut, or a lamp seen through dirt. */
 const EMBER: Paint = [0.1, 0.012, 0.004, 2];
 const RED: Paint = [8, 0.4, 0.2, 2];
+/** The two engines in the middle sit one above the other, so they are smaller. */
+const engineRadius = (u: number): number => (u === 0 ? 1.55 : 2.1);
 
 export interface Machine {
   readonly model: THREE.Group;
@@ -160,9 +162,9 @@ export interface Flagship extends Machine {
 }
 
 export function createFlagship(): Flagship {
-  const engines = ENGINES.map(({ u, y }, i) => {
+  const engines = ENGINES.map(({ u, y }) => {
     const at = { x: u / SHIP_SCALE, y: y / SHIP_SCALE };
-    const radius = i === 2 ? 2.35 : 2.1;
+    const radius = engineRadius(u);
     const glow = new HullBuilder()
       .loft(
         [
@@ -282,16 +284,16 @@ function createFlagshipHull(): THREE.Mesh {
     )
     .plates(
       [
-        [12.6, -0.4, -3.2],
-        [13.4, -0.45, -3.2],
-        [13.4, -0.45, -0.95],
-        [12.6, -0.4, -0.95],
+        [15.9, -0.68, -3.2],
+        [16.8, -0.74, -3.2],
+        [16.8, -0.74, -0.95],
+        [15.9, -0.68, -0.95],
       ],
       0.62,
       STRIPE,
     );
   ENGINES.forEach(({ u, y }, i) => {
-    const radius = i === 2 ? 2.35 : 2.1;
+    const radius = engineRadius(u);
     hull.loft(
       [
         [-9, radius * 0.7, radius * 0.7],

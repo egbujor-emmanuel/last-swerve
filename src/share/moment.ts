@@ -2,7 +2,7 @@
 import '../ui/theme.css';
 import './moment.css';
 import { longDay, readKeepsake, type Keepsake } from '../core/keepsake';
-import { MOMENTS } from '../core/moments';
+import { LEVELS } from '../core/levels';
 import { find, make } from '../ui/dom';
 import { download, drawPicture, toBlob } from './picture';
 
@@ -13,6 +13,7 @@ function momentRow(when: string, text: string): HTMLLIElement {
 }
 
 async function show(keepsake: Keepsake): Promise<void> {
+  const level = LEVELS[keepsake.level]!;
   const scene = new Image();
   scene.src = 'nine-jets.jpg';
   await scene.decode();
@@ -28,8 +29,8 @@ async function show(keepsake: Keepsake): Promise<void> {
     'This picture was made on your phone. Nothing about you was sent anywhere.';
 
   find('moments').append(
-    ...MOMENTS.map(({ when, text }) => momentRow(when, text)),
-    momentRow(longDay(keepsake.day), `${keepsake.name} brings down the flagship with no guns`),
+    ...level.moments.map(({ when, text }) => momentRow(when, text)),
+    momentRow(longDay(keepsake.day), `${keepsake.name} ${level.deed}`),
   );
   find('story').hidden = false;
 

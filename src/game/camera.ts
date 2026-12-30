@@ -8,12 +8,15 @@ import { forwardSpeed, obstaclesNear, type Run } from '../core/run';
 const CHASE_DISTANCE = 27;
 const TITLE_FOV = 60;
 const CHASE_FOV = 64;
+/** With guns the camera sits higher, so that the jet is not in front of what it shoots at. */
+const RAISED = 4.6;
 
 export class CameraRig {
   fov = CHASE_FOV;
   shake = 0;
   private u = 0;
   private y = 55;
+  private raised = 0;
   private readonly look = new THREE.Vector3();
   private readonly want = new THREE.Vector3();
   private readonly wantLook = new THREE.Vector3();
@@ -37,7 +40,11 @@ export class CameraRig {
 
   private scale() {
     const half = Math.tan((this.fov * Math.PI) / 360) * CHASE_DISTANCE;
-    return { u: (half * this.camera.aspect) / 0.417, y: half / 0.28, lift: 2.3 / 0.28 };
+    return {
+      u: (half * this.camera.aspect) / 0.417,
+      y: half / 0.28,
+      lift: (2.3 + this.raised) / 0.28,
+    };
   }
 
   /** The place in the canyon that a point on the screen means. */
@@ -64,9 +71,10 @@ export class CameraRig {
         Math.max(5, run.y + 3.4 + Math.sin(sway * 1.3) * 3),
       ),
     );
-    // the words are on the left on a wide screen, so the jet flies on the right
+    // the words are on the left of a wide screen and at the foot of a tall one
+    const wide = this.camera.aspect > 1.1;
     this.look.set(
-      ...canyon.position(run.s - 10, run.u + (this.camera.aspect > 1.1 ? 12 : 0), run.y + 1),
+      ...canyon.position(run.s - 10, run.u + (wide ? 16.5 : 0), run.y + (wide ? 1 : -9)),
     );
     this.bank(canyon.heading(run.s), Math.sin(sway * 0.9) * 0.12);
     this.zoom(TITLE_FOV, 4, dt);
@@ -78,7 +86,8 @@ export class CameraRig {
     const crashed = run.state === 'crashed';
     const follow = ease(crashed ? 1 : 9, dt);
     this.u += (run.u * 0.5 - this.u) * follow;
-    this.y += (55 + (run.y - 55) * 0.72 + 3 - this.y) * follow;
+    this.raised = canyon.open ? RAISED : 0;
+    this.y += (55 + (run.y - 55) * 0.72 + 3 + this.raised - this.y) * follow;
     const s = run.s - CHASE_DISTANCE - (crashed ? run.crashedFor * 9 : 0);
     const [u, y] = this.keepOutOfRock(run, s, this.u, this.y);
     this.camera.position.set(...canyon.position(s, u, Math.max(3.5, y)));

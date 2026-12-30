@@ -1,6 +1,6 @@
 # Last Swerve design system
 
-**Subject.** A jet with no guns, flying low through a storm canyon, that climbs out into evening cloud.
+**Subject.** A jet flying low through a storm canyon, that climbs out into evening cloud.
 **Who it is for.** Someone walking past a booth who has ten seconds, and the crowd behind them.
 **The one memorable thing.** The live 3D scene. Everything drawn over it stays quiet.
 
@@ -13,7 +13,10 @@
 | Cloud | `#F3EFE9` | Cloud 9 in evening light | Text |
 | Mist | `#B9C6CF` | Spray | Second text |
 | Nine blue | `#19B5FE` | The lights that fill as targets fall | The one button, lights, the player's own line |
-| Missile | `#FF4B2B` | The missile | Danger only, never decoration |
+| Missile | `#FF4B2B` | The missile | Danger, and the red dots that stop time |
+
+Each level has its own light, so a picture of one is never taken for another: late sun in the canyon, moonlight over
+the clouds, and a fire-red sky around the flagship. Each ends in a different sky too: evening, dawn, and full morning.
 
 ## Type
 
@@ -46,7 +49,7 @@ Words are left aligned. No cards: words sit on the scene, over a shade that fade
 ## Rules
 
 - The picture is always live. No screen hides it completely.
-- One button per screen. Its right edge is cut like a swept wing.
+- One main button per screen, and one button in flight. Its right edge is cut like a swept wing.
 - Motion answers something the player did: a light fills, a row overtakes, a number lands. Nothing loops for show.
 - `prefers-reduced-motion` turns off camera shake, blur and flashes, and rows change place at once.
 - Text is at least 4.5:1 against what is behind it, checked on real frames.

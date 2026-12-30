@@ -18,7 +18,9 @@ test('a stand-in player flies a whole run, from the first press to the name', as
   await expect(page.locator('#naming-title')).toHaveText('You made the ninth moment. Whose is it?');
   await page.keyboard.type('Ada');
   await page.keyboard.press('Enter');
-  await expect(page.locator('#moments .yours')).toContainText('Ada brings down the flagship');
+  await expect(page.locator('#moments .yours')).toContainText(
+    'Ada brings down nine ships with no guns',
+  );
   expect(problems).toEqual([]);
 });
 

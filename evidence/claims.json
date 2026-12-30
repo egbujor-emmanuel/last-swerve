@@ -1,0 +1,17 @@
+{
+  "about": "Every number the README states, where it comes from, and the words it is stated in.",
+  "claims": [
+    { "id": "days-won", "says": "All three levels, on 365 of 365 days in 2027", "from": "fairness.json" },
+    { "id": "win-mean", "says": "77, 62 and 57 seconds on average", "from": "fairness.json" },
+    { "id": "longest", "says": "The longest of 3,285 flights took 128 seconds", "from": "fairness.json" },
+    { "id": "win-rate", "says": "wins 60%, 53% and 40% of its flights", "from": "fairness.json" },
+    { "id": "hand", "says": "a 0.25 s reaction and an unsteady hand", "from": "fairness.json" },
+    { "id": "players", "says": "{players} players in a row", "from": "soak.json" },
+    { "id": "frames", "says": "60 frames a second", "from": "soak.json" },
+    { "id": "memory", "says": "steady memory", "from": "soak.json" },
+    { "id": "unit-tests", "says": "{unit} tests on the rules, scores and names", "from": "tests/unit" },
+    { "id": "browser-tests", "says": "{browser} tests that play the built game", "from": "tests/e2e" },
+    { "id": "moments", "says": "Eight true moments", "from": "src/core/moments.ts" },
+    { "id": "size", "says": "about a megabyte", "from": "dist" }
+  ]
+}

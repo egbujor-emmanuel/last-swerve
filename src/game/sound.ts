@@ -212,8 +212,59 @@ export class Sound {
     for (const note of [55, 58.3, 82.4]) this.tone(note, 0.1, 2.8, 0.22, 'sawtooth');
   }
 
-  /** A new level: two notes up, held. */
-  level(): void {
+  /** One shot of the guns. They fire fast, so each one is short and quiet. */
+  shot(): void {
+    this.noise({ type: 'bandpass', from: 2300, to: 420, level: 0.3, seconds: 0.075, q: 0.6 });
+    this.tone(168, 0, 0.06, 0.1, 'square');
+  }
+
+  spark(): void {
+    this.tone(1900 + Math.random() * 500, 0, 0.05, 0.05, 'square');
+  }
+
+  /** Many missiles leave, one after the other. */
+  volley(count: number): void {
+    for (let i = 0; i < count; i++)
+      this.noise({
+        type: 'bandpass',
+        from: 700 + i * 90,
+        to: 2900,
+        level: 0.26,
+        seconds: 0.5,
+        q: 1,
+        delay: i * 0.07,
+      });
+    [988, 988, 988].forEach((note, i) => this.tone(note, i * 0.11, 0.08, 0.1, 'square'));
+  }
+
+  private glide(from: number, to: number, seconds: number, level: number): void {
+    if (!this.context) return;
+    const start = this.context.currentTime;
+    const wave = this.context.createOscillator();
+    const gain = this.context.createGain();
+    wave.type = 'triangle';
+    wave.frequency.setValueAtTime(from, start);
+    wave.frequency.exponentialRampToValueAtTime(to, start + seconds);
+    gain.gain.setValueAtTime(level, start);
+    gain.gain.exponentialRampToValueAtTime(0.0008, start + seconds * 1.3);
+    wave.connect(gain).connect(this.out);
+    wave.start(start);
+    wave.stop(start + seconds * 1.35);
+  }
+
+  /** Time stops: everything winds down. */
+  stopTime(): void {
+    this.glide(740, 62, 0.55, 0.34);
+    this.noise({ type: 'lowpass', from: 3800, to: 90, level: 0.5, seconds: 0.7 });
+  }
+
+  /** And starts again. */
+  startTime(): void {
+    this.glide(90, 620, 0.3, 0.22);
+  }
+
+  /** The next leg of a level: three notes up, held. */
+  nextLeg(): void {
     [392, 587.3, 784].forEach((note, i) => this.tone(note, 0.5 + i * 0.13, 1.1, 0.13));
   }
 

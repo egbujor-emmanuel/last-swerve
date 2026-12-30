@@ -12,14 +12,16 @@ export interface SkillReport {
   readonly typicalMs: number | null;
   /** Nearest a missile came without hitting, in metres. */
   readonly closest: number | null;
+  /** The part of the shots that hit something, from 0 to 1. Null when none were fired. */
+  readonly accuracy: number | null;
 }
-
-export const NO_SKILL: SkillReport = { reactionMs: null, typicalMs: null, closest: null };
 
 export class SkillMeter {
   private locked: { at: number; u: number; y: number } | null = null;
   private readonly reactions: number[] = [];
   private closest: number | null = null;
+  private fired = 0;
+  private landed = 0;
 
   /** The missile has committed, and SWERVE is on the screen. */
   lock(nowMs: number, u: number, y: number): void {
@@ -38,7 +40,20 @@ export class SkillMeter {
   /** The missile went past at this distance. */
   pass(distance: number): void {
     this.locked = null;
+    this.near(distance);
+  }
+
+  /** One of a net went past. */
+  near(distance: number): void {
     this.closest = this.closest === null ? distance : Math.min(this.closest, distance);
+  }
+
+  shot(): void {
+    this.fired++;
+  }
+
+  onTarget(): void {
+    this.landed++;
   }
 
   /** The jet was lost or the game was paused, so this swerve has no honest reaction time. */
@@ -52,6 +67,7 @@ export class SkillMeter {
       reactionMs: sorted[0] ?? null,
       typicalMs: sorted[sorted.length >> 1] ?? null,
       closest: this.closest,
+      accuracy: this.fired ? Math.min(1, this.landed / this.fired) : null,
     };
   }
 }

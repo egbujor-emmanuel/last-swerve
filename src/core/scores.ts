@@ -1,12 +1,15 @@
-/** The day's list. Pure functions over plain data: where it is stored is someone else's job. */
+/** The day's lists, one for each level. Pure functions over plain data: where it is stored is someone else's job. */
+import { isLevel } from './levels';
 import { NO_NAME, cleanName, isFriendlyName } from './names';
 import { LIGHTS } from './run';
 
 export interface Score {
   readonly id: string;
   readonly name: string;
+  /** 0, 1 or 2: its place in LEVELS. */
+  readonly level: number;
   readonly lights: number;
-  /** Flying time when the last ship was hit. */
+  /** Flying time when the last target was hit. */
   readonly seconds: number;
   readonly reactionMs: number | null;
   /** When it was flown, in milliseconds since 1970. */
@@ -34,16 +37,19 @@ export function canyonOfTheDay(time: number): number {
   return Math.round(Date.UTC(year, month - 1, day) / 86_400_000) % 10_000;
 }
 
-export const scoresOfDay = (scores: readonly Score[], time: number): Score[] => {
+export const scoresOfDay = (scores: readonly Score[], time: number, level: number): Score[] => {
   const day = dayOf(time);
-  return scores.filter((score) => dayOf(score.at) === day).sort(compareScores);
+  return scores
+    .filter((score) => score.level === level && dayOf(score.at) === day)
+    .sort(compareScores);
 };
 
 /** The place a run would take today, counting from 1. */
 export const placeToday = (scores: readonly Score[], score: Score): number =>
   1 +
-  scoresOfDay(scores, score.at).filter((s) => s.id !== score.id && compareScores(s, score) < 0)
-    .length;
+  scoresOfDay(scores, score.at, score.level).filter(
+    (other) => other.id !== score.id && compareScores(other, score) < 0,
+  ).length;
 
 export const addScore = (scores: readonly Score[], score: Score): Score[] =>
   [...scores.filter((s) => s.id !== score.id), score].slice(-MOST_KEPT);
@@ -61,14 +67,16 @@ const isNumber = (value: unknown, low: number, high: number): value is number =>
 
 function readScore(value: unknown): Score | null {
   if (typeof value !== 'object' || value === null) return null;
-  const { id, name, lights, seconds, reactionMs, at } = value as Record<string, unknown>;
+  const { id, name, level = 0, lights, seconds, reactionMs, at } = value as Record<string, unknown>;
   if (typeof id !== 'string' || !id || id.length > 64 || typeof name !== 'string') return null;
+  if (!isLevel(level)) return null;
   if (!isNumber(lights, 0, LIGHTS) || !Number.isInteger(lights)) return null;
   if (!isNumber(seconds, 0, 3600) || !isNumber(at, 0, 8.64e15)) return null;
   const clean = cleanName(name).trim();
   return {
     id,
     name: clean && isFriendlyName(clean) ? clean : NO_NAME,
+    level,
     lights,
     seconds,
     reactionMs: isNumber(reactionMs, 0, 60_000) ? reactionMs : null,
@@ -96,10 +104,11 @@ const cell = (value: string): string => {
 
 export const toCsv = (scores: readonly Score[]): string =>
   [
-    'day,name,lights,seconds,fastest reaction ms,time',
+    'day,level,name,lights,seconds,fastest reaction ms,time',
     ...scores.map((s) =>
       [
         dayOf(s.at),
+        s.level + 1,
         cell(s.name),
         s.lights,
         s.seconds.toFixed(2),

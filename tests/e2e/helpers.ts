@@ -5,6 +5,11 @@ export interface Handles {
     mode: string;
     autopilot: unknown;
     run: {
+      s: number;
+      stops: number;
+      stopped: number;
+      bandits: unknown[];
+      rockets: unknown[];
       lights: number;
       jets: number;
       shield: number;
@@ -37,6 +42,20 @@ export async function openGame(page: Page): Promise<string[]> {
   return problems;
 }
 
+/** Picks a level on the start screen and flies it. */
+export async function startLevel(page: Page, level: 1 | 2 | 3): Promise<void> {
+  await page.click(`#levels label:nth-of-type(${level})`);
+  await page.click('#play');
+  await expect.poll(() => page.evaluate(() => window.lastSwerve.game.mode)).toBe('flying');
+}
+
+/** Hands the jet to a stand-in player with a steady hand. */
+export const autopilot = (page: Page): Promise<void> =>
+  page.evaluate(() => {
+    const { game, Pilot } = window.lastSwerve;
+    game.autopilot = new Pilot({ delay: 0.05, shake: 0 });
+  });
+
 /** Ends the run at this point, the way the rules do it, without flying for a minute first. */
 export async function endRun(page: Page, lights: number, seconds: number): Promise<void> {
   await page.evaluate(
@@ -44,11 +63,11 @@ export async function endRun(page: Page, lights: number, seconds: number): Promi
       const { run } = window.lastSwerve.game;
       Object.assign(run, { lights: hits, lastHitAt: time });
       if (hits === 9) {
-        Object.assign(run, { state: 'won', ship: null, missile: null });
+        Object.assign(run, { state: 'won', ship: null, missile: null, bandits: [], rockets: [] });
         run.events.push({ type: 'won' });
       } else {
-        // the last jet goes into the water
-        Object.assign(run, { jets: 1, shield: 0, y: 1 });
+        // the last jet is lost
+        Object.assign(run, { jets: 0, state: 'crashed', crashedFor: 0 });
       }
     },
     [lights, seconds] as const,

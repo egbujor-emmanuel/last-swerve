@@ -2,7 +2,13 @@
 import * as THREE from 'three';
 import type { Point } from '../core/canyon';
 import type { Run } from '../core/run';
-import { copyAircraft, createJet, createMissile, createShip } from '../render/aircraft';
+import {
+  copyAircraft,
+  createBandit,
+  createJet,
+  createMissile,
+  createShip,
+} from '../render/aircraft';
 import { Fireballs } from '../render/fireballs';
 import type { Aircraft } from '../render/hull';
 import {
@@ -48,8 +54,30 @@ export const TITLE_REACH: Reach = { behind: 1500, chunks: 10, obstacles: 200 };
 
 /** More mines than this are never in the air at once. */
 const MINES_SEEN = 4;
+/** The largest pack, two full nets, and every shot that can be on its way at once. */
+const BANDITS_SEEN = 4;
+const ROCKETS_SEEN = 14;
+const SHOTS_SEEN = 40;
+const SHOT_LENGTH = 24;
+/** The guns are in the wings, and their two lines meet this far ahead. */
+const GUN_ASIDE = 3.6;
+const GUNS_MEET = 225;
 
 const projected = new THREE.Vector3();
+const placed = new THREE.Object3D();
+
+const copies = (craft: Aircraft, count: number): Aircraft[] =>
+  Array.from({ length: count }, () => copyAircraft(craft));
+
+/** Streaks of light, brighter than white so that they glow. */
+function createShots(): THREE.InstancedMesh {
+  const streak = new THREE.CylinderGeometry(0.3, 0.62, SHOT_LENGTH, 6).rotateX(-Math.PI / 2);
+  const light = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 6.5, 9) });
+  const shots = new THREE.InstancedMesh(streak, light, SHOTS_SEEN);
+  shots.frustumCulled = false;
+  shots.count = 0;
+  return shots;
+}
 
 export class Stage {
   readonly renderer: THREE.WebGLRenderer;
@@ -63,7 +91,10 @@ export class Stage {
   readonly lock: Machine = createLock();
   readonly flagship = createFlagship();
   readonly mines: Machine[] = Array.from({ length: MINES_SEEN }, createMine);
-  /** One for each moment in Cloud9's history. */
+  readonly bandits: Aircraft[];
+  readonly rockets: Aircraft[];
+  readonly shots = createShots();
+  /** One for each moment of the level. */
   readonly wingmen: Aircraft[] = Array.from({ length: 8 }, () => copyAircraft(this.jet));
   readonly shards = new Shards();
   readonly mist = new Mist();
@@ -77,6 +108,9 @@ export class Stage {
   private size = { width: 1, height: 1 };
 
   constructor(readonly canvas: HTMLCanvasElement) {
+    const bandit = createBandit();
+    this.bandits = [bandit, ...copies(bandit, BANDITS_SEEN - 1)];
+    this.rockets = copies(this.missile, ROCKETS_SEEN);
     this.renderer = new THREE.WebGLRenderer({
       canvas,
       antialias: false,
@@ -91,11 +125,11 @@ export class Stage {
     this.pipeline = new Pipeline(this.renderer);
     this.scene.add(this.sky, this.jet.model, this.ship.model, this.missile.model);
     this.scene.add(...this.machines.map(({ model }) => model));
-    for (const { model } of this.wingmen) {
+    for (const { model } of [...this.wingmen, ...this.bandits, ...this.rockets]) {
       model.visible = false;
       this.scene.add(model);
     }
-    this.scene.add(this.fireballs.mesh, this.mist.mesh, ...this.shards.meshes);
+    this.scene.add(this.shots, this.fireballs.mesh, this.mist.mesh, ...this.shards.meshes);
   }
 
   private get machines(): Machine[] {
@@ -116,6 +150,7 @@ export class Stage {
 
   stream(run: Run, reach: Reach, budget = 1): void {
     const { canyon } = run;
+    if (canyon.open) return;
     const first = Math.max(0, Math.floor((run.s - reach.behind) / CHUNK_LENGTH));
     const last = first + reach.chunks;
     for (const [index, chunk] of this.chunks)
@@ -164,7 +199,13 @@ export class Stage {
     this.mist.clear();
     this.fireballs.clear();
     this.shards.clear();
-    for (const { model } of [...this.wingmen, ...this.machines]) model.visible = false;
+    for (const { model } of this.extras) model.visible = false;
+    this.shots.count = 0;
+  }
+
+  /** Everything that is only there some of the time. */
+  private get extras(): Machine[] {
+    return [...this.wingmen, ...this.bandits, ...this.rockets, ...this.machines];
   }
 
   /** The graphics memory of a mesh is not freed by itself: a booth would run out in an afternoon. */
@@ -184,6 +225,23 @@ export class Stage {
     craft.model.rotation.set(pitch, -run.canyon.heading(s) - yaw, roll, 'YXZ');
     craft.model.updateMatrixWorld();
     return position;
+  }
+
+  placeShots(run: Run): void {
+    const streaks = run.shots
+      .flatMap(({ ahead, u, y }) => {
+        const aside = GUN_ASIDE * Math.max(0, 1 - ahead / GUNS_MEET);
+        return [-aside, aside].map((offset) => ({ s: run.s + ahead, u: u + offset, y }));
+      })
+      .slice(0, SHOTS_SEEN);
+    streaks.forEach(({ s, u, y }, i) => {
+      placed.position.set(...run.canyon.position(s, u, y - 0.6));
+      placed.rotation.set(0, -run.canyon.heading(s), 0);
+      placed.updateMatrix();
+      this.shots.setMatrixAt(i, placed.matrix);
+    });
+    this.shots.count = streaks.length;
+    this.shots.instanceMatrix.needsUpdate = true;
   }
 
   /** Where a place in the canyon is on the screen, in CSS pixels. */
@@ -209,6 +267,7 @@ export class Stage {
           this.sky,
           this.fireballs.mesh,
           this.mist.mesh,
+          this.shots,
           ...this.shards.meshes,
           this.jet.flame,
           this.ship.flame,
@@ -241,7 +300,7 @@ export class Stage {
       .multiplyScalar(80)
       .add(this.camera.position);
     const at = inFront.toArray() as unknown as Point;
-    const things = [this.jet, this.ship, this.missile, ...this.machines];
+    const things = [this.jet, this.ship, this.missile, ...this.extras];
     for (const { model } of things) {
       model.position.copy(inFront);
       model.updateMatrixWorld();
@@ -253,12 +312,14 @@ export class Stage {
     this.fireballs.update(0.01, this.camera);
     this.shards.break({ at, size: [1, 1, 1], heading: 0, push: new THREE.Vector3() });
     this.fireballs.paint(this.renderer, 64);
+    this.shots.count = 1;
     this.renderer.compile(this.scene, this.camera);
     this.render({ speed: 0, flash: 0, white: 0, grey: 0, rays: 1 }, [
       run.canyon.position(run.s, 0, 0),
       run.canyon.position(run.s, 0, 0),
     ]);
-    for (const { model } of this.machines) model.visible = false;
+    for (const { model } of this.extras) model.visible = false;
+    this.shots.count = 0;
     this.mist.clear();
     this.fireballs.clear();
     this.shards.clear();

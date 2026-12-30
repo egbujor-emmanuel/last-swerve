@@ -10,6 +10,8 @@ const CHANNEL = 'last-swerve';
 /** What the big screen shows while someone is flying. */
 export interface LiveRun {
   readonly mode: 'waiting' | 'flying' | 'ended';
+  /** The level being flown, or the one chosen on the start screen. */
+  readonly level: number;
   readonly lights: number;
   readonly jets: number;
   readonly seconds: number;

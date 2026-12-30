@@ -2,7 +2,6 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { seededRandom } from '../../src/core/math';
 import { Pilot } from '../../src/core/pilot';
-import { LEVELS, SHIPS_ONLY } from '../../src/core/levels';
 import { JETS, STEP, createRun, hitAt, stepRun, takeEvents, type Run } from '../../src/core/run';
 import { CANYON_LENGTH, rimHeight, wallDistance } from '../../src/core/canyon';
 
@@ -29,7 +28,7 @@ const flyFor = (run: Run, seconds: number, u = 0, y = 55) => {
 
 describe('the rules match the version that was approved by playing it', () => {
   test.each(flights)('canyon $seed flown with $delay s delay', (flight) => {
-    const run = createRun(flight.seed, SHIPS_ONLY);
+    const run = createRun(flight.seed);
     const pilot = new Pilot(flight, seededRandom(flight.seed * 31));
     let events = 0;
     const samples: number[][] = [];
@@ -98,8 +97,8 @@ describe('crashes', () => {
 });
 
 describe('the missile', () => {
-  const lockedRun = (levels = LEVELS) => {
-    const run = createRun(3, levels);
+  const lockedRun = () => {
+    const run = createRun(3);
     run.shield = 0;
     run.s = 200;
     run.y = 55;
@@ -147,7 +146,7 @@ describe('the missile', () => {
   });
 
   test('the ninth ship wins the run', () => {
-    const run = lockedRun(SHIPS_ONLY);
+    const run = lockedRun();
     run.lights = 8;
     expect(flyFor(run, 1, 34, 60)).toContain('won');
     expect(run.state).toBe('won');

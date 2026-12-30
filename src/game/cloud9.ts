@@ -1,12 +1,12 @@
 /**
- * The ending. The jet climbs out of the canyon into Cloud 9, and eight jets come up beside it,
- * one for each moment in Cloud9's history. The player flies at the front, as the ninth.
+ * The ending. The jet climbs into Cloud 9, and eight jets come up beside it, one for each moment
+ * of the level. The player flies at the front, as the ninth.
  */
-import { MOMENTS } from '../core/moments';
 import { clamp, smoothstep } from '../core/math';
-import type { Run } from '../core/run';
+import { LIGHTS, type Run } from '../core/run';
 import { openSky } from '../core/canyon';
-import { setAboveClouds } from '../render/world';
+import { setPlace } from '../render/world';
+import { CloudSea } from './clouds';
 import type { Placement, Stage } from './stage';
 
 const WHITE_OUT = 3;
@@ -15,9 +15,12 @@ const BETWEEN_JETS = 1.05;
 const JOINING = 1.7;
 const CRUISE = 90;
 const PUFFS = 400;
+/** The top of the cloud, under the jets. */
+const CLOUD_BELOW = 78;
+const JOINERS = LIGHTS - 1;
 
 /** When all eight are in place, counted from the moment the clouds open. */
-export const ALL_JOINED = FIRST_JET + BETWEEN_JETS * (MOMENTS.length - 1) + JOINING;
+export const ALL_JOINED = FIRST_JET + BETWEEN_JETS * (JOINERS - 1) + JOINING;
 
 export interface Wing {
   readonly u: number;
@@ -36,9 +39,10 @@ export const wingPosition = (index: number, width: number): Wing => {
 };
 
 export class Cloud9 {
-  /** Seconds since the ninth ship. */
+  /** Seconds since the ninth light. */
   seconds = 0;
   private joined = 0;
+  private sea: CloudSea | null = null;
 
   constructor(
     private readonly stage: Stage,
@@ -73,7 +77,7 @@ export class Cloud9 {
   /** The latest moment to be shown in full, or null between them. */
   get arriving(): number | null {
     const index = Math.floor((this.aboveFor - FIRST_JET) / BETWEEN_JETS);
-    return this.above && index >= 0 && !this.complete ? Math.min(index, MOMENTS.length - 1) : null;
+    return this.above && index >= 0 && !this.complete ? Math.min(index, JOINERS - 1) : null;
   }
 
   update(run: Run, dt: number, speed: number): void {
@@ -86,43 +90,18 @@ export class Cloud9 {
     }
     if (!wasAbove) this.open(run);
     run.s += CRUISE * dt;
-    this.rollClouds(run);
+    this.sea?.roll(run);
     this.flyWing(run);
   }
 
   private open(run: Run): void {
     this.stage.clear();
-    setAboveClouds(true);
-    run.canyon = openSky(run.canyon);
+    setPlace(run.level, 'ending');
+    run.canyon = openSky(run.canyon.seed);
     run.s = 0;
     run.u = 0;
-    for (let i = 0; i < PUFFS; i++)
-      this.addCloud(run, run.s - 190 + Math.pow(Math.random(), 0.75) * 2600);
-  }
-
-  private addCloud(run: Run, s: number): void {
-    const ahead = Math.max(0, s - run.s);
-    const tower = ahead > 500 && Math.random() < 0.1 ? 70 : 0;
-    this.stage.mist.add({
-      at: run.canyon.position(
-        s,
-        (Math.random() - 0.5) * (420 + ahead * 1.7),
-        run.y - 78 - ahead * 0.035 - Math.random() * 22 + tower,
-      ),
-      size: 32 + Math.random() * 30 + ahead * 0.045,
-      opacity: 0.62,
-      life: 400,
-      age: 40,
-      white: 0.62,
-      grow: 0,
-      s,
-    });
-  }
-
-  /** Cloud that has gone by is used again far ahead, so this can stay on screen all day. */
-  private rollClouds(run: Run): void {
-    const passed = this.stage.mist.dropBehind(run.s - 200);
-    for (let i = 0; i < passed; i++) this.addCloud(run, run.s + 2100 + Math.random() * 400);
+    this.sea = new CloudSea(this.stage, PUFFS, run.y - CLOUD_BELOW);
+    this.sea.fill(run);
   }
 
   /** Puts each jet where it should be now. Also used to pose them for a picture of another shape. */

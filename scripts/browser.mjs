@@ -6,6 +6,8 @@ export async function openGame({
   width = 1366,
   height = 768,
   page: path = '#watch',
+  clock = null,
+  day = null,
   ...context
 } = {}) {
   const server = await preview({ preview: { port: 0, host: '127.0.0.1' }, logLevel: 'error' });
@@ -34,10 +36,14 @@ export async function openGame({
       (m) => ['error', 'warning'].includes(m.type()) && problems.push(m.text().slice(0, 300)),
     );
   };
+  // a film moves time itself, and can choose the day, which chooses the canyon
+  if (day) await ctx.clock.setFixedTime(new Date(day));
+  if (clock) await ctx.addInitScript({ path: clock });
   const page = await ctx.newPage();
   listen(page);
   await page.goto(base + path);
-  if (path.startsWith('#')) await page.waitForSelector('#title:not([hidden])');
+  if (path.startsWith('#'))
+    await page.waitForSelector('#title:not([hidden])', { state: clock ? 'attached' : 'visible' });
   return {
     page,
     base,

@@ -28,6 +28,7 @@ await page.evaluate(
         list.map((name, i) => ({
           id: `s${i}`,
           name,
+          level: i % 3 === 2 ? 1 : 0,
           lights: i < 4 ? 9 : 9 - (i - 2),
           seconds: 58.31 + i * 4.37,
           reactionMs: 190 + i * 21,
@@ -52,7 +53,7 @@ await shot(page, 'p-staff');
 const phone = await context.newPage();
 listen(phone);
 await phone.setViewportSize({ width: 390, height: 844 });
-await phone.goto(`${base}moment.html#n=Ada&t=61.23&d=2027-01-12`);
+await phone.goto(`${base}moment.html#n=Ada&t=61.23&d=2027-01-12&l=3`);
 await phone.waitForSelector('#picture:not([hidden])');
 await shot(phone, 'p-phone');
 console.log(problems.filter((p) => !p.includes('Service Worker')).join('\n') || 'no errors');

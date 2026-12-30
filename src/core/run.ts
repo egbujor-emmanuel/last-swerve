@@ -1,6 +1,6 @@
 /**
- * One run, from launch to the ninth light or the last jet. No drawing, no clock, no randomness.
- * What a run is made of is in `state.ts`, and what there is to hit in each level is in `targets.ts`.
+ * One run, from launch to the ninth light or the last jet. No drawing, no clock, no chance.
+ * What a run is made of is in `state.ts`, and what there is to hit is in `targets.ts` and `pack.ts`.
  */
 import {
   CANYON_LENGTH,
@@ -11,9 +11,13 @@ import {
   type Obstacle,
 } from './canyon';
 import { clamp, ease } from './math';
+import { fireGuns, moveShots, packLock } from './pack';
+import { moveRockets } from './rockets';
 import {
   CLOSING_SPEED,
   MISSILE_START,
+  answerWithNet,
+  flagshipLock,
   isInReach,
   lockDistance,
   missileSpeed,
@@ -24,6 +28,7 @@ import {
 import {
   JETS,
   LIGHTS,
+  STOPS,
   forwardSpeed,
   obstaclesNear,
   taskOf,
@@ -43,10 +48,13 @@ const RESPAWN_SECONDS = 1.35;
 const SHIELD_SECONDS = 2.4;
 const MISSILE_RANGE = 620;
 const PASSING_SPEED = 460;
-/** A quiet moment to read what the next level asks for. */
-const LEVEL_PAUSE = 1.6;
-/** Time to see an engine burn and to cross over to the next one. */
-const ENGINE_PAUSE = 1.5;
+/** A quiet moment to read what the next leg asks for. */
+const LEG_PAUSE = 1.6;
+/** How long time stands still, and how much of it still trickles through. */
+export const STOP_SECONDS = 1.6;
+const TRICKLE = 0.045;
+/** Above the clouds the jet stays clear of them. */
+const LOWEST_IN_SKY = 14;
 
 /** What a thing of this size would hit here, or null if the air is clear. */
 export function hitAt(
@@ -56,6 +64,7 @@ export function hitAt(
   y: number,
   size = 0,
 ): Obstacle | 'water' | 'wall' | null {
+  if (run.canyon.open) return null;
   if (y < 2.2 + size * 0.4) return 'water';
   const side = u < 0 ? -1 : 1;
   const { shape } = run.canyon;
@@ -85,6 +94,9 @@ function crash(run: Run, cause: CrashCause): void {
   run.crashedFor = 0;
   run.events.push({ type: 'crash', cause, s: run.s, u: run.u, y: run.y });
   run.missile = null;
+  run.rockets = [];
+  run.shots = [];
+  run.stopped = 0;
 }
 
 function waitForNextJet(run: Run, dt: number): void {
@@ -102,6 +114,7 @@ function waitForNextJet(run: Run, dt: number): void {
   run.y = 58;
   run.speedU = run.speedY = 0;
   run.untilMissile = Math.max(run.untilMissile, 1.6);
+  if (taskOf(run) === 'pack') run.untilVolley = Math.max(run.untilVolley, 1.4);
   run.events.push({ type: 'respawn' });
 }
 
@@ -201,7 +214,7 @@ function moveMissile(run: Run, dt: number): void {
   if (missile.ahead > 4) strikeAhead(run, missile);
 }
 
-/** One more light is on. The last one in a level opens the next, and gives a lost jet back. */
+/** One more light is on. The last one in a leg opens the next, and gives a lost jet back. */
 function lightUp(run: Run, at: { s: number; u: number; y: number }): void {
   const task = taskOf(run);
   run.lights++;
@@ -209,23 +222,28 @@ function lightUp(run: Run, at: { s: number; u: number; y: number }): void {
   run.events.push({ type: 'hit', ...at, lights: run.lights, task });
   run.missile = null;
   run.untilShip = 0.5;
-  run.untilMissile = task === 'flagship' ? ENGINE_PAUSE : 0.8;
-  const done = run.lights - run.levelStart >= run.levels[run.level]!.lights;
+  run.untilMissile = 0.8;
+  if (run.level.power === 'stop') run.stops = Math.min(STOPS, run.stops + 1);
+  const done = run.lights - run.legStart >= run.level.legs[run.leg]!.lights;
   if (task !== 'flagship' || done) run.ship = null;
+  else answerWithNet(run);
   if (run.lights === LIGHTS) {
     run.state = 'won';
     run.mines = [];
+    run.rockets = [];
+    run.shots = [];
+    run.stopped = 0;
     run.events.push({ type: 'won' });
-  } else if (done) startLevel(run, run.level + 1);
+  } else if (done) startLeg(run, run.leg + 1);
 }
 
-function startLevel(run: Run, level: number): void {
-  const jet = run.jets < JETS;
+function startLeg(run: Run, leg: number): void {
+  const jet = run.jets < JETS && run.level.power === 'stop';
   if (jet) run.jets++;
-  run.level = level;
-  run.levelStart = run.lights;
-  run.untilShip = LEVEL_PAUSE;
-  run.events.push({ type: 'level', level, jet });
+  run.leg = leg;
+  run.legStart = run.lights;
+  run.untilShip = LEG_PAUSE;
+  run.events.push({ type: 'leg', leg, jet });
 }
 
 const shipPlace = (run: Run, { ahead, u, y }: { ahead: number; u: number; y: number }) => ({
@@ -258,21 +276,60 @@ function strikeAhead(run: Run, missile: Missile): void {
   }
   run.missile = null;
   run.untilMissile = 0.95 - Math.min(0.35, run.lights * 0.045);
+  if (taskOf(run) === 'flagship') answerWithNet(run);
 }
 
-/** Move the run on by `dt` seconds, with the player pointing at (targetU, targetY). */
-export function stepRun(run: Run, targetU: number, targetY: number, dt: number): void {
+/** Level three: a press stops everything but the jet. Returns how much time passes for the rest. */
+function stopTime(run: Run, pressed: boolean, dt: number): number {
+  if (run.stopped > 0) {
+    run.stopped = Math.max(0, run.stopped - dt);
+    if (run.stopped === 0) run.events.push({ type: 'go' });
+  } else if (pressed && run.stops > 0) {
+    run.stops--;
+    run.stopped = STOP_SECONDS;
+    run.events.push({ type: 'stop' });
+  }
+  return run.stopped > 0 ? dt * TRICKLE : dt;
+}
+
+/** The nets that come from in front, and the guns that answer them. */
+function fight(run: Run, pressing: boolean, dt: number): void {
+  if (run.level.power === 'guns') {
+    fireGuns(run, pressing, dt);
+    const down = moveShots(run, dt);
+    if (down) lightUp(run, shipPlace(run, down));
+    if (run.state !== 'flying') return;
+  }
+  if (!run.rockets.length) return;
+  const lockAt = taskOf(run) === 'flagship' ? flagshipLock(run) : packLock(run);
+  if (moveRockets(run, dt, lockAt)) crash(run, 'missile');
+}
+
+/**
+ * Move the run on by `dt` seconds, with the player pointing at (targetU, targetY). `pressing` is
+ * the one button: it fires the guns in level two and stops time in level three.
+ */
+export function stepRun(
+  run: Run,
+  targetU: number,
+  targetY: number,
+  dt: number,
+  pressing = false,
+): void {
   if (run.state === 'flying') run.seconds += dt;
   run.shield = Math.max(0, run.shield - dt);
   if (run.state === 'crashed') return waitForNextJet(run, dt);
   if (run.state !== 'flying') return;
 
-  run.s += forwardSpeed(run) * dt;
-  flyTowards(run, targetU, targetY, dt);
+  const world = stopTime(run, pressing && !run.pressing, dt);
+  run.pressing = pressing;
+  run.s += forwardSpeed(run) * world;
+  flyTowards(run, targetU, run.canyon.open ? Math.max(LOWEST_IN_SKY, targetY) : targetY, dt);
   if (touchRock(run) || touchTarget(run)) return;
-  moveTarget(run, dt);
-  launchMissile(run, dt);
-  moveMissile(run, dt);
+  moveTarget(run, world);
+  launchMissile(run, world);
+  moveMissile(run, world);
+  if (run.state === 'flying') fight(run, pressing, world);
 
   if (run.state === 'flying' && run.s > CANYON_LENGTH - 600) {
     run.state = 'over';

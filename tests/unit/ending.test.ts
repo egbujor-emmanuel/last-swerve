@@ -1,9 +1,9 @@
 import { expect, test } from 'vitest';
-import { createCanyon, openSky } from '../../src/core/canyon';
+import { openSky } from '../../src/core/canyon';
 import { nearest } from '../../src/ui/focus';
 
 test('above the clouds the way ahead is straight, however long the jets fly', () => {
-  const sky = openSky(createCanyon(7));
+  const sky = openSky(7);
   const [x0, , z0] = sky.position(0, 0, 50);
   const [x1, y1, z1] = sky.position(90_000, 0, 50);
   expect(y1).toBe(50);

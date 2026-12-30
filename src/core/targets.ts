@@ -1,9 +1,12 @@
 /**
- * What there is to hit, level by level: an enemy ship, a gate with a sliding lock, or the
- * flagship with its three engines. The missile is always the same; only its target changes.
+ * What there is to line up with: an enemy ship, a gate with a sliding lock, or the flagship with
+ * its six engines. The missile is always the same; only its target changes. The jets of level two
+ * are in `pack.ts`.
  */
 import { archHeight, wallDistance } from './canyon';
 import { clamp, ease } from './math';
+import { movePack } from './pack';
+import { fireVolley } from './rockets';
 import {
   SHIP_HIT_RADIUS,
   forwardSpeed,
@@ -27,7 +30,7 @@ const FIRING_RANGE = 260;
 export const missileSpeed = (run: Run): number => (run.lights > 5 ? 195 : CLOSING_SPEED);
 /** Around the flagship there is more to look out for, so its missiles do not lock any later. */
 export const lockDistance = (run: Run): number =>
-  taskOf(run) === 'flagship' ? 79 - (run.lights - run.levelStart) * 6 : 122 - run.lights * 8;
+  taskOf(run) === 'flagship' ? 77 - (run.lights - run.legStart) * 5 : 122 - run.lights * 8;
 const secondsToReachJet = (run: Run): number =>
   (-MISSILE_START - lockDistance(run)) / missileSpeed(run) + lockDistance(run) / CLOSING_SPEED;
 
@@ -40,11 +43,14 @@ export interface AimPoint {
   readonly y: number;
 }
 
-/** The three engines of the flagship, measured from its middle, in the order they have to go. */
+/** The six engines of the flagship, measured from its middle, in the order they have to go. */
 export const ENGINES = [
-  { u: -36, y: -1 },
-  { u: 36, y: -1 },
-  { u: 0, y: 8 },
+  { u: -42, y: -1 },
+  { u: 42, y: -1 },
+  { u: -20, y: -1 },
+  { u: 20, y: -1 },
+  { u: 0, y: -8 },
+  { u: 0, y: 9 },
 ] as const;
 /** Half its width and height: a missile that meets this much ship goes no further. */
 const FLAGSHIP_WIDTH = 74;
@@ -52,7 +58,7 @@ const FLAGSHIP_HEIGHT = 13;
 
 /** The engine that is open now. */
 export const engineIndex = (run: Run): number =>
-  Math.min(ENGINES.length - 1, Math.max(0, run.lights - run.levelStart));
+  Math.min(ENGINES.length - 1, Math.max(0, run.lights - run.legStart));
 
 export function aimPoint(run: Run): AimPoint | null {
   const { ship, gate } = run;
@@ -97,7 +103,8 @@ export function isInReach(run: Run): boolean {
 
 export function moveTarget(run: Run, dt: number): void {
   const task = taskOf(run);
-  if (task === 'gate') moveGate(run, dt);
+  if (task === 'pack') movePack(run, dt);
+  else if (task === 'gate') moveGate(run, dt);
   else if (task === 'flagship') moveFlagship(run, dt);
   else moveShip(run, dt);
   if (run.mines.length) run.mines = run.mines.filter((mine) => mine.s > run.s - 40);
@@ -132,7 +139,7 @@ function steer(ship: EnemyShip, wantU: number, wantY: number, dt: number): void 
   ship.y += clamp(wantY - ship.y, -1, 1) * Math.min(26 * dt, Math.abs(wantY - ship.y));
 }
 
-// ---- level two: a gate
+// ---- a gate
 
 /** How far away a gate stands when it is first put up: the first of the level further off. */
 const FIRST_GATE = 1500;
@@ -141,8 +148,13 @@ const NEXT_GATE = 1000;
 const GATE_WHEN_PASSED = 205;
 /** Closer than this to the firing distance and the missile would arrive after the jet. */
 const TOO_LATE = 60;
-/** The lock on the first gate holds still. The next ones slide, further each time. */
-const SWINGS = [0, 12, 20] as const;
+/**
+ * The lock slides, further on each gate. It keeps sliding while the missile flies its last stretch,
+ * so a wide swing would carry it away from a swerve that was right.
+ */
+const SWINGS = [6, 11, 16] as const;
+/** A gate may stand this much further on, to find a clear place. */
+const GATE_SEARCH = 600;
 const SWING_RATE = 0.75;
 
 const firingDistance = (run: Run): number =>
@@ -170,17 +182,23 @@ function moveGate(run: Run, dt: number): void {
 /**
  * A gate must be fair: it stands clear of the rocks, and the missile's last stretch to the lock,
  * which the jet has to fly too, is the clearest there is around the place it would like to be.
+ * That stretch begins well before the missile locks: a rock there would push the jet out of line.
  */
+const CLEAR_STRETCH = 580;
+
 function placeGate(run: Run): Gate {
-  const nth = run.lights - run.levelStart;
+  const nth = run.lights - run.legStart;
   const swing = SWINGS[Math.min(SWINGS.length - 1, nth)]!;
   const from = run.s + (nth === 0 ? FIRST_GATE : NEXT_GATE);
   const like = Math.sin(run.canyon.seed * 1.7 + from * 0.013) * 34;
   let best = { score: -Infinity, s: from, u: 0, y: 58 };
-  for (let s = from; s <= from + 240; s += 24)
+  for (let s = from; s <= from + GATE_SEARCH; s += 24)
     for (let u = -36; u <= 36; u += 6)
       for (const y of [44, 56, 68]) {
-        const score = Math.min(24, roomTo(run, s, u, y, swing)) * 3 - Math.abs(u - like) * 0.4;
+        const score =
+          Math.min(24, roomTo(run, s, u, y, swing)) * 3 -
+          Math.abs(u - like) * 0.4 -
+          (s - from) * 0.03;
         if (score > best.score) best = { score, s, u, y };
       }
   return { s: best.s, middle: best.u, u: best.u, y: best.y, swing, phase: nth * 2 };
@@ -190,9 +208,9 @@ function placeGate(run: Run): Gate {
 function roomTo(run: Run, s: number, u: number, y: number, swing: number): number {
   const { shape } = run.canyon;
   let room = Infinity;
-  for (let back = 0; back <= 420; back += 60)
+  for (let back = 0; back <= CLEAR_STRETCH; back += 60)
     room = Math.min(room, wallDistance(u < 0 ? -1 : 1, s - back, y, shape) - Math.abs(u) - swing);
-  for (const rock of obstaclesNear(run, s - 200, 240)) {
+  for (const rock of obstaclesNear(run, s - CLEAR_STRETCH / 2, CLEAR_STRETCH / 2 + 40)) {
     const depth = rock.kind === 'pillar' ? rock.radius * 1.12 : rock.depth;
     if (Math.abs(rock.s - s) < depth + 22) return -Infinity;
     if (rock.s > s) continue;
@@ -206,18 +224,27 @@ function roomTo(run: Run, s: number, u: number, y: number, swing: number): numbe
   return room;
 }
 
-// ---- level three: the flagship
+// ---- the flagship
 
 const FLAGSHIP_AHEAD = 185;
 /** It comes from behind, low over the jet. */
 const FLAGSHIP_FROM = { ahead: -330, y: 122 } as const;
-const MINE_EVERY = 0.85;
+const MINE_EVERY = 1.1;
+/** Rockets in its first net. Every second engine adds one. */
+const FIRST_NET = 5;
+/** Where on its back the rockets leave from. */
+const LAUNCHERS = [
+  { u: -30, y: 16 },
+  { u: 30, y: 16 },
+] as const;
 
 function moveFlagship(run: Run, dt: number): void {
   if (!run.ship && arrives(run, dt)) {
     run.ship = { ...FLAGSHIP_FROM, u: 0, phase: 0, index: 0 };
     run.untilMissile = 1;
     run.untilMine = 1.5;
+    // the first missile comes alone: one thing at a time
+    run.untilVolley = Infinity;
     run.events.push({ type: 'ship' });
   }
   const { ship } = run;
@@ -227,13 +254,35 @@ function moveFlagship(run: Run, dt: number): void {
   const over = ship.ahead < 90;
   steer(
     ship,
-    Math.sin(ship.phase * 0.5) * 13,
+    Math.sin(ship.phase * 0.5) * 9,
     over ? 122 : 60 + Math.sin(ship.phase * 0.4) * 9,
     dt * (over ? 1 : 2),
   );
   breakRocks(run, ship);
-  if (ship.ahead > FLAGSHIP_AHEAD - 20) dropMines(run, dt);
+  if (ship.ahead <= FLAGSHIP_AHEAD - 20) return;
+  dropMines(run, dt);
+  run.untilVolley -= dt;
+  if (run.untilVolley > 0) return;
+  run.untilVolley = Infinity;
+  const count = FIRST_NET + (engineIndex(run) >> 1);
+  fireVolley(
+    run,
+    count,
+    LAUNCHERS.map(({ u, y }) => ({ ahead: ship.ahead, u: ship.u + u, y: ship.y + y })),
+  );
 }
+
+/** From its fourth engine on, the net and the missile come at the same time. */
+const BOTH_FROM = 3;
+
+/** After every missile the flagship answers with a net, and then sends the next missile. */
+export function answerWithNet(run: Run): void {
+  run.untilVolley = 0.35;
+  run.untilMissile = engineIndex(run) < BOTH_FROM ? 1.5 : 0.75;
+}
+
+/** How close a net comes before it is set. */
+export const flagshipLock = (run: Run): number => 108 - engineIndex(run) * 5;
 
 /** Nothing in the canyon is wide enough for it, so it goes through. */
 function breakRocks(run: Run, ship: EnemyShip): void {

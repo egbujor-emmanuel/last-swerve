@@ -1,4 +1,4 @@
-/** Mouse, finger, keyboard or gamepad: all of them end up as one point on the screen. */
+/** Mouse, finger, keyboard or gamepad: all of them end up as one point and one button. */
 import { clamp } from '../core/math';
 
 const KEY_SPEED = 2.3;
@@ -25,6 +25,9 @@ const LEFT = new Set(['ArrowLeft', 'KeyA']);
 const RIGHT = new Set(['ArrowRight', 'KeyD']);
 const UP = new Set(['ArrowUp', 'KeyW']);
 const DOWN = new Set(['ArrowDown', 'KeyS']);
+
+/** The one button. Space pauses, so it is never this. */
+const BUTTON = new Set(['Enter', 'KeyF', 'ShiftLeft', 'ShiftRight']);
 
 export type Device = 'pointer' | 'touch' | 'keys' | 'pad';
 
@@ -61,6 +64,10 @@ export class Input {
   x = 0;
   y = 0;
   device: Device = 'pointer';
+  /** The one button is down, or was tapped since the last frame. */
+  pressing = false;
+  /** A finger is on the screen. */
+  touching = false;
   /** When the player last did anything, for the booth's own reset. */
   lastUsed = performance.now();
   /** A gamepad button was pressed. `menu` is true for Start and Select. */
@@ -69,21 +76,50 @@ export class Input {
   onStep: (dx: number, dy: number) => void = () => {};
   private readonly held = new Set<string>();
   private padButton = false;
+  private padPress = false;
+  /** Mouse buttons and extra fingers that are down. */
+  private readonly pressed = new Set<number>();
+  private tapped = false;
   private stepped = -Infinity;
   private pad: PadState | null = null;
 
   constructor(private readonly surface: HTMLElement) {
     const point = (event: PointerEvent) => this.point(event);
     addEventListener('pointermove', point);
-    addEventListener('pointerdown', point);
+    addEventListener('pointerdown', (event) => {
+      point(event);
+      const finger = event.pointerType === 'touch';
+      // the first finger steers, so the button is a second one
+      if (finger && event.isPrimary) this.touching = true;
+      else this.press(event.pointerId);
+    });
+    for (const type of ['pointerup', 'pointercancel'] as const)
+      addEventListener(type, (event) => {
+        this.pressed.delete(event.pointerId);
+        if (event.pointerType === 'touch' && event.isPrimary) this.touching = false;
+      });
     addEventListener('keydown', (event) => {
       this.lastUsed = performance.now();
       this.held.add(event.code);
+      if (BUTTON.has(event.code) && !event.repeat) this.tapped = true;
       if (event.code.startsWith('Arrow') && !(event.target instanceof HTMLInputElement))
         event.preventDefault();
     });
     addEventListener('keyup', (event) => this.held.delete(event.code));
-    addEventListener('blur', () => this.held.clear());
+    addEventListener('blur', () => this.letGo());
+  }
+
+  /** Presses the one button until this pointer is lifted. */
+  press(pointer: number): void {
+    this.pressed.add(pointer);
+    this.tapped = true;
+  }
+
+  /** Forgets everything that is held, as when the window loses the keyboard. */
+  letGo(): void {
+    this.held.clear();
+    this.pressed.clear();
+    this.touching = this.tapped = this.pressing = false;
   }
 
   centre(): void {
@@ -109,7 +145,10 @@ export class Input {
       this.x = clamp(this.x + dx * dt * KEY_SPEED, -1, 1);
       this.y = clamp(this.y + dy * dt * KEY_SPEED, -1, 1);
     }
+    this.padPress = false;
     this.readPad();
+    this.pressing = this.tapped || this.padPress || this.pressed.size > 0 || this.isHeld(BUTTON);
+    this.tapped = false;
   }
 
   private isHeld(keys: Set<string>): boolean {
@@ -119,6 +158,7 @@ export class Input {
 
   private point(event: PointerEvent): void {
     this.lastUsed = performance.now();
+    if (!event.isPrimary) return;
     const { width, height } = this.surface.getBoundingClientRect();
     const finger = event.pointerType === 'touch';
     this.device = finger ? 'touch' : 'pointer';
@@ -166,7 +206,10 @@ export class Input {
     const down = pad.buttons.some(
       (button, i) => button.pressed && !(CROSS as readonly number[]).includes(i),
     );
-    if (down && !this.padButton) this.onStart(MENU.some((i) => pad.buttons[i]?.pressed));
+    const menu = MENU.some((i) => pad.buttons[i]?.pressed);
+    this.padPress = down && !menu;
+    if (this.padPress) this.device = 'pad';
+    if (down && !this.padButton) this.onStart(menu);
     this.padButton = down;
   }
 

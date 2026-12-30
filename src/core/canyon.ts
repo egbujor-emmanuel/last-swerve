@@ -5,7 +5,7 @@
  */
 import { clamp, noise, seededRandom, smoothstep } from './math';
 
-/** Long enough for a slow run through all three levels. */
+/** Long enough for a slow run through any level. */
 export const CANYON_LENGTH = 40000;
 /** Rocks stand closer together until here, and no closer after it. */
 const HARDEST_AT = 26000;
@@ -38,6 +38,8 @@ export type Point = readonly [x: number, y: number, z: number];
 
 export interface Canyon {
   readonly seed: number;
+  /** Above the clouds: no water, no walls and no rock. */
+  readonly open: boolean;
   /** Which of the 50 canyon shapes this is. */
   readonly shape: number;
   readonly obstacles: readonly Obstacle[];
@@ -116,9 +118,10 @@ function placeObstacles(random: () => number): Obstacle[] {
 }
 
 /** A straight path with nothing on it, for flying above the clouds. */
-export const openSky = (from: Canyon): Canyon => ({
-  seed: from.seed,
-  shape: from.shape,
+export const openSky = (seed: number): Canyon => ({
+  seed,
+  open: true,
+  shape: seed % 50,
   obstacles: [],
   heading: () => 0,
   position: (s, u, y) => [u, y, -s],
@@ -149,6 +152,7 @@ export function createCanyon(seed: number): Canyon {
   };
   return {
     seed,
+    open: false,
     shape,
     obstacles: placeObstacles(seededRandom(seed * 977 + 5)),
     heading: (s) => sample(headings, s),

@@ -1,7 +1,6 @@
 /** The loop: reads the player, moves the run on, and draws it. Screens are told what changed. */
 import { clamp, ease } from '../core/math';
-import type { Task } from '../core/levels';
-import { MOMENTS } from '../core/moments';
+import { LEVELS, type Level, type Power, type Task } from '../core/levels';
 import { Pilot } from '../core/pilot';
 import { archHeight, pillarRadius } from '../core/canyon';
 import {
@@ -16,14 +15,16 @@ import {
   type Run,
   type RunEvent,
 } from '../core/run';
+import { comingAtJet } from '../core/rockets';
 import { SkillMeter, type SkillReport } from '../core/skill';
 import { engineIndex } from '../core/targets';
-import { setAboveClouds, setLevelLight, shared } from '../render/world';
+import { setPlace, shared } from '../render/world';
 import { CameraRig } from './camera';
 import { Cloud9 } from './cloud9';
 import { Effects } from './effects';
 import { Hud } from './hud';
-import type { Input } from './input';
+import { CloudSea } from './clouds';
+import type { Device, Input } from './input';
 import { Quality } from './quality';
 import type { Sound } from './sound';
 import { FLYING_REACH, Stage, TITLE_REACH } from './stage';
@@ -33,7 +34,7 @@ export type Mode = 'title' | 'flying' | 'ending' | 'ended';
 
 export interface GameEvents {
   onMode(mode: Mode): void;
-  /** The run is over: it was lost, or all nine jets are above the clouds. */
+  /** The run is over: it was lost, or all nine jets are at Cloud 9. */
   onFinish(result: RunResult): void;
   /** Something the big screen shows has changed. */
   onProgress(run: Run): void;
@@ -47,14 +48,37 @@ export interface RunResult {
 }
 
 const TITLE_SEED = 4;
+const SKY_PUFFS = 330;
+/** Low enough to fly over, high enough to feel fast. */
+const SKY_TOP = -20;
 /** The first swerves are shown in slow motion, so nobody needs a tutorial. */
 const TAUGHT_SHIPS = 2;
 const TAUGHT_SPEED = 0.42;
+/** The same for the first nets of a level. */
+const TAUGHT_NETS = 2;
+/** While time stands still, smoke and fire almost do too. */
+const STILL = 0.05;
 /** What to do, the first time a target of this kind appears. */
 const FIRST_WORDS: Record<Task, string> = {
   ship: 'Get in line behind the enemy ship',
   gate: 'Get in line with the lock',
   flagship: 'Get in line with the marked engine',
+  pack: '',
+};
+/** What the one button does, for whatever the player holds. */
+const BUTTON_WORDS: Record<Exclude<Power, 'none'>, Record<Device, string>> = {
+  guns: {
+    pointer: 'Hold the mouse button to shoot',
+    touch: 'Your guns fire by themselves',
+    keys: 'Hold Enter to shoot',
+    pad: 'Hold any button to shoot',
+  },
+  stop: {
+    pointer: 'Click to stop time',
+    touch: 'Press the red dot to stop time',
+    keys: 'Press Enter to stop time',
+    pad: 'Press any button to stop time',
+  },
 };
 const MISSED_WORDS: Partial<Record<Task, string>> = {
   gate: 'It missed the lock',
@@ -78,7 +102,10 @@ export class Game {
   autopilot: Pilot | null = null;
   readonly calm = matchMedia('(prefers-reduced-motion: reduce)');
   private readonly effects: Effects;
+  /** 0, 1 or 2: the level being flown, or the one chosen on the start screen. */
+  level = 0;
   private ending: Cloud9;
+  private sea: CloudSea | null = null;
   private skill = new SkillMeter();
   private titlePilot = new Pilot({ delay: 0.05, shake: 0 });
   private titleSeed = TITLE_SEED;
@@ -90,6 +117,8 @@ export class Game {
   private owed = 0;
   private slow = 1;
   private teaching = false;
+  private teachingNet = false;
+  private nets = 0;
   private grey = 0;
   private untilBeep = 0;
   private readonly passed = new Set<number>();
@@ -122,32 +151,53 @@ export class Game {
     requestAnimationFrame((now) => this.frame(now));
   }
 
-  showTitle(): void {
+  showTitle(level = 0): void {
+    this.level = level;
     this.titlePilot = new Pilot({ delay: 0.05, shake: 0 });
     this.load(this.titleSeed);
     this.stage.stream(this.run, TITLE_REACH, 99);
     this.setMode('title');
   }
 
-  play(seed: number): void {
+  play(seed: number, level = 0): void {
     this.sound.wake();
+    this.level = level;
     this.load(seed);
     this.stage.stream(this.run, FLYING_REACH, 99);
     this.input.centre();
     this.quality.rest(1.2);
-    this.hud.showLevel(
-      0,
-      this.input.device === 'touch'
-        ? 'The jet flies above your finger'
-        : 'The jet goes where you point',
-    );
+    this.sayHow();
     this.setMode('flying');
     this.events.onProgress(this.run);
   }
 
+  /** Level one needs only the pointer. The others open with what their button does. */
+  private sayHow(): void {
+    const { hud, input, level } = this;
+    const { name, goal, power } = this.rules;
+    if (power === 'none')
+      hud.say(
+        input.device === 'touch'
+          ? 'The jet flies above your finger'
+          : 'The jet goes where you point',
+        3.2,
+      );
+    else
+      hud.showCard({
+        title: `Level ${level + 1}`,
+        name,
+        goal,
+        note: BUTTON_WORDS[power][input.device],
+      });
+  }
+
+  private get rules(): Level {
+    return LEVELS[this.level] ?? LEVELS[0];
+  }
+
   private load(seed: number): void {
     this.stage.clear();
-    this.run = createRun(seed);
+    this.run = createRun(seed, this.rules);
     this.skill = new SkillMeter();
     this.ending = this.newEnding();
     this.effects.reset();
@@ -158,8 +208,11 @@ export class Game {
     this.slow = 1;
     this.owed = 0;
     this.grey = 0;
-    this.teaching = false;
-    setAboveClouds(false);
+    this.teaching = this.teachingNet = false;
+    this.nets = 0;
+    setPlace(this.rules, 'flying');
+    this.sea = this.run.canyon.open ? new CloudSea(this.stage, SKY_PUFFS, SKY_TOP) : null;
+    this.sea?.fill(this.run);
   }
 
   private newEnding(): Cloud9 {
@@ -197,6 +250,8 @@ export class Game {
     this.paused = paused;
     // time to think is not a reaction, so a swerve that was waited for is never measured
     if (paused) this.skill.forget();
+    // whatever was held down is not held any more
+    this.input.letGo();
     this.sound.hold(paused);
   }
 
@@ -214,8 +269,10 @@ export class Game {
     this.clock += elapsed;
     if (!document.hidden && this.quality.update(now, this.mode !== 'flying')) this.resize();
 
-    const scaled = dt * this.updateTimeScale(dt);
-    this.advance(dt, scaled, this.clock);
+    const flown = dt * this.updateTimeScale(dt);
+    this.advance(dt, flown, this.clock);
+    // time that the player has stopped is stopped for smoke, fire and falling rock as well
+    const scaled = this.run.stopped > 0 ? flown * STILL : flown;
     for (const event of takeEvents(this.run)) this.handle(event, this.clock);
     this.dressCanyon(scaled);
     this.placeAircraft();
@@ -228,7 +285,11 @@ export class Game {
   private updateTimeScale(dt: number): number {
     const { missile } = this.run;
     if (this.teaching && !missile?.locked) this.teaching = false;
-    const taught = this.teaching && missile && missile.ahead < 8 && this.mode === 'flying';
+    if (this.teachingNet && !comingAtJet(this.run).length) this.teachingNet = false;
+    const taught =
+      this.mode === 'flying' &&
+      this.run.stopped <= 0 &&
+      ((this.teaching && missile && missile.ahead < 8) || this.teachingNet);
     const effect = this.effects.timeScale(dt);
     const wanted = effect < 1 ? effect : taught ? TAUGHT_SPEED : 1;
     this.slow += (wanted - this.slow) * ease(wanted < this.slow ? 24 : 5, dt);
@@ -252,7 +313,7 @@ export class Game {
         break;
       }
       this.owed -= STEP;
-      stepRun(run, u, y, STEP);
+      stepRun(run, u, y, STEP, this.pressing());
     }
     if (this.mode === 'title' && (run.state === 'over' || run.s > 9000)) {
       this.titleSeed++;
@@ -261,9 +322,18 @@ export class Game {
     }
   }
 
+  /** Is the one button down? A finger on the glass steers, so for it the guns fire by themselves. */
+  private pressing(): boolean {
+    const { run, input } = this;
+    if (this.mode !== 'flying') return false;
+    if (this.autopilot) return this.autopilot.press(run);
+    return input.pressing || (input.touching && run.level.power === 'guns');
+  }
+
   private target(): [number, number] {
     const { run } = this;
     if (this.mode === 'title' || this.mode === 'ended') {
+      if (run.level.power !== 'none') return this.showOff();
       const [u] = this.titlePilot.aim(run);
       run.missile = null;
       run.untilMissile = 9;
@@ -274,14 +344,26 @@ export class Game {
     return this.rig.aim(this.input.x, this.input.y);
   }
 
+  /** Behind the start screen the enemies of the chosen level follow the jet, and never fire. */
+  private showOff(): [number, number] {
+    const { run } = this;
+    run.untilShip = 9;
+    run.shield = 9;
+    if (run.canyon.open)
+      return [Math.sin(this.time * 0.5) * 14, 46 + Math.sin(this.time * 0.7) * 5];
+    // the flagship behind the jet has already broken every rock in its way
+    for (const rock of obstaclesNear(run, run.s + 250, 120)) run.fallen.add(rock.id);
+    return [Math.sin(this.time * 0.5) * 10, 14 + Math.sin(this.time * 0.6) * 5];
+  }
+
   private handle(event: RunEvent, now: number): void {
     const { run, hud } = this;
     const playing = this.mode === 'flying';
     this.effects.show(event, run, playing);
     if (!playing) return;
     const task = taskOf(run);
-    // each level teaches its own first swerve
-    const learning = run.lights < TAUGHT_SHIPS || run.lights === run.levelStart;
+    // every new kind of target teaches its own first swerve
+    const learning = run.lights < TAUGHT_SHIPS || run.lights === run.legStart;
     switch (event.type) {
       case 'ship':
       case 'gate':
@@ -290,9 +372,24 @@ export class Game {
       case 'armour':
         hud.say(MISSED_WORDS[task] ?? '', 1.4);
         break;
-      case 'level':
-        hud.showLevel(event.level, event.jet ? 'You get one jet back' : '');
-        this.events.onProgress(run);
+      case 'leg':
+        this.startLeg(event.jet);
+        break;
+      case 'net':
+        this.netComes();
+        break;
+      case 'whizz':
+        this.skill.near(event.distance);
+        break;
+      case 'shot':
+        this.skill.shot();
+        break;
+      case 'spark':
+      case 'burst':
+        this.skill.onTarget();
+        break;
+      case 'stop':
+        this.skill.forget();
         break;
       case 'launch':
         this.untilBeep = 0;
@@ -306,8 +403,9 @@ export class Game {
         this.skill.pass(event.distance);
         break;
       case 'hit':
+        if (event.task === 'pack') this.skill.onTarget();
         hud.say('', 0);
-        if (event.lights <= MOMENTS.length) hud.showMoment(event.lights - 1);
+        if (event.lights <= run.level.moments.length) hud.showMoment(event.lights - 1);
         this.events.onProgress(run);
         break;
       case 'crash':
@@ -327,6 +425,28 @@ export class Game {
     }
   }
 
+  private startLeg(jet: boolean): void {
+    const { run, hud } = this;
+    if (taskOf(run) === 'flagship')
+      hud.showCard({
+        title: 'Here it comes',
+        name: 'Six engines',
+        goal: 'Hit the one that is marked',
+        note: jet ? 'You get one jet back' : '',
+      });
+    else hud.say(`${run.level.legs[run.leg]!.lights} more behind you`, 2.4);
+    this.events.onProgress(run);
+  }
+
+  private netComes(): void {
+    const { run, hud, input } = this;
+    this.teachingNet = this.nets++ < TAUGHT_NETS;
+    const { power } = run.level;
+    if (power === 'stop' && run.stops > 0 && this.teachingNet)
+      hud.say(BUTTON_WORDS.stop[input.device], 1.6);
+    else if (this.teachingNet) hud.say('Fly between the circles', 1.6);
+  }
+
   private finish(won: boolean): void {
     const { run } = this;
     this.hud.clear();
@@ -343,14 +463,17 @@ export class Game {
     const { run, stage } = this;
     const title = this.mode === 'title';
     if (run.state !== 'won') {
-      if (run.state !== 'over') this.effects.shellWalls(run, scaled, title);
+      if (this.sea) this.sea.roll(run);
+      else if (run.state !== 'over') this.effects.shellWalls(run, scaled, title);
       stage.stream(run, title ? TITLE_REACH : FLYING_REACH);
     }
     if (this.mode === 'flying' && run.state === 'flying') this.hearRocksPass();
-    const clearing = this.ending.above ? 1 : title ? 0.12 : Math.pow(run.lights / 9, 1.5) * 0.9;
+    const start = this.sea ? 0.72 : title ? 0.12 : 0;
+    const clearing = this.ending.above
+      ? 1
+      : Math.max(start, title ? 0 : Math.pow(run.lights / 9, 1.5) * 0.9);
     shared.mood.value += (clearing - shared.mood.value) * ease(1.1, scaled || 0.016);
     const wet = run.state === 'flying' ? 1 : 0;
-    if (!this.ending.above) setLevelLight(title ? 0 : run.level, ease(1.3, scaled || 0.016));
     shared.jet.value.set(run.s, run.u, run.y, wet);
     shared.time.value = this.time;
   }
@@ -390,8 +513,12 @@ export class Game {
       yaw: climbing ? 0 : clamp(run.speedU * 0.0021, -0.35, 0.35),
     });
 
-    const { ship, missile } = run;
-    const flagship = taskOf(run) === 'flagship';
+    this.placeSwarm();
+    const { missile } = run;
+    const chasing = this.mode === 'title' && run.level.power === 'stop';
+    // on the start screen the flagship is behind the jet
+    const ship = chasing ? { ahead: -215, u: 0, y: 62, phase: this.time, index: 0 } : run.ship;
+    const flagship = chasing || taskOf(run) === 'flagship';
     stage.ship.model.visible = ship !== null && !flagship;
     this.placeMachines(flagship ? ship : null);
     if (ship && !flagship)
@@ -409,6 +536,54 @@ export class Game {
         y: missile.y,
         roll: this.time * 5,
       });
+  }
+
+  private placeSwarm(): void {
+    const { stage, run } = this;
+    const bandits =
+      this.mode === 'title' && run.level.power === 'guns' ? this.chasers() : run.bandits;
+    stage.bandits.forEach((craft, i) => {
+      const bandit = bandits[i];
+      craft.model.visible = bandit !== undefined;
+      if (!bandit) return;
+      const { ahead, u, y, phase } = bandit;
+      stage.place(craft, run, {
+        s: run.s + ahead,
+        u,
+        y,
+        roll: -Math.cos(phase * 1.25) * 0.55,
+        pitch: Math.sin(phase * 1.05) * 0.06,
+      });
+      if (this.mode === 'flying' && Math.abs(ahead) < 60) this.rig.bump(0.4);
+    });
+    stage.rockets.forEach((craft, i) => {
+      const rocket = run.rockets[i];
+      craft.model.visible = rocket !== undefined && rocket.age > 0;
+      if (rocket)
+        stage.place(craft, run, {
+          s: run.s + rocket.ahead,
+          u: rocket.u,
+          y: rocket.y,
+          // they come at the jet, so they fly nose first towards it
+          yaw: Math.PI,
+          roll: this.time * 4 + i,
+        });
+    });
+    stage.placeShots(run);
+  }
+
+  /** The jets that follow the player behind the start screen. */
+  private chasers(): Pick<Run['bandits'][number], 'ahead' | 'u' | 'y' | 'phase'>[] {
+    const { run, time } = this;
+    return [0, 1, 2, 3].map((i) => {
+      const phase = time * 0.9 + i * 1.7;
+      return {
+        ahead: -58 - i * 26,
+        u: run.u + (i % 2 ? 1 : -1) * (13 + i * 9) + Math.sin(phase * 1.25) * 5,
+        y: run.y + 7 + (i % 3) * 7 + Math.cos(phase) * 3,
+        phase,
+      };
+    });
   }
 
   private placeMachines(flagship: EnemyShip | null): void {
@@ -436,7 +611,7 @@ export class Game {
         ember.visible = i > open;
         glow.visible = flame.visible = i === open;
       });
-      if (Math.abs(ahead) < 130) this.rig.bump(0.75);
+      if (this.mode === 'flying' && Math.abs(ahead) < 130) this.rig.bump(0.75);
     }
 
     stage.mines.forEach((machine, i) => {
@@ -454,8 +629,9 @@ export class Game {
     stage.shards.update(scaled);
     this.effects.settle(dt, scaled);
     this.rig.settle(dt);
-    const wanted = run.state === 'crashed' ? 0.55 : run.state === 'over' ? 0.35 : 0;
-    this.grey += (wanted - this.grey) * ease(6, dt);
+    const wanted =
+      run.state === 'crashed' ? 0.55 : run.state === 'over' ? 0.35 : run.stopped > 0 ? 0.8 : 0;
+    this.grey += (wanted - this.grey) * ease(run.stopped > 0 ? 16 : 6, dt);
   }
 
   private pointCamera(dt: number): void {
@@ -472,7 +648,7 @@ export class Game {
     const { missile } = run;
     const flying = this.mode === 'flying' && run.state === 'flying';
     sound.engine(forwardSpeed(run), run.speedU / 190, flying || this.mode === 'ending');
-    if (!flying || !missile || missile.ahead >= 0) return;
+    if (!flying || !missile || missile.ahead >= 0 || run.stopped > 0) return;
     this.untilBeep -= dt;
     if (this.untilBeep > 0) return;
     sound.beep(missile.locked);
@@ -485,7 +661,7 @@ export class Game {
     const moving = this.run.state === 'flying' || this.run.state === 'won';
     const speed = this.mode === 'title' ? 0.5 : ending.above ? 0.25 : 0.75;
     return {
-      speed: calm || !moving ? 0 : speed,
+      speed: calm || !moving || this.run.stopped > 0 ? 0 : speed,
       rays: ending.above ? 0.35 : 1,
       flash: calm ? effects.flash * 0.3 : effects.flash,
       white: this.run.state === 'won' ? ending.white : 0,
@@ -496,7 +672,7 @@ export class Game {
   private draw(dt: number): void {
     const { stage, run, hud, ending } = this;
     const { canyon, s, u } = run;
-    const shadows = ending.above
+    const shadows = canyon.open
       ? null
       : this.mode === 'title'
         ? ([canyon.position(s - 30, u * 0.4, 30), canyon.position(s - 420, 0, 40)] as const)

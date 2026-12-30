@@ -1,4 +1,5 @@
 /** Controls for the people running the booth. Press F2, or hold the game's name for two seconds. */
+import { LEVELS } from '../core/levels';
 import { dayOf, scoresOfDay, toCsv } from '../core/scores';
 import type { ScoreStore } from '../core/store';
 import type { Sound } from '../game/sound';
@@ -116,7 +117,8 @@ export class Staff {
   }
 
   private showList(): void {
-    const today = scoresOfDay(this.store.all(), Date.now());
+    const scores = this.store.all();
+    const today = LEVELS.flatMap((_, level) => scoresOfDay(scores, Date.now(), level));
     find('staff-list').replaceChildren(
       ...today.map((score) => {
         const row = make('li');
@@ -129,7 +131,12 @@ export class Staff {
           () => this.store.remove(score.id),
           `Press again to remove ${score.name}`,
         );
-        row.append(make('span', score.name, 'who'), make('b', describe(score), 'number'), remove);
+        row.append(
+          make('span', `Level ${score.level + 1}`, 'level'),
+          make('span', score.name, 'who'),
+          make('b', describe(score), 'number'),
+          remove,
+        );
         return row;
       }),
     );

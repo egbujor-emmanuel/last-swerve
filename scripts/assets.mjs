@@ -50,7 +50,7 @@ save(
     ink.font = '700 88px B612';
     ink.fillText('Last Swerve', 62, 536);
     ink.font = '400 32px B612';
-    ink.fillText('Three levels. No guns. Make their missile hit them.', 66, 588);
+    ink.fillText('Three levels. Make their missile miss you and hit them.', 66, 588);
     return canvas.toDataURL('image/jpeg', 0.86);
   }),
 );

@@ -6,7 +6,7 @@
 import gsap from 'gsap';
 import '../ui/theme.css';
 import './board.css';
-import { LEVELS, levelAt } from '../core/levels';
+import { LEVELS } from '../core/levels';
 import { LIGHTS } from '../core/run';
 import { LIST_LENGTH, scoresOfDay, type Score } from '../core/scores';
 import { ScoreStore, type LiveRun } from '../core/store';
@@ -14,8 +14,12 @@ import { find, make } from '../ui/dom';
 import { calm, describe } from '../ui/screens';
 
 const NEW_FOR_MS = 9000;
+/** While nobody flies, the lists of the three levels take turns. */
+const TURN_MS = 12_000;
 const store = new ScoreStore(localStorage);
 const rows = new Map<string, HTMLLIElement>();
+let level = 0;
+let live: LiveRun = { mode: 'waiting', level: 0, lights: 0, jets: 0, seconds: 0 };
 const JET =
   'M32 2l4 16 1 10 23 18v6l-22-4v8l9 8v4l-13-4-2 4-2-4-13 4v-4l9-8v-8L4 52v-6l23-18 1-10z';
 const wedge = Array.from({ length: LIGHTS }, (_, i) => createJet(i));
@@ -47,7 +51,8 @@ function createRow(score: Score): HTMLLIElement {
 }
 
 function showScores(scores: readonly Score[], first = false): void {
-  const today = scoresOfDay(scores, Date.now());
+  const today = scoresOfDay(scores, Date.now(), level);
+  find('best-level').textContent = `Level ${level + 1}: ${LEVELS[level]!.name}`;
   const best = today.slice(0, LIST_LENGTH);
   find('empty').hidden = best.length > 0;
   const kept = new Set(best.map((score) => score.id));
@@ -89,7 +94,20 @@ function showFastest(today: readonly Score[]): void {
   find('fastest-name').textContent = best.name;
 }
 
-function showLive({ mode, lights, jets }: LiveRun): void {
+function showLevel(next: number): void {
+  if (next === level) return;
+  level = next;
+  rows.forEach((row) => row.remove());
+  rows.clear();
+  showScores(store.all(), true);
+  if (!calm()) gsap.from('.best', { opacity: 0, duration: 0.5 });
+}
+
+function showLive(run: LiveRun): void {
+  live = run;
+  const { mode, lights, jets } = run;
+  showLevel(run.level);
+
   const flying = mode === 'flying';
   find('now-title').textContent = flying ? 'Flying now' : 'The next jet is yours';
   wedge.forEach((light, i) => {
@@ -103,10 +121,16 @@ function showLive({ mode, lights, jets }: LiveRun): void {
     `${mode === 'waiting' ? 0 : lights} of ${LIGHTS} lights`,
   );
   find('now-line').textContent = flying
-    ? `${LEVELS[levelAt(lights)]!.name}, ${jets} ${jets === 1 ? 'jet' : 'jets'} left`
+    ? `${LEVELS[level]!.name}, ${jets} ${jets === 1 ? 'jet' : 'jets'} left`
     : mode === 'ended' && lights === LIGHTS
       ? 'All nine. That is a new moment for Cloud 9.'
-      : 'Three levels. No guns.';
+      : LEVELS[level]!.motto;
+}
+
+function takeTurns(): void {
+  if (live.mode !== 'waiting') return;
+  showLevel((level + 1) % LEVELS.length);
+  find('now-line').textContent = LEVELS[level]!.motto;
 }
 
 showScores(store.all(), true);
@@ -114,3 +138,4 @@ store.watchScores((scores) => showScores(scores));
 store.watchLive(showLive);
 // a new day starts a new list, even if nobody is playing at midnight
 setInterval(() => showScores(store.all(), true), 60_000);
+setInterval(takeTurns, TURN_MS);

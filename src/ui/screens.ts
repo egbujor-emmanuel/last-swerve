@@ -2,10 +2,11 @@
 import gsap from 'gsap';
 import qrcode from 'qrcode-generator';
 import { keepsakeLink, keepsakeOf } from '../core/keepsake';
-import { MOMENTS } from '../core/moments';
+import { LEVELS } from '../core/levels';
 import { NAME_LENGTH, cleanName, isFriendlyName } from '../core/names';
 import { LIGHTS } from '../core/run';
 import { LIST_LENGTH, compareScores, placeToday, scoresOfDay, type Score } from '../core/scores';
+import type { SkillReport } from '../core/skill';
 import type { RunResult } from '../game/game';
 import type { Device } from '../game/input';
 import { find, make, ordinal } from './dom';
@@ -37,10 +38,13 @@ export class Screens {
       this.submit();
     });
     this.buildLetters();
+    this.buildLevels();
   }
 
   /** The name as it is typed, so it can appear beside the jet straight away. */
   onTyped: (name: string) => void = () => {};
+  /** Another level was chosen on the start screen. */
+  onLevel: (level: number) => void = () => {};
 
   show(name: ScreenName | null): void {
     for (const id of SCREENS) find(id).hidden = id !== name;
@@ -51,8 +55,31 @@ export class Screens {
 
   // ---- title
 
-  showLeaders(scores: readonly Score[], now: number): void {
-    const best = scoresOfDay(scores, now).slice(0, TITLE_LIST);
+  private buildLevels(): void {
+    find('levels').append(
+      ...LEVELS.map(({ name }, i) => {
+        const label = make('label');
+        const choice = make('input');
+        Object.assign(choice, { type: 'radio', name: 'level', value: String(i) });
+        choice.addEventListener('change', () => {
+          this.key();
+          this.onLevel(i);
+        });
+        label.append(choice, make('b', `Level ${i + 1}`), make('span', name));
+        return label;
+      }),
+    );
+  }
+
+  showLevel(level: number): void {
+    const choices = find('levels').querySelectorAll('input');
+    choices.forEach((choice, i) => (choice.checked = i === level));
+    find('pitch').textContent = LEVELS[level]!.pitch;
+    find('leaders-title').textContent = `Today’s best, level ${level + 1}`;
+  }
+
+  showLeaders(scores: readonly Score[], now: number, level: number): void {
+    const best = scoresOfDay(scores, now, level).slice(0, TITLE_LIST);
     find('leaders-empty').hidden = best.length > 0;
     find('leaders').replaceChildren(
       ...best.map((score, i) => {
@@ -69,11 +96,17 @@ export class Screens {
 
   // ---- name
 
-  askName(result: RunResult, place: number, device: Device, done: (name: string) => void): void {
+  askName(
+    result: RunResult,
+    level: number,
+    place: number,
+    device: Device,
+    done: (name: string) => void,
+  ): void {
     const pad = device === 'pad';
     const touch = pad || device === 'touch';
     find('naming-title').textContent = result.won
-      ? 'You made the ninth moment. Whose is it?'
+      ? LEVELS[level]!.whose
       : `${result.lights} of ${LIGHTS} is ${ordinal(place)} today. Put your name on it.`;
     this.input.value = '';
     this.input.inputMode = touch ? 'none' : 'text';
@@ -132,15 +165,20 @@ export class Screens {
   ): void {
     const { won, skill } = result;
     document.body.classList.toggle('reached', won);
-    find('headline').textContent = headline(result, placeToday(scores, score));
+    find('headline').textContent = headline(result, score.level, placeToday(scores, score));
     find('next').textContent = nextTarget(score, scores);
     this.countUp(result);
-    this.showSkill(skill.reactionMs, skill.closest);
+    this.showSkill(skill);
     this.showMoments(result, score);
     find('keep').hidden = !won;
     if (won) this.showCode(score, publicUrl);
+    const next = LEVELS[score.level + 1];
+    const onward = find('onward');
+    onward.hidden = !won || !next;
+    if (next) onward.textContent = `Level ${score.level + 2}: ${next.name}`;
+    find('again').className = onward.hidden ? 'go' : 'plain';
     this.show('result');
-    find('again').focus({ preventScroll: true });
+    find(onward.hidden ? 'again' : 'onward').focus({ preventScroll: true });
   }
 
   private countUp({ won, lights, seconds }: RunResult): void {
@@ -161,9 +199,10 @@ export class Screens {
     });
   }
 
-  private showSkill(reactionMs: number | null, closest: number | null): void {
+  private showSkill({ reactionMs, closest, accuracy }: SkillReport): void {
     const lines: [string, string][] = [];
     if (reactionMs !== null) lines.push(['Fastest swerve', `${(reactionMs / 1000).toFixed(2)} s`]);
+    if (accuracy !== null) lines.push(['Shots on target', `${Math.round(accuracy * 100)}%`]);
     if (closest !== null) lines.push(['Closest missile', `${closest.toFixed(1)} m`]);
     find('skill').replaceChildren(
       ...lines.flatMap(([label, value]) => [make('dt', label), make('dd', value, 'number')]),
@@ -176,11 +215,10 @@ export class Screens {
       item.append(make('b', when), make('span', text));
       return item;
     };
-    const mine = won
-      ? `${score.name} brings down the flagship with no guns`
-      : 'This one is still yours';
+    const { moments, deed } = LEVELS[score.level]!;
+    const mine = won ? `${score.name} ${deed}` : 'This one is still yours';
     find('moments').replaceChildren(
-      ...MOMENTS.map(({ when, text }, i) => row(when, text, i < lights ? 'won' : '')),
+      ...moments.map(({ when, text }, i) => row(when, text, i < lights ? 'won' : '')),
       row('Today', mine, won ? 'yours won' : 'yours'),
     );
   }
@@ -199,21 +237,18 @@ export class Screens {
 export const describe = (score: Score): string =>
   score.lights === LIGHTS ? `${score.seconds.toFixed(2)} s` : `${score.lights} of ${LIGHTS}`;
 
-function headline({ won, lights }: RunResult, place: number): string {
+function headline({ won, lights }: RunResult, level: number, place: number): string {
   if (won) return `${ordinal(place)} today, at Cloud 9`;
-  if (lights === LIGHTS - 1) return 'One engine short of Cloud 9';
+  if (lights === LIGHTS - 1) return LEVELS[level]!.nearly;
   if (lights === 0) return 'They got you first';
   return place <= LIST_LENGTH ? `${ordinal(place)} today` : 'Not far now';
 }
 
 /** One clear reason to press the button again. */
 function nextTarget(score: Score, scores: readonly Score[]): string {
-  const ahead = scoresOfDay(scores, score.at)
+  const ahead = scoresOfDay(scores, score.at, score.level)
     .filter((other) => other.id !== score.id && compareScores(other, score) < 0)
     .at(-1);
-  if (!ahead)
-    return score.lights
-      ? 'Nobody has done better today.'
-      : 'Wait for the red ring to close, then swerve.';
+  if (!ahead) return score.lights ? 'Nobody has done better today.' : LEVELS[score.level]!.tip;
   return `${ahead.name} is next, with ${describe(ahead)}.`;
 }

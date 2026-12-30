@@ -1,9 +1,13 @@
 # Last Swerve
 
 A booth game for Cloud9 x JetBrains: Sky's The Limit 2026, Category 3 (Event Mini Game).
-You have no guns. Line up with the target, let the missile chase you, swerve, and it hits them.
-Three levels, nine lights: enemy ships, gates with a sliding lock, then a flagship with three
-engines. The ninth light opens Cloud 9.
+Three levels, chosen on the start screen. Each has nine lights, and the ninth opens Cloud 9.
+
+1. The canyon: no guns. Line up with a ship, let the missile chase you, swerve, and it hits them.
+   This is the version that was approved first, and it must stay as it is.
+2. The swarm: guns, nine jets in packs of 2, 3 and 4, and nets of missiles. Hold the button to fire.
+3. The flagship: three gates, then six engines that only its own missiles can break. The button
+   stops time, three times, and each target gives one stop back.
 
 Deadline: 2027-01-12 19:00 UTC.
 
@@ -24,8 +28,8 @@ Deadline: 2027-01-12 19:00 UTC.
 1. Technological Implementation: rules separated from drawing, tested, works offline.
 2. Design: one picture, one button, readable from three metres.
 3. Potential Impact: staff can run it alone, all day, on an ordinary laptop.
-4. Quality of the Idea: the enemy's missile is your only weapon.
-5. Presentation: true Cloud9 moments, the ninth is the player's.
+4. Quality of the Idea: the enemy's missile is your weapon.
+5. Presentation: true moments of Cloud9 and JetBrains, the ninth is the player's.
 
 ## Where things are
 
@@ -37,7 +41,7 @@ Deadline: 2027-01-12 19:00 UTC.
 
 ## Always
 
-- The moments are true. Each has a Cloud9 page in `src/core/moments.ts`. Never add one without it.
+- The moments are true. Each has its source, a page of Cloud9 or JetBrains, in `src/core/moments.ts`. Never add one without it.
 - Nothing about a player leaves the computer.
 - GRID match data never enters this repository.
 - No Cloud9 or JetBrains logos or player likenesses in the art.

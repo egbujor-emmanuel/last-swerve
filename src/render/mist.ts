@@ -20,7 +20,7 @@ export interface Puff {
   readonly gravity?: number;
   /** Start part of the way through its life. */
   readonly age?: number;
-  /** Where it sits along the river, for cloud that is moved ahead once it is passed. */
+  /** Where it sits along the way, for cloud that is moved ahead once it is passed. */
   readonly s?: number;
 }
 
@@ -57,7 +57,7 @@ export class Mist {
   private readonly states: THREE.InstancedBufferAttribute;
   private live: LivePuff[] = [];
 
-  constructor(private readonly most = 420) {
+  constructor(private readonly most = 860) {
     const attribute = () =>
       new THREE.InstancedBufferAttribute(new Float32Array(most * 4), 4).setUsage(
         THREE.DynamicDrawUsage,
@@ -85,7 +85,7 @@ export class Mist {
       swirl: 0,
       gravity: 0,
       age: 0,
-      s: 0,
+      s: Infinity,
       ...puff,
       x: at[0],
       y: at[1],

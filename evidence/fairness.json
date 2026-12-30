@@ -1,0 +1,7962 @@
+{
+ "hand": {
+  "reactionSeconds": 0.25,
+  "wanderMetres": 6
+ },
+ "days": 365,
+ "from": "2027-01-01",
+ "runs": 1095,
+ "daysWon": 365,
+ "neverWon": [],
+ "winRate": 0.564,
+ "meanShips": 8.32,
+ "longestRunSeconds": 101.9,
+ "meanWinSeconds": 75.5,
+ "results": [
+  {
+   "day": "2027-01-01",
+   "seed": 819,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 85.9
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 82.61
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 93.02
+    }
+   ]
+  },
+  {
+   "day": "2027-01-02",
+   "seed": 820,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 70.69
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 80.24
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 81.33
+    }
+   ]
+  },
+  {
+   "day": "2027-01-03",
+   "seed": 821,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 86.81
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 87.55
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 69.25
+    }
+   ]
+  },
+  {
+   "day": "2027-01-04",
+   "seed": 822,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 78.99
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 75.76
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 68.65
+    }
+   ]
+  },
+  {
+   "day": "2027-01-05",
+   "seed": 823,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 94.02
+    },
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 55.41
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 81.78
+    }
+   ]
+  },
+  {
+   "day": "2027-01-06",
+   "seed": 824,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 76.08
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 79.11
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 63.81
+    }
+   ]
+  },
+  {
+   "day": "2027-01-07",
+   "seed": 825,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 64.21
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 67.72
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 64.66
+    }
+   ]
+  },
+  {
+   "day": "2027-01-08",
+   "seed": 826,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 93.61
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 2,
+     "seconds": 101.88
+    }
+   ]
+  },
+  {
+   "day": "2027-01-09",
+   "seed": 827,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 88.58
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 100.37
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 96.78
+    }
+   ]
+  },
+  {
+   "day": "2027-01-10",
+   "seed": 828,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 55.25
+    },
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 55.23
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 55.25
+    }
+   ]
+  },
+  {
+   "day": "2027-01-11",
+   "seed": 829,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 80.12
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 88.29
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 90.44
+    }
+   ]
+  },
+  {
+   "day": "2027-01-12",
+   "seed": 830,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 2,
+     "seconds": 101.88
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 83.19
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    }
+   ]
+  },
+  {
+   "day": "2027-01-13",
+   "seed": 831,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 91.14
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 87.31
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 88.03
+    }
+   ]
+  },
+  {
+   "day": "2027-01-14",
+   "seed": 832,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 77.88
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 67.35
+    },
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 75.93
+    }
+   ]
+  },
+  {
+   "day": "2027-01-15",
+   "seed": 833,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 74.61
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 77.27
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 77.26
+    }
+   ]
+  },
+  {
+   "day": "2027-01-16",
+   "seed": 834,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 94.79
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 71.92
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 83.25
+    }
+   ]
+  },
+  {
+   "day": "2027-01-17",
+   "seed": 835,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 79.45
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 72.08
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 72.35
+    }
+   ]
+  },
+  {
+   "day": "2027-01-18",
+   "seed": 836,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 64.61
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 67.47
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 60.07
+    }
+   ]
+  },
+  {
+   "day": "2027-01-19",
+   "seed": 837,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 69.95
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 93.36
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 70.18
+    }
+   ]
+  },
+  {
+   "day": "2027-01-20",
+   "seed": 838,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 83.82
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 84
+    }
+   ]
+  },
+  {
+   "day": "2027-01-21",
+   "seed": 839,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 66.11
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 78.94
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 69.98
+    }
+   ]
+  },
+  {
+   "day": "2027-01-22",
+   "seed": 840,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 64.01
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 87.02
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 72.01
+    }
+   ]
+  },
+  {
+   "day": "2027-01-23",
+   "seed": 841,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 78.49
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 100.47
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 69.88
+    }
+   ]
+  },
+  {
+   "day": "2027-01-24",
+   "seed": 842,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 89.88
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 90.79
+    },
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 75.8
+    }
+   ]
+  },
+  {
+   "day": "2027-01-25",
+   "seed": 843,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    },
+    {
+     "ships": 4,
+     "jetsLeft": 2,
+     "seconds": 101.88
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 73.96
+    }
+   ]
+  },
+  {
+   "day": "2027-01-26",
+   "seed": 844,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 85.02
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 86.98
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 101.03
+    }
+   ]
+  },
+  {
+   "day": "2027-01-27",
+   "seed": 845,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 66.34
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 75.88
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 86.83
+    }
+   ]
+  },
+  {
+   "day": "2027-01-28",
+   "seed": 846,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 79.85
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 85.88
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 94.4
+    }
+   ]
+  },
+  {
+   "day": "2027-01-29",
+   "seed": 847,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 74.56
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 55.31
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 60.67
+    }
+   ]
+  },
+  {
+   "day": "2027-01-30",
+   "seed": 848,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 61.77
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 55.11
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 69.05
+    }
+   ]
+  },
+  {
+   "day": "2027-01-31",
+   "seed": 849,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 78.38
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 84.99
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 80.55
+    }
+   ]
+  },
+  {
+   "day": "2027-02-01",
+   "seed": 850,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 66.89
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 66.16
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 83.88
+    }
+   ]
+  },
+  {
+   "day": "2027-02-02",
+   "seed": 851,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 81.24
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 68.77
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 82.83
+    }
+   ]
+  },
+  {
+   "day": "2027-02-03",
+   "seed": 852,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 2,
+     "seconds": 101.88
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 85.75
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 81.26
+    }
+   ]
+  },
+  {
+   "day": "2027-02-04",
+   "seed": 853,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 75.12
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 72.71
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 74.69
+    }
+   ]
+  },
+  {
+   "day": "2027-02-05",
+   "seed": 854,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 83.47
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 79.72
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 73.52
+    }
+   ]
+  },
+  {
+   "day": "2027-02-06",
+   "seed": 855,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 70.97
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 73.73
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 70.78
+    }
+   ]
+  },
+  {
+   "day": "2027-02-07",
+   "seed": 856,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 63.34
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 68.65
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 61.09
+    }
+   ]
+  },
+  {
+   "day": "2027-02-08",
+   "seed": 857,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 84.94
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 70.94
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 92.58
+    }
+   ]
+  },
+  {
+   "day": "2027-02-09",
+   "seed": 858,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 70.24
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 71.04
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 92.41
+    }
+   ]
+  },
+  {
+   "day": "2027-02-10",
+   "seed": 859,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 94.33
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 90.89
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 86.58
+    }
+   ]
+  },
+  {
+   "day": "2027-02-11",
+   "seed": 860,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 82.53
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 80.52
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 80.39
+    }
+   ]
+  },
+  {
+   "day": "2027-02-12",
+   "seed": 861,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 80.53
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 79.96
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 72.7
+    }
+   ]
+  },
+  {
+   "day": "2027-02-13",
+   "seed": 862,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 77.34
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 84.72
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 82.73
+    }
+   ]
+  },
+  {
+   "day": "2027-02-14",
+   "seed": 863,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 77.86
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 77.64
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 74.13
+    }
+   ]
+  },
+  {
+   "day": "2027-02-15",
+   "seed": 864,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 85.48
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    }
+   ]
+  },
+  {
+   "day": "2027-02-16",
+   "seed": 865,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 80.33
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 75.88
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    }
+   ]
+  },
+  {
+   "day": "2027-02-17",
+   "seed": 866,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 80.65
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 67.86
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 93.86
+    }
+   ]
+  },
+  {
+   "day": "2027-02-18",
+   "seed": 867,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 77.98
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 71.78
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 80.88
+    }
+   ]
+  },
+  {
+   "day": "2027-02-19",
+   "seed": 868,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 65.3
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 77.58
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 67.68
+    }
+   ]
+  },
+  {
+   "day": "2027-02-20",
+   "seed": 869,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 89.69
+    },
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 50.09
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 62.89
+    }
+   ]
+  },
+  {
+   "day": "2027-02-21",
+   "seed": 870,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 78.88
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 82.64
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 86.03
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 85.39
+    }
+   ]
+  },
+  {
+   "day": "2027-02-22",
+   "seed": 871,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 81.56
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 78.39
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 66.95
+    }
+   ]
+  },
+  {
+   "day": "2027-02-23",
+   "seed": 872,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 59.5
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 79.8
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 83.26
+    }
+   ]
+  },
+  {
+   "day": "2027-02-24",
+   "seed": 873,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 87.91
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 76.48
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 60.07
+    }
+   ]
+  },
+  {
+   "day": "2027-02-25",
+   "seed": 874,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 84.11
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 75.03
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 87.02
+    }
+   ]
+  },
+  {
+   "day": "2027-02-26",
+   "seed": 875,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 88.75
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 72.28
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 95.8
+    }
+   ]
+  },
+  {
+   "day": "2027-02-27",
+   "seed": 876,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 68.56
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 53.17
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 72.34
+    }
+   ]
+  },
+  {
+   "day": "2027-02-28",
+   "seed": 877,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 79.53
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 79.29
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 68.23
+    }
+   ]
+  },
+  {
+   "day": "2027-03-01",
+   "seed": 878,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 88.63
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 80.96
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 92.54
+    }
+   ]
+  },
+  {
+   "day": "2027-03-02",
+   "seed": 879,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 63.67
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 88.51
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 71.32
+    }
+   ]
+  },
+  {
+   "day": "2027-03-03",
+   "seed": 880,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 73.41
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 63.53
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 61.03
+    }
+   ]
+  },
+  {
+   "day": "2027-03-04",
+   "seed": 881,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 85.95
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 81.85
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 79.52
+    }
+   ]
+  },
+  {
+   "day": "2027-03-05",
+   "seed": 882,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 80.88
+    },
+    {
+     "ships": 5,
+     "jetsLeft": 0,
+     "seconds": 83.28
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 60.47
+    }
+   ]
+  },
+  {
+   "day": "2027-03-06",
+   "seed": 883,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 74.43
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 95.33
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 76.04
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 64.76
+    }
+   ]
+  },
+  {
+   "day": "2027-03-07",
+   "seed": 884,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 81.2
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 66.59
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 69.61
+    }
+   ]
+  },
+  {
+   "day": "2027-03-08",
+   "seed": 885,
+   "runs": [
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 71.19
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 89.79
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 72.45
+    }
+   ]
+  },
+  {
+   "day": "2027-03-09",
+   "seed": 886,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 69.8
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 64.27
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 65.37
+    }
+   ]
+  },
+  {
+   "day": "2027-03-10",
+   "seed": 887,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 63.12
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 57.68
+    },
+    {
+     "ships": 5,
+     "jetsLeft": 0,
+     "seconds": 71.7
+    }
+   ]
+  },
+  {
+   "day": "2027-03-11",
+   "seed": 888,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 57.65
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 58.95
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 81.38
+    }
+   ]
+  },
+  {
+   "day": "2027-03-12",
+   "seed": 889,
+   "runs": [
+    {
+     "ships": 5,
+     "jetsLeft": 0,
+     "seconds": 72.84
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 66.55
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 97.25
+    }
+   ]
+  },
+  {
+   "day": "2027-03-13",
+   "seed": 890,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 73.2
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 84.85
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 62.36
+    }
+   ]
+  },
+  {
+   "day": "2027-03-14",
+   "seed": 891,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 70.43
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 69.46
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 77.39
+    }
+   ]
+  },
+  {
+   "day": "2027-03-15",
+   "seed": 892,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 79.97
+    },
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 59.93
+    },
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 59.69
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 75.66
+    }
+   ]
+  },
+  {
+   "day": "2027-03-16",
+   "seed": 893,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 56.24
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 68.43
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 52.93
+    }
+   ]
+  },
+  {
+   "day": "2027-03-17",
+   "seed": 894,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 82.02
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 85.06
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 91.73
+    }
+   ]
+  },
+  {
+   "day": "2027-03-18",
+   "seed": 895,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 62.42
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 64.87
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 82.28
+    }
+   ]
+  },
+  {
+   "day": "2027-03-19",
+   "seed": 896,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 83.54
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 94.78
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 83.42
+    }
+   ]
+  },
+  {
+   "day": "2027-03-20",
+   "seed": 897,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 73.4
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 74.94
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 99.39
+    }
+   ]
+  },
+  {
+   "day": "2027-03-21",
+   "seed": 898,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 61.78
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 55.27
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 61.78
+    }
+   ]
+  },
+  {
+   "day": "2027-03-22",
+   "seed": 899,
+   "runs": [
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 51.65
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 63.21
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 56.53
+    }
+   ]
+  },
+  {
+   "day": "2027-03-23",
+   "seed": 900,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 2,
+     "seconds": 101.88
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 79.82
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 94.49
+    }
+   ]
+  },
+  {
+   "day": "2027-03-24",
+   "seed": 901,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 78.3
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 73.98
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 85.21
+    }
+   ]
+  },
+  {
+   "day": "2027-03-25",
+   "seed": 902,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 95.73
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 57.16
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 78.53
+    }
+   ]
+  },
+  {
+   "day": "2027-03-26",
+   "seed": 903,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 85.3
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 74.06
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 75.9
+    }
+   ]
+  },
+  {
+   "day": "2027-03-27",
+   "seed": 904,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 85.15
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 76.29
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 76.29
+    }
+   ]
+  },
+  {
+   "day": "2027-03-28",
+   "seed": 905,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 58.88
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 58.88
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 59.97
+    }
+   ]
+  },
+  {
+   "day": "2027-03-29",
+   "seed": 906,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 64.72
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 63.43
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 60.67
+    }
+   ]
+  },
+  {
+   "day": "2027-03-30",
+   "seed": 907,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 69.98
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 62.24
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 63.17
+    }
+   ]
+  },
+  {
+   "day": "2027-03-31",
+   "seed": 908,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 69.51
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 78.59
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 77.48
+    }
+   ]
+  },
+  {
+   "day": "2027-04-01",
+   "seed": 909,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 56.79
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 62.04
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 54.17
+    }
+   ]
+  },
+  {
+   "day": "2027-04-02",
+   "seed": 910,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 78.75
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 61.5
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 62.71
+    }
+   ]
+  },
+  {
+   "day": "2027-04-03",
+   "seed": 911,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 79.83
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 78.08
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 63.87
+    }
+   ]
+  },
+  {
+   "day": "2027-04-04",
+   "seed": 912,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 98.02
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 100.92
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 98.37
+    },
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 84.03
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 79.78
+    }
+   ]
+  },
+  {
+   "day": "2027-04-05",
+   "seed": 913,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 94.58
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 101.67
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 86.58
+    }
+   ]
+  },
+  {
+   "day": "2027-04-06",
+   "seed": 914,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 88.91
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 77.65
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 74.46
+    }
+   ]
+  },
+  {
+   "day": "2027-04-07",
+   "seed": 915,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 94
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 76.39
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 81.94
+    }
+   ]
+  },
+  {
+   "day": "2027-04-08",
+   "seed": 916,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 71.13
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 69.32
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 73.95
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 68.6
+    }
+   ]
+  },
+  {
+   "day": "2027-04-09",
+   "seed": 917,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 95.42
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 63.98
+    }
+   ]
+  },
+  {
+   "day": "2027-04-10",
+   "seed": 918,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 78.63
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 90.36
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 78.63
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 76.8
+    }
+   ]
+  },
+  {
+   "day": "2027-04-11",
+   "seed": 919,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 50.16
+    },
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 44.09
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 69.45
+    }
+   ]
+  },
+  {
+   "day": "2027-04-12",
+   "seed": 920,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 76.94
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 79.22
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 64.47
+    }
+   ]
+  },
+  {
+   "day": "2027-04-13",
+   "seed": 921,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 89.47
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 83.35
+    }
+   ]
+  },
+  {
+   "day": "2027-04-14",
+   "seed": 922,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 57.39
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 3,
+     "seconds": 101.88
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 61.13
+    }
+   ]
+  },
+  {
+   "day": "2027-04-15",
+   "seed": 923,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 79.33
+    },
+    {
+     "ships": 5,
+     "jetsLeft": 0,
+     "seconds": 58.93
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 3,
+     "seconds": 101.88
+    }
+   ]
+  },
+  {
+   "day": "2027-04-16",
+   "seed": 924,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 73.9
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 94.68
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 2,
+     "seconds": 101.88
+    }
+   ]
+  },
+  {
+   "day": "2027-04-17",
+   "seed": 925,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 54.07
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 54.07
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 54.07
+    }
+   ]
+  },
+  {
+   "day": "2027-04-18",
+   "seed": 926,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 67.12
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 69.75
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 63.78
+    }
+   ]
+  },
+  {
+   "day": "2027-04-19",
+   "seed": 927,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 67.42
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 72.63
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 73.14
+    }
+   ]
+  },
+  {
+   "day": "2027-04-20",
+   "seed": 928,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 64.53
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 63.7
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 60.88
+    }
+   ]
+  },
+  {
+   "day": "2027-04-21",
+   "seed": 929,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 68.83
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 57.87
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 50.4
+    }
+   ]
+  },
+  {
+   "day": "2027-04-22",
+   "seed": 930,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 86.12
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 76.77
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 73.6
+    },
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 59.26
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 81.38
+    }
+   ]
+  },
+  {
+   "day": "2027-04-23",
+   "seed": 931,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 57.42
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 57.78
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 87.41
+    }
+   ]
+  },
+  {
+   "day": "2027-04-24",
+   "seed": 932,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 76.83
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 84.74
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 75.33
+    }
+   ]
+  },
+  {
+   "day": "2027-04-25",
+   "seed": 933,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 88.75
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 81.28
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 93.05
+    }
+   ]
+  },
+  {
+   "day": "2027-04-26",
+   "seed": 934,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 74.04
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 74.54
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 56.84
+    }
+   ]
+  },
+  {
+   "day": "2027-04-27",
+   "seed": 935,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 80.86
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 72.04
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 82.07
+    }
+   ]
+  },
+  {
+   "day": "2027-04-28",
+   "seed": 936,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 92.01
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 97.46
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 80.61
+    }
+   ]
+  },
+  {
+   "day": "2027-04-29",
+   "seed": 937,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 80.05
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 70.91
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 75.4
+    }
+   ]
+  },
+  {
+   "day": "2027-04-30",
+   "seed": 938,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 79.46
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 77.95
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 87.89
+    }
+   ]
+  },
+  {
+   "day": "2027-05-01",
+   "seed": 939,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 67.82
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 71.47
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 77.9
+    }
+   ]
+  },
+  {
+   "day": "2027-05-02",
+   "seed": 940,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 78.28
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 66.73
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 65.05
+    }
+   ]
+  },
+  {
+   "day": "2027-05-03",
+   "seed": 941,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 69.96
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 88.97
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 73.27
+    }
+   ]
+  },
+  {
+   "day": "2027-05-04",
+   "seed": 942,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 87.29
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 76.12
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 62.52
+    }
+   ]
+  },
+  {
+   "day": "2027-05-05",
+   "seed": 943,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 72.28
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 80.43
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 80.48
+    }
+   ]
+  },
+  {
+   "day": "2027-05-06",
+   "seed": 944,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 61.9
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 70.18
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 65.49
+    }
+   ]
+  },
+  {
+   "day": "2027-05-07",
+   "seed": 945,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 95.8
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 76.63
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 89.63
+    }
+   ]
+  },
+  {
+   "day": "2027-05-08",
+   "seed": 946,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 94.03
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 65.03
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 75.08
+    }
+   ]
+  },
+  {
+   "day": "2027-05-09",
+   "seed": 947,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 84.28
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 87.72
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 88.62
+    }
+   ]
+  },
+  {
+   "day": "2027-05-10",
+   "seed": 948,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 85.98
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 71.79
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 97.55
+    }
+   ]
+  },
+  {
+   "day": "2027-05-11",
+   "seed": 949,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 63.99
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 63.99
+    },
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 81.25
+    }
+   ]
+  },
+  {
+   "day": "2027-05-12",
+   "seed": 950,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 67.02
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 61.87
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 64.51
+    }
+   ]
+  },
+  {
+   "day": "2027-05-13",
+   "seed": 951,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 79.75
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 71.93
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 78.08
+    }
+   ]
+  },
+  {
+   "day": "2027-05-14",
+   "seed": 952,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 78.03
+    },
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 62.46
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 98.3
+    }
+   ]
+  },
+  {
+   "day": "2027-05-15",
+   "seed": 953,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 55.89
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 55.53
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 58.82
+    }
+   ]
+  },
+  {
+   "day": "2027-05-16",
+   "seed": 954,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 67.72
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 96.94
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 74.92
+    }
+   ]
+  },
+  {
+   "day": "2027-05-17",
+   "seed": 955,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 87.71
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 87.6
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 58.52
+    }
+   ]
+  },
+  {
+   "day": "2027-05-18",
+   "seed": 956,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 80.93
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 88.28
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 100.23
+    }
+   ]
+  },
+  {
+   "day": "2027-05-19",
+   "seed": 957,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 76.65
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 62.44
+    }
+   ]
+  },
+  {
+   "day": "2027-05-20",
+   "seed": 958,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 75.13
+    },
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 58.63
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 62.98
+    }
+   ]
+  },
+  {
+   "day": "2027-05-21",
+   "seed": 959,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 66.68
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 49.39
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 63.8
+    }
+   ]
+  },
+  {
+   "day": "2027-05-22",
+   "seed": 960,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 67.31
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 74.38
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 66.8
+    }
+   ]
+  },
+  {
+   "day": "2027-05-23",
+   "seed": 961,
+   "runs": [
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 64.36
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 99.7
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 70.21
+    }
+   ]
+  },
+  {
+   "day": "2027-05-24",
+   "seed": 962,
+   "runs": [
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 82.65
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 68.75
+    },
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 72.66
+    }
+   ]
+  },
+  {
+   "day": "2027-05-25",
+   "seed": 963,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 68.08
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 61.01
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 74.11
+    }
+   ]
+  },
+  {
+   "day": "2027-05-26",
+   "seed": 964,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 70.84
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 80.97
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 77.12
+    }
+   ]
+  },
+  {
+   "day": "2027-05-27",
+   "seed": 965,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 75.81
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 76.81
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 65.41
+    }
+   ]
+  },
+  {
+   "day": "2027-05-28",
+   "seed": 966,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 92.94
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 84.01
+    }
+   ]
+  },
+  {
+   "day": "2027-05-29",
+   "seed": 967,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 64.76
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 97.03
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 63.94
+    }
+   ]
+  },
+  {
+   "day": "2027-05-30",
+   "seed": 968,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 71.26
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 81.61
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 86.12
+    }
+   ]
+  },
+  {
+   "day": "2027-05-31",
+   "seed": 969,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 67.17
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 63.97
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 64.18
+    }
+   ]
+  },
+  {
+   "day": "2027-06-01",
+   "seed": 970,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 84
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 85.28
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 2,
+     "seconds": 101.88
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 100.59
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 100.89
+    }
+   ]
+  },
+  {
+   "day": "2027-06-02",
+   "seed": 971,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 69.03
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 63.43
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 63.43
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 63.43
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 58.26
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 62.78
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 83.85
+    }
+   ]
+  },
+  {
+   "day": "2027-06-03",
+   "seed": 972,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 65.96
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 74.75
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 72.23
+    }
+   ]
+  },
+  {
+   "day": "2027-06-04",
+   "seed": 973,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 74.81
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 70.8
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 77.94
+    }
+   ]
+  },
+  {
+   "day": "2027-06-05",
+   "seed": 974,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 68.38
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 59.68
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 82.98
+    }
+   ]
+  },
+  {
+   "day": "2027-06-06",
+   "seed": 975,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 67.28
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 67.67
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 73.91
+    }
+   ]
+  },
+  {
+   "day": "2027-06-07",
+   "seed": 976,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 57.77
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 57.78
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 61.77
+    }
+   ]
+  },
+  {
+   "day": "2027-06-08",
+   "seed": 977,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 70.39
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 85.15
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 84.68
+    }
+   ]
+  },
+  {
+   "day": "2027-06-09",
+   "seed": 978,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 55.95
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 100.63
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 85.86
+    }
+   ]
+  },
+  {
+   "day": "2027-06-10",
+   "seed": 979,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 50.58
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 53.92
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 52.4
+    }
+   ]
+  },
+  {
+   "day": "2027-06-11",
+   "seed": 980,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 81.79
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 72.64
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 74.44
+    }
+   ]
+  },
+  {
+   "day": "2027-06-12",
+   "seed": 981,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 68.03
+    },
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 60.06
+    },
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 66.55
+    }
+   ]
+  },
+  {
+   "day": "2027-06-13",
+   "seed": 982,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 74.78
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 94.6
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 67.11
+    }
+   ]
+  },
+  {
+   "day": "2027-06-14",
+   "seed": 983,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 68.03
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 61.02
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 57.68
+    }
+   ]
+  },
+  {
+   "day": "2027-06-15",
+   "seed": 984,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 94.1
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 71.59
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 79.63
+    }
+   ]
+  },
+  {
+   "day": "2027-06-16",
+   "seed": 985,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 74.82
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 71.48
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 58.71
+    }
+   ]
+  },
+  {
+   "day": "2027-06-17",
+   "seed": 986,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 79.19
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 70.72
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 60.78
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 70.71
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 66.71
+    }
+   ]
+  },
+  {
+   "day": "2027-06-18",
+   "seed": 987,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 67.43
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 72.91
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 64.29
+    }
+   ]
+  },
+  {
+   "day": "2027-06-19",
+   "seed": 988,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 90.69
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 64.37
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 86.03
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 70.33
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 66.88
+    }
+   ]
+  },
+  {
+   "day": "2027-06-20",
+   "seed": 989,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 78.08
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 2,
+     "seconds": 101.88
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 2,
+     "seconds": 101.88
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 2,
+     "seconds": 101.88
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 3,
+     "seconds": 101.88
+    },
+    {
+     "ships": 5,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 87.97
+    }
+   ]
+  },
+  {
+   "day": "2027-06-21",
+   "seed": 990,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 63.65
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 59.34
+    },
+    {
+     "ships": 5,
+     "jetsLeft": 0,
+     "seconds": 54.02
+    }
+   ]
+  },
+  {
+   "day": "2027-06-22",
+   "seed": 991,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 69.25
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 61.13
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 72.85
+    }
+   ]
+  },
+  {
+   "day": "2027-06-23",
+   "seed": 992,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 74.48
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 85
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 68.38
+    }
+   ]
+  },
+  {
+   "day": "2027-06-24",
+   "seed": 993,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 64.69
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 84.08
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 71.55
+    }
+   ]
+  },
+  {
+   "day": "2027-06-25",
+   "seed": 994,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 88.23
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 93.77
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 90.55
+    }
+   ]
+  },
+  {
+   "day": "2027-06-26",
+   "seed": 995,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 65.87
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 82.15
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 90.88
+    }
+   ]
+  },
+  {
+   "day": "2027-06-27",
+   "seed": 996,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 84.53
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 89.77
+    }
+   ]
+  },
+  {
+   "day": "2027-06-28",
+   "seed": 997,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 61.44
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 74.08
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 61.18
+    }
+   ]
+  },
+  {
+   "day": "2027-06-29",
+   "seed": 998,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 94.78
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 66.22
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 101.49
+    }
+   ]
+  },
+  {
+   "day": "2027-06-30",
+   "seed": 999,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 69
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 62.32
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 71.09
+    }
+   ]
+  },
+  {
+   "day": "2027-07-01",
+   "seed": 1000,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 78.32
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 83.88
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 50.4
+    }
+   ]
+  },
+  {
+   "day": "2027-07-02",
+   "seed": 1001,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 50.16
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 79.44
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 56.17
+    }
+   ]
+  },
+  {
+   "day": "2027-07-03",
+   "seed": 1002,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 56.91
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 65.32
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 53.24
+    }
+   ]
+  },
+  {
+   "day": "2027-07-04",
+   "seed": 1003,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 62.74
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 64.28
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 67.62
+    }
+   ]
+  },
+  {
+   "day": "2027-07-05",
+   "seed": 1004,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 2,
+     "seconds": 101.88
+    },
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 68.12
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 80.64
+    }
+   ]
+  },
+  {
+   "day": "2027-07-06",
+   "seed": 1005,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 93.69
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 87.86
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 95.83
+    }
+   ]
+  },
+  {
+   "day": "2027-07-07",
+   "seed": 1006,
+   "runs": [
+    {
+     "ships": 6,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 77.15
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 67.45
+    }
+   ]
+  },
+  {
+   "day": "2027-07-08",
+   "seed": 1007,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 64.6
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 64.25
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 62.46
+    }
+   ]
+  },
+  {
+   "day": "2027-07-09",
+   "seed": 1008,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 89.31
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 79.04
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 82.99
+    }
+   ]
+  },
+  {
+   "day": "2027-07-10",
+   "seed": 1009,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 56.67
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 85.39
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 67.93
+    }
+   ]
+  },
+  {
+   "day": "2027-07-11",
+   "seed": 1010,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 62.48
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 2,
+     "seconds": 101.88
+    },
+    {
+     "ships": 5,
+     "jetsLeft": 2,
+     "seconds": 101.88
+    }
+   ]
+  },
+  {
+   "day": "2027-07-12",
+   "seed": 1011,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 94.32
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 94.41
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 82.62
+    }
+   ]
+  },
+  {
+   "day": "2027-07-13",
+   "seed": 1012,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 68.84
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 71.82
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 75.35
+    }
+   ]
+  },
+  {
+   "day": "2027-07-14",
+   "seed": 1013,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 85.73
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 67.12
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 76.82
+    }
+   ]
+  },
+  {
+   "day": "2027-07-15",
+   "seed": 1014,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 82.17
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 79.35
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 79.51
+    }
+   ]
+  },
+  {
+   "day": "2027-07-16",
+   "seed": 1015,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 69.03
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 76.88
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 69.03
+    }
+   ]
+  },
+  {
+   "day": "2027-07-17",
+   "seed": 1016,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 73.84
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 69.07
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 63.46
+    }
+   ]
+  },
+  {
+   "day": "2027-07-18",
+   "seed": 1017,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 61.47
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 61.47
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 57.93
+    }
+   ]
+  },
+  {
+   "day": "2027-07-19",
+   "seed": 1018,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 71.5
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 95.58
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 78.14
+    }
+   ]
+  },
+  {
+   "day": "2027-07-20",
+   "seed": 1019,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 83.96
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 83.18
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 75.74
+    }
+   ]
+  },
+  {
+   "day": "2027-07-21",
+   "seed": 1020,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 82.98
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 85.87
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 83.61
+    }
+   ]
+  },
+  {
+   "day": "2027-07-22",
+   "seed": 1021,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 85.6
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 87.02
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 101.13
+    }
+   ]
+  },
+  {
+   "day": "2027-07-23",
+   "seed": 1022,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 76.02
+    },
+    {
+     "ships": 5,
+     "jetsLeft": 0,
+     "seconds": 60.86
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 74.53
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 80.9
+    }
+   ]
+  },
+  {
+   "day": "2027-07-24",
+   "seed": 1023,
+   "runs": [
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 64.95
+    },
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 86.28
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 69.16
+    }
+   ]
+  },
+  {
+   "day": "2027-07-25",
+   "seed": 1024,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 68.92
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 80.53
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 83.74
+    }
+   ]
+  },
+  {
+   "day": "2027-07-26",
+   "seed": 1025,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 82.13
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 67.75
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 64.82
+    }
+   ]
+  },
+  {
+   "day": "2027-07-27",
+   "seed": 1026,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 87
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 83.28
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 3,
+     "seconds": 101.88
+    }
+   ]
+  },
+  {
+   "day": "2027-07-28",
+   "seed": 1027,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 71.42
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 64.42
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 88.57
+    }
+   ]
+  },
+  {
+   "day": "2027-07-29",
+   "seed": 1028,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 84.31
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 69.09
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 88.08
+    }
+   ]
+  },
+  {
+   "day": "2027-07-30",
+   "seed": 1029,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 79.73
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 72.11
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 92.43
+    }
+   ]
+  },
+  {
+   "day": "2027-07-31",
+   "seed": 1030,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 62.57
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 63.78
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 55.87
+    }
+   ]
+  },
+  {
+   "day": "2027-08-01",
+   "seed": 1031,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 74.08
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 86.94
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 93.22
+    }
+   ]
+  },
+  {
+   "day": "2027-08-02",
+   "seed": 1032,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 72.18
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 75.03
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 72.1
+    }
+   ]
+  },
+  {
+   "day": "2027-08-03",
+   "seed": 1033,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 89.16
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 82.77
+    }
+   ]
+  },
+  {
+   "day": "2027-08-04",
+   "seed": 1034,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 87.58
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 94.44
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 85.19
+    }
+   ]
+  },
+  {
+   "day": "2027-08-05",
+   "seed": 1035,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 86.38
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 86.37
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 100.23
+    }
+   ]
+  },
+  {
+   "day": "2027-08-06",
+   "seed": 1036,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 76.35
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 85.04
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 85.49
+    }
+   ]
+  },
+  {
+   "day": "2027-08-07",
+   "seed": 1037,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 92.23
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 98.38
+    }
+   ]
+  },
+  {
+   "day": "2027-08-08",
+   "seed": 1038,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 2,
+     "seconds": 101.88
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 83.58
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 90.49
+    }
+   ]
+  },
+  {
+   "day": "2027-08-09",
+   "seed": 1039,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 69.05
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 81.66
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 95.16
+    }
+   ]
+  },
+  {
+   "day": "2027-08-10",
+   "seed": 1040,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 73.5
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 81.47
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 71.99
+    }
+   ]
+  },
+  {
+   "day": "2027-08-11",
+   "seed": 1041,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 58.92
+    },
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 69.32
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 67.27
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 76.73
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 76.73
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 70.82
+    }
+   ]
+  },
+  {
+   "day": "2027-08-12",
+   "seed": 1042,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 80.81
+    },
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 56.51
+    },
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 58.65
+    }
+   ]
+  },
+  {
+   "day": "2027-08-13",
+   "seed": 1043,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 75.69
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 70.72
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 74.44
+    }
+   ]
+  },
+  {
+   "day": "2027-08-14",
+   "seed": 1044,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 82.34
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 91.33
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 86.93
+    }
+   ]
+  },
+  {
+   "day": "2027-08-15",
+   "seed": 1045,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 64.99
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 64.98
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 80.93
+    }
+   ]
+  },
+  {
+   "day": "2027-08-16",
+   "seed": 1046,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 83.02
+    },
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 73.93
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    }
+   ]
+  },
+  {
+   "day": "2027-08-17",
+   "seed": 1047,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 62.29
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 72.28
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 72.28
+    }
+   ]
+  },
+  {
+   "day": "2027-08-18",
+   "seed": 1048,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    },
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 69.06
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 70.68
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 68.08
+    }
+   ]
+  },
+  {
+   "day": "2027-08-19",
+   "seed": 1049,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 92.77
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 93.08
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 66.61
+    }
+   ]
+  },
+  {
+   "day": "2027-08-20",
+   "seed": 1050,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 75.54
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 75.54
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 80.41
+    }
+   ]
+  },
+  {
+   "day": "2027-08-21",
+   "seed": 1051,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 76.59
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 91.33
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 91.63
+    }
+   ]
+  },
+  {
+   "day": "2027-08-22",
+   "seed": 1052,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 57.79
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 58.7
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 73.63
+    }
+   ]
+  },
+  {
+   "day": "2027-08-23",
+   "seed": 1053,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 65.03
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 83.18
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 77.08
+    }
+   ]
+  },
+  {
+   "day": "2027-08-24",
+   "seed": 1054,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 71.2
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 78.83
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 74.06
+    }
+   ]
+  },
+  {
+   "day": "2027-08-25",
+   "seed": 1055,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 74.2
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 77.8
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 59.03
+    }
+   ]
+  },
+  {
+   "day": "2027-08-26",
+   "seed": 1056,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 87.11
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 83.17
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 84.35
+    }
+   ]
+  },
+  {
+   "day": "2027-08-27",
+   "seed": 1057,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 85.44
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 101.47
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 73.99
+    }
+   ]
+  },
+  {
+   "day": "2027-08-28",
+   "seed": 1058,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 66.83
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 76.79
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 88.83
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 76.05
+    }
+   ]
+  },
+  {
+   "day": "2027-08-29",
+   "seed": 1059,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 73.48
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 68.97
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 72.18
+    }
+   ]
+  },
+  {
+   "day": "2027-08-30",
+   "seed": 1060,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 70.1
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 77.27
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 74.04
+    }
+   ]
+  },
+  {
+   "day": "2027-08-31",
+   "seed": 1061,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 77.98
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 84.95
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 90.66
+    }
+   ]
+  },
+  {
+   "day": "2027-09-01",
+   "seed": 1062,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 74.48
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 72.81
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 71.6
+    }
+   ]
+  },
+  {
+   "day": "2027-09-02",
+   "seed": 1063,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 74.84
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 79.91
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 67.24
+    }
+   ]
+  },
+  {
+   "day": "2027-09-03",
+   "seed": 1064,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 81.08
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 91.31
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 81.78
+    }
+   ]
+  },
+  {
+   "day": "2027-09-04",
+   "seed": 1065,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 79.38
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 76.38
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 76.86
+    }
+   ]
+  },
+  {
+   "day": "2027-09-05",
+   "seed": 1066,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 90.22
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 91.33
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 99.43
+    }
+   ]
+  },
+  {
+   "day": "2027-09-06",
+   "seed": 1067,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 71.3
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 74.32
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 74.37
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 71.28
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 74.73
+    }
+   ]
+  },
+  {
+   "day": "2027-09-07",
+   "seed": 1068,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 70.89
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 61.37
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 85.84
+    }
+   ]
+  },
+  {
+   "day": "2027-09-08",
+   "seed": 1069,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 64.56
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 75.02
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 70.33
+    }
+   ]
+  },
+  {
+   "day": "2027-09-09",
+   "seed": 1070,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 94.41
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 72
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 91.76
+    }
+   ]
+  },
+  {
+   "day": "2027-09-10",
+   "seed": 1071,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 73.26
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 74.27
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 92.73
+    }
+   ]
+  },
+  {
+   "day": "2027-09-11",
+   "seed": 1072,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 69.93
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 62.22
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 66.38
+    }
+   ]
+  },
+  {
+   "day": "2027-09-12",
+   "seed": 1073,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 56.35
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 53.02
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 53.01
+    }
+   ]
+  },
+  {
+   "day": "2027-09-13",
+   "seed": 1074,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 81.93
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 67.02
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 65.67
+    }
+   ]
+  },
+  {
+   "day": "2027-09-14",
+   "seed": 1075,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 63.41
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 64.5
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 63.41
+    }
+   ]
+  },
+  {
+   "day": "2027-09-15",
+   "seed": 1076,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 83.04
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 101.15
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 94.39
+    }
+   ]
+  },
+  {
+   "day": "2027-09-16",
+   "seed": 1077,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 86.83
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 79.85
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 96.3
+    }
+   ]
+  },
+  {
+   "day": "2027-09-17",
+   "seed": 1078,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 70.03
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 97.78
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 86.81
+    }
+   ]
+  },
+  {
+   "day": "2027-09-18",
+   "seed": 1079,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 65.39
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 73.37
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 77.77
+    }
+   ]
+  },
+  {
+   "day": "2027-09-19",
+   "seed": 1080,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 72.43
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 81.52
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 79.16
+    }
+   ]
+  },
+  {
+   "day": "2027-09-20",
+   "seed": 1081,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 63.6
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 88.07
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 73.27
+    }
+   ]
+  },
+  {
+   "day": "2027-09-21",
+   "seed": 1082,
+   "runs": [
+    {
+     "ships": 6,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 90.65
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 2,
+     "seconds": 101.88
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 76.88
+    }
+   ]
+  },
+  {
+   "day": "2027-09-22",
+   "seed": 1083,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 56
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 56
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 55.99
+    }
+   ]
+  },
+  {
+   "day": "2027-09-23",
+   "seed": 1084,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 100.32
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 83.29
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 88.62
+    }
+   ]
+  },
+  {
+   "day": "2027-09-24",
+   "seed": 1085,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 86.68
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 68.87
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 83.33
+    }
+   ]
+  },
+  {
+   "day": "2027-09-25",
+   "seed": 1086,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 90.93
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 77.21
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 72.62
+    }
+   ]
+  },
+  {
+   "day": "2027-09-26",
+   "seed": 1087,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 78.66
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 79.04
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 84.73
+    }
+   ]
+  },
+  {
+   "day": "2027-09-27",
+   "seed": 1088,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 86.43
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 85.76
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 97.92
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 75.5
+    }
+   ]
+  },
+  {
+   "day": "2027-09-28",
+   "seed": 1089,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 75.17
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 75.57
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 67.67
+    }
+   ]
+  },
+  {
+   "day": "2027-09-29",
+   "seed": 1090,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 65.79
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 66.83
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 75.53
+    }
+   ]
+  },
+  {
+   "day": "2027-09-30",
+   "seed": 1091,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 70.28
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 88.62
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 65.39
+    }
+   ]
+  },
+  {
+   "day": "2027-10-01",
+   "seed": 1092,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 70
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 74.98
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 65.47
+    }
+   ]
+  },
+  {
+   "day": "2027-10-02",
+   "seed": 1093,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 69.43
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 97.03
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 70.98
+    }
+   ]
+  },
+  {
+   "day": "2027-10-03",
+   "seed": 1094,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 83.4
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 88.18
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 80.62
+    }
+   ]
+  },
+  {
+   "day": "2027-10-04",
+   "seed": 1095,
+   "runs": [
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 74.55
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 87.51
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 84.42
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 83.43
+    }
+   ]
+  },
+  {
+   "day": "2027-10-05",
+   "seed": 1096,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 73.54
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 74.14
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 86.09
+    }
+   ]
+  },
+  {
+   "day": "2027-10-06",
+   "seed": 1097,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 96.65
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 78.02
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 72.75
+    }
+   ]
+  },
+  {
+   "day": "2027-10-07",
+   "seed": 1098,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 74.3
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 51.1
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 69.95
+    }
+   ]
+  },
+  {
+   "day": "2027-10-08",
+   "seed": 1099,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 52.98
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 59.99
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 56.32
+    }
+   ]
+  },
+  {
+   "day": "2027-10-09",
+   "seed": 1100,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 73.55
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 78.1
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 97.68
+    }
+   ]
+  },
+  {
+   "day": "2027-10-10",
+   "seed": 1101,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 91.41
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 78.35
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 80.47
+    }
+   ]
+  },
+  {
+   "day": "2027-10-11",
+   "seed": 1102,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 73.22
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 76.67
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 74.76
+    }
+   ]
+  },
+  {
+   "day": "2027-10-12",
+   "seed": 1103,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 82.03
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 61.24
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 63.12
+    }
+   ]
+  },
+  {
+   "day": "2027-10-13",
+   "seed": 1104,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 72.11
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 72.24
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 75.45
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 87.29
+    }
+   ]
+  },
+  {
+   "day": "2027-10-14",
+   "seed": 1105,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 92.33
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 85.68
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 77.63
+    }
+   ]
+  },
+  {
+   "day": "2027-10-15",
+   "seed": 1106,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 81.04
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 79.69
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 64.62
+    }
+   ]
+  },
+  {
+   "day": "2027-10-16",
+   "seed": 1107,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 2,
+     "seconds": 101.88
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 75.33
+    }
+   ]
+  },
+  {
+   "day": "2027-10-17",
+   "seed": 1108,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 79.23
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 2,
+     "seconds": 101.88
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 76.14
+    }
+   ]
+  },
+  {
+   "day": "2027-10-18",
+   "seed": 1109,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 69.41
+    },
+    {
+     "ships": 5,
+     "jetsLeft": 2,
+     "seconds": 101.88
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 2,
+     "seconds": 101.88
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 3,
+     "seconds": 101.88
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 81
+    }
+   ]
+  },
+  {
+   "day": "2027-10-19",
+   "seed": 1110,
+   "runs": [
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 76.48
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 70.15
+    },
+    {
+     "ships": 5,
+     "jetsLeft": 0,
+     "seconds": 56.91
+    }
+   ]
+  },
+  {
+   "day": "2027-10-20",
+   "seed": 1111,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 56.02
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 68.05
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 56.02
+    }
+   ]
+  },
+  {
+   "day": "2027-10-21",
+   "seed": 1112,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 75.34
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 93.88
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 84.26
+    }
+   ]
+  },
+  {
+   "day": "2027-10-22",
+   "seed": 1113,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 69.27
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 64.57
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 73.28
+    }
+   ]
+  },
+  {
+   "day": "2027-10-23",
+   "seed": 1114,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 70.57
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 65.73
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 60.52
+    }
+   ]
+  },
+  {
+   "day": "2027-10-24",
+   "seed": 1115,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 77.93
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 77.93
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 71.59
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 93.51
+    }
+   ]
+  },
+  {
+   "day": "2027-10-25",
+   "seed": 1116,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 60.69
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 75.09
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 65.47
+    }
+   ]
+  },
+  {
+   "day": "2027-10-26",
+   "seed": 1117,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 93.32
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 60.32
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 58.22
+    }
+   ]
+  },
+  {
+   "day": "2027-10-27",
+   "seed": 1118,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 71.18
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 64.31
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 63.95
+    }
+   ]
+  },
+  {
+   "day": "2027-10-28",
+   "seed": 1119,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 61.02
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 2,
+     "seconds": 101.88
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 90.08
+    }
+   ]
+  },
+  {
+   "day": "2027-10-29",
+   "seed": 1120,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 78.51
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 2,
+     "seconds": 101.88
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 78.21
+    }
+   ]
+  },
+  {
+   "day": "2027-10-30",
+   "seed": 1121,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 77.33
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 77.27
+    },
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 95.23
+    }
+   ]
+  },
+  {
+   "day": "2027-10-31",
+   "seed": 1122,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 92.98
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 81.51
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 88.71
+    }
+   ]
+  },
+  {
+   "day": "2027-11-01",
+   "seed": 1123,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 69.53
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 78.93
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 92.86
+    }
+   ]
+  },
+  {
+   "day": "2027-11-02",
+   "seed": 1124,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 61.29
+    },
+    {
+     "ships": 5,
+     "jetsLeft": 0,
+     "seconds": 44.1
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 71.24
+    }
+   ]
+  },
+  {
+   "day": "2027-11-03",
+   "seed": 1125,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 74.38
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 98.8
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 80.23
+    }
+   ]
+  },
+  {
+   "day": "2027-11-04",
+   "seed": 1126,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 96.51
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 93.87
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 91.74
+    }
+   ]
+  },
+  {
+   "day": "2027-11-05",
+   "seed": 1127,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 83.12
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 86.15
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 95.83
+    }
+   ]
+  },
+  {
+   "day": "2027-11-06",
+   "seed": 1128,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 76.07
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 71.42
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 90.53
+    }
+   ]
+  },
+  {
+   "day": "2027-11-07",
+   "seed": 1129,
+   "runs": [
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 62.38
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 90.37
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 81.38
+    }
+   ]
+  },
+  {
+   "day": "2027-11-08",
+   "seed": 1130,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 68.6
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 65.62
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 91.75
+    }
+   ]
+  },
+  {
+   "day": "2027-11-09",
+   "seed": 1131,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 83.86
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 57.88
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 76.05
+    }
+   ]
+  },
+  {
+   "day": "2027-11-10",
+   "seed": 1132,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 80.88
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 84.33
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 80.86
+    }
+   ]
+  },
+  {
+   "day": "2027-11-11",
+   "seed": 1133,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 89.41
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 92.78
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    }
+   ]
+  },
+  {
+   "day": "2027-11-12",
+   "seed": 1134,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 58.44
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 101.35
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 89.73
+    }
+   ]
+  },
+  {
+   "day": "2027-11-13",
+   "seed": 1135,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 76.71
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 63.27
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 77.92
+    }
+   ]
+  },
+  {
+   "day": "2027-11-14",
+   "seed": 1136,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 66.34
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 92.18
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 68.33
+    }
+   ]
+  },
+  {
+   "day": "2027-11-15",
+   "seed": 1137,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 78.76
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 78.57
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 78.21
+    }
+   ]
+  },
+  {
+   "day": "2027-11-16",
+   "seed": 1138,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 52.75
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 52.75
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 52.75
+    }
+   ]
+  },
+  {
+   "day": "2027-11-17",
+   "seed": 1139,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 69.57
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 69.57
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 69.57
+    }
+   ]
+  },
+  {
+   "day": "2027-11-18",
+   "seed": 1140,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 80.3
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 72.43
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 2,
+     "seconds": 101.88
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 3,
+     "seconds": 101.88
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 73.48
+    }
+   ]
+  },
+  {
+   "day": "2027-11-19",
+   "seed": 1141,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 68.38
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 66.32
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 58.06
+    }
+   ]
+  },
+  {
+   "day": "2027-11-20",
+   "seed": 1142,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 75.88
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 93.82
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 93.81
+    }
+   ]
+  },
+  {
+   "day": "2027-11-21",
+   "seed": 1143,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 81.9
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 88.87
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 83.88
+    }
+   ]
+  },
+  {
+   "day": "2027-11-22",
+   "seed": 1144,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 100.84
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 77.78
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 69.95
+    }
+   ]
+  },
+  {
+   "day": "2027-11-23",
+   "seed": 1145,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 68.93
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 81.04
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 64.13
+    }
+   ]
+  },
+  {
+   "day": "2027-11-24",
+   "seed": 1146,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 84.53
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 89.08
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 65.72
+    }
+   ]
+  },
+  {
+   "day": "2027-11-25",
+   "seed": 1147,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 67.57
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 63.77
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 73.59
+    }
+   ]
+  },
+  {
+   "day": "2027-11-26",
+   "seed": 1148,
+   "runs": [
+    {
+     "ships": 6,
+     "jetsLeft": 1,
+     "seconds": 101.88
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 72.57
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 62.74
+    }
+   ]
+  },
+  {
+   "day": "2027-11-27",
+   "seed": 1149,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 91.46
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 86.12
+    },
+    {
+     "ships": 5,
+     "jetsLeft": 0,
+     "seconds": 53.24
+    }
+   ]
+  },
+  {
+   "day": "2027-11-28",
+   "seed": 1150,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 78.92
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 87.19
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 87.94
+    }
+   ]
+  },
+  {
+   "day": "2027-11-29",
+   "seed": 1151,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 79.7
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 78.25
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 70.31
+    }
+   ]
+  },
+  {
+   "day": "2027-11-30",
+   "seed": 1152,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 80.2
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 85.5
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 86.48
+    }
+   ]
+  },
+  {
+   "day": "2027-12-01",
+   "seed": 1153,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 62.6
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 66.37
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 69.79
+    }
+   ]
+  },
+  {
+   "day": "2027-12-02",
+   "seed": 1154,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 72.97
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 89.61
+    },
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 71.48
+    }
+   ]
+  },
+  {
+   "day": "2027-12-03",
+   "seed": 1155,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 79.23
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 78.79
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 76.18
+    }
+   ]
+  },
+  {
+   "day": "2027-12-04",
+   "seed": 1156,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 72.73
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 79.77
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 79.24
+    }
+   ]
+  },
+  {
+   "day": "2027-12-05",
+   "seed": 1157,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 73.25
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 72.98
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 78.99
+    }
+   ]
+  },
+  {
+   "day": "2027-12-06",
+   "seed": 1158,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 91.33
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 82.73
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 70.98
+    }
+   ]
+  },
+  {
+   "day": "2027-12-07",
+   "seed": 1159,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 93.32
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 79.47
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 73.89
+    }
+   ]
+  },
+  {
+   "day": "2027-12-08",
+   "seed": 1160,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 78.08
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 2,
+     "seconds": 101.88
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 100.91
+    }
+   ]
+  },
+  {
+   "day": "2027-12-09",
+   "seed": 1161,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 66.37
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 66.37
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 75.13
+    }
+   ]
+  },
+  {
+   "day": "2027-12-10",
+   "seed": 1162,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 57.43
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 57.43
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 70.44
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 82.93
+    }
+   ]
+  },
+  {
+   "day": "2027-12-11",
+   "seed": 1163,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 73.52
+    },
+    {
+     "ships": 4,
+     "jetsLeft": 0,
+     "seconds": 54.5
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 89.2
+    }
+   ]
+  },
+  {
+   "day": "2027-12-12",
+   "seed": 1164,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 68.74
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 91.3
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 81.26
+    }
+   ]
+  },
+  {
+   "day": "2027-12-13",
+   "seed": 1165,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 75.03
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 75.35
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 90.98
+    }
+   ]
+  },
+  {
+   "day": "2027-12-14",
+   "seed": 1166,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 67.42
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 94.98
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 74.67
+    }
+   ]
+  },
+  {
+   "day": "2027-12-15",
+   "seed": 1167,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 54.45
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 88.19
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 64.96
+    }
+   ]
+  },
+  {
+   "day": "2027-12-16",
+   "seed": 1168,
+   "runs": [
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 101.21
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 90.3
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 98.09
+    }
+   ]
+  },
+  {
+   "day": "2027-12-17",
+   "seed": 1169,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 61.71
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 55.66
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 73.26
+    }
+   ]
+  },
+  {
+   "day": "2027-12-18",
+   "seed": 1170,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 95.52
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 65.11
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 83.51
+    }
+   ]
+  },
+  {
+   "day": "2027-12-19",
+   "seed": 1171,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 68.12
+    },
+    {
+     "ships": 6,
+     "jetsLeft": 0,
+     "seconds": 70.83
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 86.59
+    }
+   ]
+  },
+  {
+   "day": "2027-12-20",
+   "seed": 1172,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 76.43
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 77.93
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 86.37
+    }
+   ]
+  },
+  {
+   "day": "2027-12-21",
+   "seed": 1173,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 82.36
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 79.06
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 68.54
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 83.18
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 75.58
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 56.25
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 93.34
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 82
+    }
+   ]
+  },
+  {
+   "day": "2027-12-22",
+   "seed": 1174,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 83.13
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 75.83
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 71.08
+    }
+   ]
+  },
+  {
+   "day": "2027-12-23",
+   "seed": 1175,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 82.45
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 82.5
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 87.23
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 79.74
+    }
+   ]
+  },
+  {
+   "day": "2027-12-24",
+   "seed": 1176,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 64.61
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 74.37
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 68.53
+    }
+   ]
+  },
+  {
+   "day": "2027-12-25",
+   "seed": 1177,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 97.26
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 84.46
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 98.48
+    }
+   ]
+  },
+  {
+   "day": "2027-12-26",
+   "seed": 1178,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 81.17
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 87.43
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 88.68
+    }
+   ]
+  },
+  {
+   "day": "2027-12-27",
+   "seed": 1179,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 69.63
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 73.33
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 3,
+     "seconds": 75.3
+    }
+   ]
+  },
+  {
+   "day": "2027-12-28",
+   "seed": 1180,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 78.64
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 86.33
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 86.33
+    }
+   ]
+  },
+  {
+   "day": "2027-12-29",
+   "seed": 1181,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 90.55
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 99.28
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 89.93
+    }
+   ]
+  },
+  {
+   "day": "2027-12-30",
+   "seed": 1182,
+   "runs": [
+    {
+     "ships": 9,
+     "jetsLeft": 1,
+     "seconds": 81.11
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 67.52
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 73.94
+    }
+   ]
+  },
+  {
+   "day": "2027-12-31",
+   "seed": 1183,
+   "runs": [
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 73.67
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 68.94
+    },
+    {
+     "ships": 7,
+     "jetsLeft": 0,
+     "seconds": 82.14
+    },
+    {
+     "ships": 8,
+     "jetsLeft": 0,
+     "seconds": 73.75
+    },
+    {
+     "ships": 9,
+     "jetsLeft": 2,
+     "seconds": 63.31
+    }
+   ]
+  }
+ ]
+}

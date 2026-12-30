@@ -1,0 +1,155 @@
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-size: clamp(17px, 1.5vw, 34px);
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+}
+
+.head {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2.5vh;
+}
+
+.best {
+  padding: 5vh 3.5vw 5vh 4.5vw;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+h1 {
+  font-size: 2em;
+}
+
+h2 {
+  font-size: 1.25em;
+}
+
+#rows {
+  position: relative;
+  flex: 1;
+  --row: 10%;
+}
+
+#rows li {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  height: 10%;
+  padding-right: 0.8em;
+  border-bottom: 1px solid rgb(243 239 233 / 18%);
+  font-size: 1.25em;
+}
+
+#rows li.new {
+  background: rgb(25 181 254 / 24%);
+}
+
+#rows .place {
+  width: 1.6em;
+  color: var(--mist);
+  text-align: right;
+}
+
+#rows li:first-child .place,
+#rows li[data-place='1'] {
+  font-weight: 700;
+}
+
+#rows .who {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#empty {
+  position: absolute;
+  top: 22vh;
+  color: var(--mist);
+}
+
+/* the evening sky from the game, where the nine jets gather */
+aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+  padding: 5vh 3vw;
+  background:
+    linear-gradient(
+      rgb(22 33 43 / 78%),
+      rgb(22 33 43 / 0%) 30%,
+      rgb(22 33 43 / 0%) 52%,
+      rgb(22 33 43 / 90%) 82%
+    ),
+    var(--storm) url('/evening.jpg') center / cover;
+}
+
+.wedge {
+  position: relative;
+  width: min(100%, 62vh);
+  aspect-ratio: 1.12;
+  margin: 3vh auto 0;
+}
+
+.wedge svg {
+  position: absolute;
+  width: 17%;
+  margin-left: -8.5%;
+  fill: rgb(22 33 43 / 42%);
+  stroke: rgb(243 239 233 / 55%);
+  stroke-width: 1.5;
+}
+
+.wedge svg.on {
+  fill: var(--cloud);
+  stroke: var(--blue);
+  stroke-width: 3;
+}
+
+#fastest {
+  margin-top: 4vh;
+}
+
+.big {
+  font-size: 3em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+@media (max-width: 760px) {
+  main {
+    grid-template: auto auto / 1fr;
+    height: auto;
+  }
+
+  aside {
+    gap: 8vh;
+  }
+
+  html,
+  body {
+    overflow: auto;
+  }
+
+  #rows {
+    flex: none;
+    height: 62vh;
+  }
+}

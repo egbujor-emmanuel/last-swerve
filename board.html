@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Today’s best, Last Swerve</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#16212b" />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <script type="module" src="/src/board/board.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section class="best" aria-labelledby="best-title">
+        <div class="head">
+          <h1 id="best-title">Today’s best</h1>
+          <div class="brand"><img src="/mark.svg" alt="" width="38" height="38" />Last Swerve</div>
+        </div>
+        <ol id="rows"></ol>
+        <p id="empty">The list is empty. The first name on it is the one to beat.</p>
+      </section>
+      <aside>
+        <section aria-labelledby="now-title">
+          <h2 id="now-title">The next jet is yours</h2>
+          <div id="lights" class="wedge" role="img" aria-label="0 of 9 ships"></div>
+          <p id="now-line">Nine ships. No guns.</p>
+        </section>
+        <section id="fastest" hidden>
+          <h2>Fastest swerve today</h2>
+          <p class="big number" id="fastest-time"></p>
+          <p id="fastest-name"></p>
+        </section>
+      </aside>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,146 @@
+@import '@fontsource/b612/400.css';
+@import '@fontsource/b612/700.css';
+
+:root {
+  --storm: #16212b;
+  --river: #0f3c42;
+  --cloud: #f3efe9;
+  --mist: #b9c6cf;
+  --blue: #19b5fe;
+  --missile: #ff4b2b;
+  --edge: clamp(20px, 4.4vw, 72px);
+  color-scheme: dark;
+  font-family: 'B612', 'Segoe UI', sans-serif;
+  background: var(--storm);
+  color: var(--cloud);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+h1,
+h2,
+p,
+ol,
+ul,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+  line-height: 1.12;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cloud);
+  outline-offset: 4px;
+}
+
+/* The one main button. The slanted end is a swept wing. */
+.go {
+  position: relative;
+  isolation: isolate;
+  min-height: 60px;
+  padding: 0 52px 0 30px;
+  border: 0;
+  background: none;
+  color: var(--storm);
+  font-size: 25px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.go::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--blue);
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 100%, 0 100%);
+  transition: background 0.15s;
+}
+
+.go:hover::before {
+  background: #6fd2ff;
+}
+
+.go:active {
+  transform: translateY(2px);
+}
+
+.plain {
+  min-height: 48px;
+  padding: 0 18px;
+  border: 2px solid rgb(243 239 233 / 45%);
+  border-radius: 4px;
+  background: rgb(22 33 43 / 70%);
+  cursor: pointer;
+}
+
+.plain:hover {
+  border-color: var(--cloud);
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.brand img {
+  width: 38px;
+  height: 38px;
+}
+
+.number {
+  font-variant-numeric: tabular-nums;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

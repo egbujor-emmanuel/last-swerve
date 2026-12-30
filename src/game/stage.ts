@@ -1,0 +1,253 @@
+/** Owns everything that is drawn: the scene, the canyon around the jet, and the aircraft. */
+import * as THREE from 'three';
+import type { Point } from '../core/canyon';
+import type { Run } from '../core/run';
+import {
+  copyAircraft,
+  createJet,
+  createMissile,
+  createShip,
+  type Aircraft,
+} from '../render/aircraft';
+import { Fireballs } from '../render/fireballs';
+import { Mist } from '../render/mist';
+import { Pipeline, type PictureEffects } from '../render/pipeline';
+import { Shards } from '../render/shatter';
+import { createSky } from '../render/sky';
+import {
+  CHUNK_LENGTH,
+  createChunk,
+  createObstacle,
+  createRockMaterial,
+  createWaterMaterial,
+} from '../render/terrain';
+import { createTextures } from '../render/textures';
+import { shared } from '../render/world';
+
+export interface Placement {
+  readonly s: number;
+  readonly u: number;
+  readonly y: number;
+  readonly roll?: number;
+  readonly pitch?: number;
+  readonly yaw?: number;
+}
+
+/** How much canyon to keep behind and in front of the jet. */
+export interface Reach {
+  readonly behind: number;
+  readonly chunks: number;
+  readonly obstacles: number;
+}
+export const FLYING_REACH: Reach = { behind: 70, chunks: 13, obstacles: 1950 };
+/** The title looks back at the jet, so the canyon has to be behind it. */
+export const TITLE_REACH: Reach = { behind: 1500, chunks: 10, obstacles: 200 };
+
+const projected = new THREE.Vector3();
+
+export class Stage {
+  readonly renderer: THREE.WebGLRenderer;
+  readonly scene = new THREE.Scene();
+  readonly camera = new THREE.PerspectiveCamera(64, 1, 1, 6000);
+  readonly jet: Aircraft = createJet();
+  readonly ship: Aircraft = createShip();
+  readonly missile: Aircraft = createMissile();
+  /** One for each moment in Cloud9's history. */
+  readonly wingmen: Aircraft[] = Array.from({ length: 8 }, () => copyAircraft(this.jet));
+  readonly shards = new Shards();
+  readonly mist = new Mist();
+  readonly fireballs: Fireballs;
+  private readonly pipeline: Pipeline;
+  private readonly sky = createSky();
+  private readonly rock = createRockMaterial();
+  private readonly water = createWaterMaterial();
+  private readonly chunks = new Map<number, THREE.Group>();
+  private readonly obstacles = new Map<number, THREE.Mesh>();
+  private size = { width: 1, height: 1 };
+
+  constructor(readonly canvas: HTMLCanvasElement) {
+    this.renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: false,
+      powerPreference: 'high-performance',
+    });
+    this.renderer.autoClear = false;
+    this.renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+    const textures = createTextures();
+    shared.rockMap.value = textures.rock;
+    shared.softMap.value = textures.soft;
+    this.fireballs = new Fireballs(textures.smoke);
+    this.pipeline = new Pipeline(this.renderer);
+    this.scene.add(this.sky, this.jet.model, this.ship.model, this.missile.model);
+    for (const { model } of this.wingmen) {
+      model.visible = false;
+      this.scene.add(model);
+    }
+    this.scene.add(this.fireballs.mesh, this.mist.mesh, ...this.shards.meshes);
+  }
+
+  resize(width: number, height: number, ratio: number): void {
+    this.size = { width, height };
+    const w = Math.max(320, Math.round(width * ratio));
+    const h = Math.max(180, Math.round(height * ratio));
+    this.renderer.setSize(w, h, false);
+    this.pipeline.resize(w, h);
+    this.camera.aspect = width / height;
+    this.camera.updateProjectionMatrix();
+  }
+
+  // ---- the canyon is built just ahead of the jet and thrown away behind it
+
+  stream(run: Run, reach: Reach, budget = 1): void {
+    const { canyon } = run;
+    const first = Math.max(0, Math.floor((run.s - reach.behind) / CHUNK_LENGTH));
+    const last = first + reach.chunks;
+    for (const [index, chunk] of this.chunks)
+      if (index < first || index > last) {
+        this.discard(chunk);
+        this.chunks.delete(index);
+      }
+    let chunksLeft = budget;
+    for (let index = first; index <= last && chunksLeft > 0; index++) {
+      if (this.chunks.has(index)) continue;
+      const chunk = createChunk(canyon, index, this.rock, this.water);
+      this.scene.add(chunk);
+      this.chunks.set(index, chunk);
+      chunksLeft--;
+    }
+
+    let obstaclesLeft = budget;
+    for (const rock of canyon.obstacles) {
+      if (rock.s < run.s - reach.behind - 20) {
+        this.removeObstacle(rock.id);
+        continue;
+      }
+      if (rock.s > run.s + reach.obstacles || obstaclesLeft <= 0) break;
+      if (this.obstacles.has(rock.id) || run.fallen.has(rock.id)) continue;
+      const mesh = createObstacle(canyon, rock, this.rock);
+      this.scene.add(mesh);
+      this.obstacles.set(rock.id, mesh);
+      obstaclesLeft--;
+    }
+  }
+
+  removeObstacle(id: number): boolean {
+    const mesh = this.obstacles.get(id);
+    if (!mesh) return false;
+    this.discard(mesh);
+    this.obstacles.delete(id);
+    return true;
+  }
+
+  /** Empty the stage before a new run. */
+  clear(): void {
+    for (const chunk of this.chunks.values()) this.discard(chunk);
+    for (const mesh of this.obstacles.values()) this.discard(mesh);
+    this.chunks.clear();
+    this.obstacles.clear();
+    this.mist.clear();
+    this.fireballs.clear();
+    this.shards.clear();
+    for (const { model } of this.wingmen) model.visible = false;
+  }
+
+  /** The graphics memory of a mesh is not freed by itself: a booth would run out in an afternoon. */
+  private discard(object: THREE.Object3D): void {
+    this.scene.remove(object);
+    object.traverse((part) => {
+      if (part instanceof THREE.Mesh) (part.geometry as THREE.BufferGeometry).dispose();
+    });
+  }
+
+  // ---- placing things
+
+  place(craft: Aircraft, run: Run, at: Placement): Point {
+    const { s, u, y, roll = 0, pitch = 0, yaw = 0 } = at;
+    const position = run.canyon.position(s, u, y);
+    craft.model.position.set(...position);
+    craft.model.rotation.set(pitch, -run.canyon.heading(s) - yaw, roll, 'YXZ');
+    craft.model.updateMatrixWorld();
+    return position;
+  }
+
+  /** Where a place in the canyon is on the screen, in CSS pixels. */
+  toScreen(run: Run, s: number, u: number, y: number): { x: number; y: number; visible: boolean } {
+    projected.set(...run.canyon.position(s, u, y)).project(this.camera);
+    return {
+      x: (projected.x * 0.5 + 0.5) * this.size.width,
+      y: (0.5 - projected.y * 0.5) * this.size.height,
+      visible: projected.z < 1,
+    };
+  }
+
+  // ---- drawing
+
+  render(effects: PictureEffects, shadowCentres: readonly [Point, Point] | null): void {
+    this.sky.position.copy(this.camera.position);
+    if (shadowCentres) {
+      const [near, far] = shadowCentres;
+      this.pipeline.drawShadows(
+        this.scene,
+        [new THREE.Vector3(...near), new THREE.Vector3(...far)],
+        [
+          this.sky,
+          this.fireballs.mesh,
+          this.mist.mesh,
+          ...this.shards.meshes,
+          this.jet.flame,
+          this.ship.flame,
+          this.missile.flame,
+        ],
+      );
+    }
+    this.pipeline.draw(this.scene, this.camera, effects);
+  }
+
+  /** Draws one frame at a fixed size and copies it, for the picture a player keeps. */
+  photograph(width: number, height: number, effects: PictureEffects): HTMLCanvasElement {
+    const { size } = this;
+    const ratio = this.canvas.width / size.width;
+    this.resize(width, height, 1);
+    this.pipeline.draw(this.scene, this.camera, effects);
+    const copy = document.createElement('canvas');
+    copy.width = width;
+    copy.height = height;
+    copy.getContext('2d')!.drawImage(this.canvas, 0, 0);
+    this.resize(size.width, size.height, ratio);
+    return copy;
+  }
+
+  /** Compiles every shader and paints the explosions now, so nothing stalls in the first run. */
+  warmUp(run: Run): void {
+    const inFront = this.camera
+      .getWorldDirection(new THREE.Vector3())
+      .multiplyScalar(80)
+      .add(this.camera.position);
+    const at = inFront.toArray() as unknown as Point;
+    for (const { model } of [this.jet, this.ship, this.missile]) {
+      model.position.copy(inFront);
+      model.updateMatrixWorld();
+      model.visible = true;
+    }
+    this.mist.add({ at, size: 3, opacity: 0.5, life: 1 });
+    this.fireballs.add(at, 6);
+    this.mist.update(0.05, this.camera, 0);
+    this.fireballs.update(0.01, this.camera);
+    this.shards.break({ at, size: [1, 1, 1], heading: 0, push: new THREE.Vector3() });
+    this.fireballs.paint(this.renderer, 64);
+    this.renderer.compile(this.scene, this.camera);
+    this.render({ speed: 0, flash: 0, white: 0, grey: 0, rays: 1 }, [
+      run.canyon.position(run.s, 0, 0),
+      run.canyon.position(run.s, 0, 0),
+    ]);
+    this.mist.clear();
+    this.fireballs.clear();
+    this.shards.clear();
+  }
+
+  /** Counts what is held on the graphics card. The long-run test watches that this stays level. */
+  get held(): { geometries: number; textures: number } {
+    const { geometries, textures } = this.renderer.info.memory;
+    return { geometries, textures };
+  }
+}

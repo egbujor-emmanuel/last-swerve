@@ -1,0 +1,37 @@
+varying vec3 w;
+varying float e;
+varying vec2 q;
+void main() {
+  vec3 v = w-cameraPosition;
+  float d = length(v);
+  v /= d;
+  vec2 p = w.xz;
+  vec4 a = texture2D(softMap, p/58.+vec2(time*.03, time*.13)), b = texture2D(softMap, p/19.+vec2(-time*.09, time*.21)), c = texture2D(softMap, p/230.+time*.015), f = texture2D(softMap, p/6.5+vec2(time*.2, -time*.13));
+  float far = 1./(1.+d*.0045), near = 1./(1.+d*.02);
+  vec2 g = ((a.gb-.5)*1.7+(b.gb-.5)*1.5)*far+(c.gb-.5)*.6+(f.gb-.5)*1.1*near;
+  float bh = jet.x-q.x, wd = 5.+max(bh+8., 0.)*.27, x = (q.y-jet.y)/wd, low = smoothstep(66., 9., jet.z)*jet.w;
+  float band = smoothstep(1., .25, abs(x))*smoothstep(-16., 2., bh)*smoothstep(560., 40., bh)*low;
+  float t1 = texture2D(softMap, vec2(q.y/13., q.x/75.+time*.3)).r, t2 = texture2D(softMap, vec2(q.y/4.6, q.x/24.)).r, t3 = texture2D(softMap, vec2(q.y/2.1, q.x/9.)).r;
+  float torn = t1*.45+t2*.38+t3*.25;
+  float wake = band*smoothstep(.42-.30*band, .80-.16*band, torn);
+  wake = max(wake, low*smoothstep(-10., 8., bh)*smoothstep(300., 30., bh)*smoothstep(.16, .0, abs(abs(x)-1.05))*smoothstep(.40, .60, torn));
+  g += vec2(t2-.5, t3-.5)*band*2.;
+  vec3 n = normalize(vec3(-g.x, 1.25, -g.y));
+  vec3 r = reflect(v, n);
+  r.y = abs(r.y);
+  float F = .025+.975*pow(1.-max(dot(-v, n), 0.), 5.);
+  F = min(F, .80);
+  float sh = sunVisible(w+vec3(0., .4, 0.), d);
+  float up = smoothstep(.14, .60, r.y+(c.r-.5)*.5);
+  vec3 wc = mix(vec3(.055, .030, .022), vec3(.30, .165, .10), smoothstep(.02, .5, r.y)*sh+.10);
+  vec3 R = mix(wc, sky(r)*.85, up);
+  vec3 deep = mix(vec3(.004, .030, .036), vec3(.018, .120, .118), smoothstep(.25, 1., e)*.8+(a.r-.4)*.5);
+  deep = max(deep, vec3(0.))*(.35+sh*1.15);
+  vec3 k = mix(deep, R, F);
+  k += vec3(1., .72, .42)*pow(max(dot(r, sun), 0.), 130.)*sh*16.;
+  float foam = smoothstep(.86, 1.02, e+(a.r-.5)*.34)*smoothstep(.42, .60, b.r*.6+f.r*.4)+smoothstep(.66, .78, a.r*.5+b.r*.55)*.4*far;
+  foam = max(foam*.8, wake);
+  k = mix(k, vec3(.60, .62, .64)*(.85+sh*1.7)*(.55+.7*t3), clamp(foam, 0., 1.)*.9);
+  k += burstLight(w, vec3(0., 1., 0.))*.14;
+  gl_FragColor = vec4(haze(k, w), 1.);
+}

@@ -1,0 +1,116 @@
+/** Mouse, finger, keyboard or gamepad: all of them end up as one point on the screen. */
+import { clamp } from '../core/math';
+
+const KEY_SPEED = 2.3;
+/** A finger hides what is under it, so the jet flies a little above the finger. */
+const FINGER_LIFT = 0.22;
+const STICK_REST = 0.12;
+/** How far the stick must go to mean "the next button", and how often it repeats when held. */
+const STEP_AT = 0.6;
+const STEP_AGAIN_MS = 230;
+/** The cross on a standard gamepad: up, down, left, right. */
+const CROSS = [12, 13, 14, 15] as const;
+
+const LEFT = new Set(['ArrowLeft', 'KeyA']);
+const RIGHT = new Set(['ArrowRight', 'KeyD']);
+const UP = new Set(['ArrowUp', 'KeyW']);
+const DOWN = new Set(['ArrowDown', 'KeyS']);
+
+export type Device = 'pointer' | 'touch' | 'keys' | 'pad';
+
+export class Input {
+  /** -1 is the left or bottom edge of the screen, 1 the right or top. */
+  x = 0;
+  y = 0;
+  device: Device = 'pointer';
+  /** When the player last did anything, for the booth's own reset. */
+  lastUsed = performance.now();
+  onStart: () => void = () => {};
+  /** The gamepad asks for the next button in this direction. */
+  onStep: (dx: number, dy: number) => void = () => {};
+  private readonly held = new Set<string>();
+  private padButton = false;
+  private stepped = -Infinity;
+
+  constructor(private readonly surface: HTMLElement) {
+    const point = (event: PointerEvent) => this.point(event);
+    addEventListener('pointermove', point);
+    addEventListener('pointerdown', point);
+    addEventListener('keydown', (event) => {
+      this.lastUsed = performance.now();
+      this.held.add(event.code);
+      if (event.code.startsWith('Arrow') && !(event.target instanceof HTMLInputElement))
+        event.preventDefault();
+    });
+    addEventListener('keyup', (event) => this.held.delete(event.code));
+    addEventListener('blur', () => this.held.clear());
+  }
+
+  centre(): void {
+    this.x = this.y = 0;
+  }
+
+  update(dt: number): void {
+    const pressed = (keys: Set<string>) => (this.isHeld(keys) ? 1 : 0);
+    const dx = pressed(RIGHT) - pressed(LEFT);
+    const dy = pressed(UP) - pressed(DOWN);
+    if (dx || dy) {
+      this.device = 'keys';
+      this.x = clamp(this.x + dx * dt * KEY_SPEED, -1, 1);
+      this.y = clamp(this.y + dy * dt * KEY_SPEED, -1, 1);
+    }
+    this.readPad();
+  }
+
+  private isHeld(keys: Set<string>): boolean {
+    for (const key of keys) if (this.held.has(key)) return true;
+    return false;
+  }
+
+  private point(event: PointerEvent): void {
+    this.lastUsed = performance.now();
+    const { width, height } = this.surface.getBoundingClientRect();
+    const finger = event.pointerType === 'touch';
+    this.device = finger ? 'touch' : 'pointer';
+    this.x = clamp((event.clientX / width) * 2 - 1, -1, 1);
+    this.y = clamp(1 - (event.clientY / height) * 2 + (finger ? FINGER_LIFT : 0), -1, 1);
+  }
+
+  private readPad(): void {
+    const pad = navigator.getGamepads?.().find((candidate) => candidate?.connected);
+    if (!pad) return;
+    const [x = 0, y = 0] = pad.axes;
+    const pushed = Math.hypot(x, y) > STICK_REST;
+    if (pushed) this.device = 'pad';
+    if (this.device === 'pad') {
+      this.x = pushed ? clamp(x * 1.05, -1, 1) : 0;
+      this.y = pushed ? clamp(-y * 1.05, -1, 1) : 0;
+    }
+    const [up, below, left, right] = CROSS.map((i) => (pad.buttons[i]?.pressed ? 1 : 0)) as [
+      number,
+      number,
+      number,
+      number,
+    ];
+    this.step(x + right - left, y + below - up);
+    const down = pad.buttons.some(
+      (button, i) => button.pressed && !(CROSS as readonly number[]).includes(i),
+    );
+    if (pushed || down || up || below || left || right) this.lastUsed = performance.now();
+    if (down && !this.padButton) this.onStart();
+    this.padButton = down;
+  }
+
+  private step(x: number, y: number): void {
+    if (Math.max(Math.abs(x), Math.abs(y)) < STEP_AT) {
+      this.stepped = -Infinity;
+      return;
+    }
+    const now = performance.now();
+    if (now - this.stepped < STEP_AGAIN_MS) return;
+    this.stepped = now;
+    this.device = 'pad';
+    if (Math.abs(x) > Math.abs(y)) this.onStep(Math.sign(x), 0);
+    else this.onStep(0, Math.sign(y));
+  }
+}

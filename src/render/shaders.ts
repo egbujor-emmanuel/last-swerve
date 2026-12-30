@@ -1,0 +1,24 @@
+/** Every shader, loaded as text. `world` holds the light, haze, sky and shadows they all share. */
+export { default as world } from './shaders/world.glsl?raw';
+export { default as stone } from './shaders/stone.glsl?raw';
+export { default as rockVertex } from './shaders/rock.vert?raw';
+export { default as rockFragment } from './shaders/rock.frag?raw';
+export { default as waterVertex } from './shaders/water.vert?raw';
+export { default as waterFragment } from './shaders/water.frag?raw';
+export { default as skyVertex } from './shaders/sky.vert?raw';
+export { default as skyFragment } from './shaders/sky.frag?raw';
+export { default as shardsVertex } from './shaders/shards.vert?raw';
+export { default as shardsFragment } from './shaders/shards.frag?raw';
+export { default as hullVertex } from './shaders/hull.vert?raw';
+export { default as hullFragment } from './shaders/hull.frag?raw';
+export { default as flameVertex } from './shaders/flame.vert?raw';
+export { default as flameFragment } from './shaders/flame.frag?raw';
+export { default as fireballVertex } from './shaders/fireball.vert?raw';
+export { default as fireballFragment } from './shaders/fireball.frag?raw';
+export { default as blastVertex } from './shaders/blast.vert?raw';
+export { default as blastFragment } from './shaders/blast.frag?raw';
+export { default as mistVertex } from './shaders/mist.vert?raw';
+export { default as mistFragment } from './shaders/mist.frag?raw';
+export { default as screenVertex } from './shaders/screen.vert?raw';
+export { default as raysFragment } from './shaders/rays.frag?raw';
+export { default as finalFragment } from './shaders/final.frag?raw';

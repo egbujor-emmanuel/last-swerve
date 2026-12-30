@@ -1,0 +1,79 @@
+{
+ "players": 9,
+ "heapGrowthMB": -0.1,
+ "problems": [],
+ "log": [
+  {
+   "player": 1,
+   "wins": true,
+   "frameMs": 16.7,
+   "heapMB": 6.3,
+   "geometries": 12,
+   "textures": 11
+  },
+  {
+   "player": 2,
+   "wins": false,
+   "frameMs": 16.7,
+   "heapMB": 6.4,
+   "geometries": 59,
+   "textures": 11
+  },
+  {
+   "player": 3,
+   "wins": false,
+   "frameMs": 16.7,
+   "heapMB": 6.5,
+   "geometries": 59,
+   "textures": 11
+  },
+  {
+   "player": 4,
+   "wins": true,
+   "frameMs": 16.7,
+   "heapMB": 6.8,
+   "geometries": 12,
+   "textures": 11
+  },
+  {
+   "player": 5,
+   "wins": false,
+   "frameMs": 16.7,
+   "heapMB": 6.6,
+   "geometries": 59,
+   "textures": 11
+  },
+  {
+   "player": 6,
+   "wins": false,
+   "frameMs": 16.7,
+   "heapMB": 6.6,
+   "geometries": 59,
+   "textures": 11
+  },
+  {
+   "player": 7,
+   "wins": true,
+   "frameMs": 16.7,
+   "heapMB": 6.9,
+   "geometries": 12,
+   "textures": 11
+  },
+  {
+   "player": 8,
+   "wins": false,
+   "frameMs": 16.7,
+   "heapMB": 6.7,
+   "geometries": 59,
+   "textures": 11
+  },
+  {
+   "player": 9,
+   "wins": false,
+   "frameMs": 16.7,
+   "heapMB": 6.7,
+   "geometries": 59,
+   "textures": 11
+  }
+ ]
+}

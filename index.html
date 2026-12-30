@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Last Swerve</title>
+    <meta
+      name="description"
+      content="You have no guns. Get in line behind an enemy ship, wait for the missile chasing you, then swerve so it hits them."
+    />
+    <meta name="theme-color" content="#16212b" />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta property="og:title" content="Last Swerve" />
+    <meta
+      property="og:description"
+      content="Nine ships. No guns. Make their missile miss you and hit them."
+    />
+    <meta property="og:image" content="/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body data-mode="loading">
+    <main>
+      <canvas
+        id="view"
+        class="view"
+        role="img"
+        aria-label="A jet flying through a storm canyon"
+      ></canvas>
+      <canvas id="signs" class="view" aria-hidden="true"></canvas>
+
+      <section id="title" class="screen" hidden>
+        <div class="brand"><img src="/mark.svg" alt="" width="38" height="38" />Last Swerve</div>
+        <div class="pitch">
+          <h1>Eight moments made Cloud9. The ninth is yours.</h1>
+          <p>
+            Nine ships stand between you and Cloud 9, and you have no guns. Get in line behind a
+            ship, wait for the missile chasing you, then swerve so it hits them.
+          </p>
+          <button id="play" class="go" type="button">Fly</button>
+        </div>
+        <aside class="leaders" aria-labelledby="leaders-title">
+          <h2 id="leaders-title">Today’s best</h2>
+          <ol id="leaders"></ol>
+          <p id="leaders-empty">Nobody has flown yet today. Set the time to beat.</p>
+        </aside>
+      </section>
+
+      <section id="naming" class="screen" hidden>
+        <h1 id="naming-title"></h1>
+        <form id="name-form">
+          <label class="unseen" for="name">Your name</label>
+          <input
+            id="name"
+            type="text"
+            autocomplete="off"
+            autocapitalize="words"
+            spellcheck="false"
+            aria-describedby="name-help"
+          />
+          <button class="go" type="submit">Put it up</button>
+        </form>
+        <p id="name-help" role="status"></p>
+        <div id="letters" class="letters" hidden></div>
+      </section>
+
+      <section id="result" class="screen" hidden>
+        <div>
+          <h1 id="headline"></h1>
+          <p id="score" class="number"></p>
+          <p id="next"></p>
+          <dl id="skill" class="skill"></dl>
+        </div>
+        <ol id="moments" class="moments"></ol>
+        <div class="actions">
+          <div id="keep" class="keep" hidden>
+            <figure id="keep-code" hidden>
+              Scan to keep your picture
+              <span id="code"></span>
+            </figure>
+            <button id="save" class="plain" type="button">Save the picture</button>
+          </div>
+          <button id="again" class="go" type="button">Fly again</button>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="staff" aria-labelledby="staff-title">
+      <h2 id="staff-title">Booth controls</h2>
+      <div class="staff-actions">
+        <button id="open-board" class="plain" type="button">Open the big screen</button>
+        <button id="full-screen" class="plain" type="button">Full screen</button>
+        <button id="mute" class="plain" type="button" aria-pressed="false">Sound is on</button>
+        <button id="export" class="plain" type="button">Save scores as a spreadsheet</button>
+        <button id="clear-day" class="plain" type="button">Clear today’s list</button>
+      </div>
+      <p id="staff-note" role="status"></p>
+      <h2>Today</h2>
+      <ol id="staff-list" class="staff-list"></ol>
+      <button id="close-staff" class="go" type="button">Back to the game</button>
+    </dialog>
+
+    <p id="problem" class="screen" role="alert" hidden></p>
+  </body>
+</html>

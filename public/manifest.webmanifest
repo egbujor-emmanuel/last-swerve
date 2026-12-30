@@ -1,0 +1,14 @@
+{
+  "name": "Last Swerve",
+  "short_name": "Last Swerve",
+  "description": "Nine ships, no guns. Make their missile miss you and hit them.",
+  "start_url": "./",
+  "display": "fullscreen",
+  "background_color": "#16212b",
+  "theme_color": "#16212b",
+  "icons": [
+    { "src": "mark.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

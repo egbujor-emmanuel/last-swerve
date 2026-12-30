@@ -47,7 +47,7 @@ button, **Enter**, or any main button on a gamepad. **Space** pauses.
 | Can every level be won, every day? | All three levels, on 365 of 365 days in 2027 | [fairness.json](evidence/fairness.json): a stand-in player with a 0.25 s reaction and an unsteady hand |
 | How long is a winning flight? | Levels 1, 2 and 3 take 77, 62 and 57 seconds on average. The longest of 3,285 flights took 128 seconds | [fairness.json](evidence/fairness.json) |
 | Does it get harder? | Yes. That stand-in wins 60%, 53% and 40% of its flights on levels 1, 2 and 3 | [fairness.json](evidence/fairness.json) |
-| Does it slow down as players come and go? | No. 60 frames a second and steady memory through 9 players in a row | [soak.json](evidence/soak.json), on a laptop with Intel HD 4400 graphics, a chip from 2013 |
+| Does it slow down as players come and go? | No. 60 frames a second and steady memory through 6 players in a row | [soak.json](evidence/soak.json), on a laptop with Intel HD 4400 graphics, a chip from 2013 |
 | Do the rules do what they say? | 91 tests on the rules, scores and names | `npm test` |
 | Does the whole game work? | 44 tests that play the built game in a real browser | `npm run test:e2e` |
 

@@ -18,3 +18,4 @@ stl-hackathon-2026-grid-starter/
 # film frames and drafts
 video/work/
 *.pcm
+.vitest

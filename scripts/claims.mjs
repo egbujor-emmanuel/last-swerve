@@ -31,7 +31,8 @@ const heap = log.slice(3).map((player) => player.heapMB);
 
 /** Counted by the test tools themselves, not by searching the files. */
 const run = (...args) => execFileSync('npx', args, { encoding: 'utf8', shell: true });
-const unit = JSON.parse(run('vitest', 'run', '--reporter=json').match(/\{.*\}/s)[0]).numPassedTests;
+run('vitest', 'run', '--reporter=json');
+const unit = json('.vitest/json/output.json').numPassedTests;
 const browser = Number(run('playwright', 'test', '--list').match(/Total: (\d+) tests/)?.[1]);
 
 const size = readdirSync('dist', { recursive: true, withFileTypes: true })

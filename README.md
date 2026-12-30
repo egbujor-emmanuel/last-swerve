@@ -62,7 +62,7 @@ button, **Enter**, or any main button on a gamepad. **Space** pauses.
 | Does it get harder? | Yes. That stand-in wins 60%, 53% and 40% of its flights on levels 1, 2 and 3 | [fairness.json](evidence/fairness.json) |
 | Does it slow down as players come and go? | No. 60 frames a second and steady memory through 40 players in a row | [soak.json](evidence/soak.json), on a laptop with Intel HD 4400 graphics, a chip from 2013 |
 | Do the rules do what they say? | 102 tests on the rules, scores and names | `npm test` |
-| Does the whole game work? | 56 tests that play the built game in a real browser | `npm run test:e2e` |
+| Does the whole game work? | 57 tests that play the built game in a real browser | `npm run test:e2e` |
 
 `npm run claims` reads each number in this table again from its file and fails if one does not match.
 

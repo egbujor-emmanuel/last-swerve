@@ -71,3 +71,5 @@ Written as it happened. Each line says which tool did the work.
   of them: **New player**, or a minute with nobody touching anything, shuts them again. Staff can open all three with F2.
 - The name is asked for after every flight, and the same player only has to confirm it. That made a new fault possible: a key held down to fire
   would have confirmed it the moment the jet was lost. A key that is only repeating is now ignored there, with a test.
+- Filming the game at full HD showed two things nobody had noticed while playing it. The words about pausing touched the clock on a
+  large screen, and the sky behind the big screen still had eight jets in it. Both are fixed, the first with a test at three sizes of screen.

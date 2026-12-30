@@ -220,14 +220,20 @@ body:not([data-mode='loading']) #loading {
   text-shadow: 0 0 24px rgb(22 33 43 / 90%);
 }
 
-/* Under the clock. A mouse steers the jet, so it cannot also press a button: keys pause. */
+/* The clock is drawn larger on a larger screen, see `scale` in hud.ts. This is just below it. */
+:root {
+  --under-clock: clamp(34px, min(7.1vh, 6.06vw), 82px);
+}
+
+/* A mouse steers the jet, so it cannot also press a button: keys pause. */
 #pause-hint {
   display: none;
   position: fixed;
-  top: 58px;
-  right: 24px;
+  top: var(--under-clock);
+  right: clamp(17px, min(3.65vh, 3.11vw), 42px);
   margin: 0;
-  font-size: 17px;
+  font-size: clamp(14px, min(2.2vh, 1.9vw), 25px);
+  line-height: 1.2;
   text-shadow: 0 0 6px rgb(5 7 11 / 90%);
   pointer-events: none;
 }
@@ -240,7 +246,7 @@ body:not([data-mode='loading']) #loading {
 #pause {
   display: none;
   position: fixed;
-  top: 60px;
+  top: var(--under-clock);
   right: 16px;
   width: 56px;
   height: 56px;

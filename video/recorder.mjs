@@ -8,6 +8,26 @@ import { openGame } from '../scripts/browser.mjs';
 
 const CLOCK = join(dirname(fileURLToPath(import.meta.url)), 'clock.js');
 
+/** Takes pictures in and writes a film out. */
+function startEncoder(file, rate) {
+  mkdirSync(dirname(file), { recursive: true });
+  const from = ['-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(rate), '-i', '-'];
+  const into = ['-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast', '-pix_fmt', 'yuv420p'];
+  const ffmpeg = spawn('ffmpeg', ['-y', '-loglevel', 'error', ...from, ...into, file], {
+    stdio: ['pipe', 'inherit', 'inherit'],
+  });
+  return {
+    async add(page) {
+      const picture = await page.screenshot({ type: 'jpeg', quality: 95 });
+      if (!ffmpeg.stdin.write(picture)) await once(ffmpeg.stdin, 'drain');
+    },
+    async close() {
+      ffmpeg.stdin.end();
+      await once(ffmpeg, 'close');
+    },
+  };
+}
+
 /** `sharpness` is picture pixels per screen pixel. `every` saves one frame in that many. */
 export async function openRecorder({
   width = 1920,
@@ -18,8 +38,9 @@ export async function openRecorder({
   file = null,
   day = null,
   allLevels = false,
+  ...context
 } = {}) {
-  const opened = await openGame({ width, height, clock: CLOCK, day, allLevels });
+  const opened = await openGame({ width, height, clock: CLOCK, day, allLevels, ...context });
   const { page } = opened;
   const ms = 1000 / fps;
   let encoder = null;
@@ -28,6 +49,8 @@ export async function openRecorder({
   let began = 0;
   let at = [width * 0.62, height * 0.8];
   let shown = true;
+  /** Other windows that are filmed at the same moments, such as the big screen. */
+  const others = [];
 
   await page.evaluate((ratio) => {
     const { game } = window.lastSwerve;
@@ -39,8 +62,8 @@ export async function openRecorder({
   async function save() {
     if (!encoder) return;
     if (count % every === 0) {
-      const picture = await page.screenshot({ type: 'jpeg', quality: 95 });
-      if (!encoder.stdin.write(picture)) await once(encoder.stdin, 'drain');
+      await encoder.add(page);
+      for (const other of others) await other.encoder?.add(other.page);
       saved++;
     }
     count++;
@@ -49,6 +72,7 @@ export async function openRecorder({
   async function frame(press = 0) {
     const cursor = shown ? { x: at[0], y: at[1], press } : null;
     await page.evaluate(([step, c]) => window.__film.step(step, c), [ms, cursor]);
+    for (const other of others) await other.page.evaluate((step) => window.__film.step(step), ms);
     await save();
   }
 
@@ -58,15 +82,14 @@ export async function openRecorder({
       return saved / (fps / every);
     },
     async record(to = file) {
-      mkdirSync(dirname(to), { recursive: true });
       began = await page.evaluate(() => window.__film.now());
-      const rate = String(fps / every);
-      const from = ['-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', rate, '-i', '-'];
-      const into = ['-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast', '-pix_fmt', 'yuv420p'];
-      encoder = spawn('ffmpeg', ['-y', '-loglevel', 'error', ...from, ...into, to], {
-        stdio: ['pipe', 'inherit', 'inherit'],
-      });
+      encoder = startEncoder(to, fps / every);
+      for (const other of others) other.encoder = startEncoder(other.file, fps / every);
       file = to;
+    },
+    /** Films another window too, frame for frame with this one. Call it before `record`. */
+    alsoFilm(other, to) {
+      others.push({ page: other, file: to, encoder: null });
     },
     async frames(n) {
       for (let i = 0; i < n; i++) await frame();
@@ -150,10 +173,8 @@ export async function openRecorder({
       return false;
     },
     async stop() {
-      if (encoder) {
-        encoder.stdin.end();
-        await once(encoder, 'close');
-      }
+      await encoder?.close();
+      for (const other of others) await other.encoder?.close();
       const heard = await page.evaluate(() => window.__film.sound());
       if (heard && file) {
         const raw = file.replace(/\.\w+$/, '.pcm');

@@ -28,7 +28,9 @@ save(
   'evening.jpg',
   await page.evaluate(() => {
     const { stage, game } = window.lastSwerve;
-    for (const { model } of [stage.jet, ...stage.wingmen]) model.visible = false;
+    // the formation shows its jets again for every picture, so what they are made of is hidden
+    for (const { model } of [stage.jet, ...stage.wingmen])
+      model.traverse((part) => part !== model && (part.visible = false));
     return game.photograph(1000, 1200).toDataURL('image/jpeg', 0.84);
   }),
 );

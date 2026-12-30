@@ -61,6 +61,26 @@ test('a place chosen during the count is where the jet goes', async ({ page }) =
   expect((await state(page)).x).toBeCloseTo(0.5, 1);
 });
 
+test('the words about pausing stay clear of the clock on every size of screen', async ({
+  page,
+}) => {
+  await openGame(page);
+  await fly(page);
+  await page.mouse.move(500, 300);
+  for (const [width, height] of [
+    [1366, 768],
+    [1920, 1080],
+    [2560, 1440],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    const scale = Math.min(1.5, height / 768, width / 900);
+    const box = (await page.locator('#pause-hint').boundingBox())!;
+    // the clock is 27 high around a line 34 down, with an outline
+    expect(box.y, `${width} by ${height}`).toBeGreaterThan(51 * scale);
+    expect(box.x + box.width).toBeLessThan(width);
+  }
+});
+
 test('Space pauses while the mouse steers, and Space again carries on', async ({ page }) => {
   await openGame(page);
   await expect(page.locator('#pause-hint')).toBeHidden();

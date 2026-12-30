@@ -35,7 +35,10 @@ test('staff can remove a name, save a spreadsheet and clear the day', async ({ p
   await flyAndName(page, 'Bo', 7, 50);
   await page.keyboard.press('F2');
   await expect(page.locator('#staff-list li')).toHaveCount(2);
-  await page.getByRole('button', { name: 'Remove Ada' }).click();
+  const removeAda = page.locator('#staff-list li', { hasText: 'Ada' }).getByRole('button');
+  await removeAda.click();
+  await expect(page.locator('#staff-list li')).toHaveCount(2);
+  await removeAda.click();
   await expect(page.locator('#staff-list li')).toHaveCount(1);
 
   const [file] = await Promise.all([page.waitForEvent('download'), page.click('#export')]);

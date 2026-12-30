@@ -46,6 +46,20 @@ export class Sound {
     this.engineParts = this.startEngine(context);
   }
 
+  /** Silences everything, the engine too, while the game stands still; then carries on. */
+  hold(held: boolean): void {
+    if (!this.context) return;
+    const change = held ? this.context.suspend() : this.context.resume();
+    change.catch(() => {
+      // only a closed context refuses, and a closed one has nothing left to play
+    });
+  }
+
+  /** For the browser tests: 'none' until the first sound was allowed. */
+  get state(): AudioContextState | 'none' {
+    return this.context?.state ?? 'none';
+  }
+
   setMuted(muted: boolean): void {
     this.muted = muted;
     if (this.context)

@@ -11,3 +11,6 @@ stl-hackathon-2026-grid-starter/
 *.parquet
 *.sqlite
 *.duckdb
+
+# personal editor settings; the shared run buttons are in .run
+.idea/

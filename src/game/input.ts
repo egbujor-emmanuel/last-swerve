@@ -4,7 +4,15 @@ import { clamp } from '../core/math';
 const KEY_SPEED = 2.3;
 /** A finger hides what is under it, so the jet flies a little above the finger. */
 const FINGER_LIFT = 0.22;
+/** How far from its resting place the stick must go before it counts as pushed. */
 const STICK_REST = 0.12;
+/** A stick further out than this when first seen is being pushed, not resting. */
+const REST_LIMIT = 0.5;
+/** The stick must hold this still for this many frames to show where it rests. */
+const REST_STILL = 0.02;
+const REST_FRAMES = 8;
+/** Smaller wobbles than this are the stick's own noise, not a player. */
+const STICK_CHANGE = 0.04;
 /** How far the stick must go to mean "the next button", and how often it repeats when held. */
 const STEP_AT = 0.6;
 const STEP_AGAIN_MS = 230;
@@ -17,6 +25,34 @@ const UP = new Set(['ArrowUp', 'KeyW']);
 const DOWN = new Set(['ArrowDown', 'KeyS']);
 
 export type Device = 'pointer' | 'touch' | 'keys' | 'pad';
+
+/** Where the player was pointing, kept while the booth controls are open. */
+export interface Aim {
+  readonly x: number;
+  readonly y: number;
+  readonly device: Device;
+}
+
+/** What one gamepad was doing when it was last looked at. */
+interface PadState {
+  readonly key: string;
+  /** Where the stick sits untouched, or null until it has held still once. */
+  rest: readonly [number, number] | null;
+  still: number;
+  raw: readonly [number, number];
+  stick: readonly [number, number];
+  buttons: string;
+}
+
+/** One axis measured from its resting place, so that full travel still reaches 1. */
+const fromRest = (value: number, rest: number): number => {
+  const room = value >= rest ? 1 - rest : 1 + rest;
+  return room > 0 ? clamp((value - rest) / room, -1, 1) : 0;
+};
+
+/** Which buttons are down, as one string that is easy to compare with the last frame's. */
+const pressedOf = (pad: Gamepad): string =>
+  pad.buttons.map((button) => (button.pressed ? '1' : '0')).join('');
 
 export class Input {
   /** -1 is the left or bottom edge of the screen, 1 the right or top. */
@@ -31,6 +67,7 @@ export class Input {
   private readonly held = new Set<string>();
   private padButton = false;
   private stepped = -Infinity;
+  private pad: PadState | null = null;
 
   constructor(private readonly surface: HTMLElement) {
     const point = (event: PointerEvent) => this.point(event);
@@ -48,6 +85,16 @@ export class Input {
 
   centre(): void {
     this.x = this.y = 0;
+  }
+
+  snapshot(): Aim {
+    return { x: this.x, y: this.y, device: this.device };
+  }
+
+  restore(aim: Aim): void {
+    this.x = aim.x;
+    this.y = aim.y;
+    this.device = aim.device;
   }
 
   update(dt: number): void {
@@ -78,27 +125,76 @@ export class Input {
 
   private readPad(): void {
     const pad = navigator.getGamepads?.().find((candidate) => candidate?.connected);
-    if (!pad) return;
-    const [x = 0, y = 0] = pad.axes;
-    const pushed = Math.hypot(x, y) > STICK_REST;
-    if (pushed) this.device = 'pad';
-    if (this.device === 'pad') {
-      this.x = pushed ? clamp(x * 1.05, -1, 1) : 0;
-      this.y = pushed ? clamp(-y * 1.05, -1, 1) : 0;
+    if (!pad) {
+      this.pad = null;
+      return;
     }
+    const state = this.padState(pad);
+    const stick = this.measure(state, pad.axes);
+    const buttons = pressedOf(pad);
+    const changed =
+      Math.abs(stick[0] - state.stick[0]) > STICK_CHANGE ||
+      Math.abs(stick[1] - state.stick[1]) > STICK_CHANGE ||
+      buttons !== state.buttons;
+    // compared with the last real change, not the last frame, so that a slow push counts too
+    if (changed) state.stick = stick;
+    state.buttons = buttons;
+
+    const [stickX, stickY] = stick;
     const [up, below, left, right] = CROSS.map((i) => (pad.buttons[i]?.pressed ? 1 : 0)) as [
       number,
       number,
       number,
       number,
     ];
-    this.step(x + right - left, y + below - up);
+    // the cross steers exactly like the stick pushed all the way
+    const aimX = clamp(stickX + right - left, -1, 1);
+    const aimY = clamp(-stickY + up - below, -1, 1);
+    const pushed = Math.hypot(aimX, aimY) > STICK_REST;
+
+    // a pad only takes over when someone moves it, so a stick that drifts never steals the jet
+    if (changed) this.lastUsed = performance.now();
+    if (changed && pushed) this.device = 'pad';
+    if (this.device === 'pad') {
+      this.x = pushed ? clamp(aimX * 1.05, -1, 1) : 0;
+      this.y = pushed ? clamp(aimY * 1.05, -1, 1) : 0;
+    }
+    this.step(stickX + right - left, stickY + below - up);
     const down = pad.buttons.some(
       (button, i) => button.pressed && !(CROSS as readonly number[]).includes(i),
     );
-    if (pushed || down || up || below || left || right) this.lastUsed = performance.now();
     if (down && !this.padButton) this.onStart();
     this.padButton = down;
+  }
+
+  /** The pad as it was last frame. A different pad starts again from nothing. */
+  private padState(pad: Gamepad): PadState {
+    const key = `${pad.index}:${pad.id}`;
+    if (this.pad?.key === key) return this.pad;
+    const raw = [pad.axes[0] ?? 0, pad.axes[1] ?? 0] as const;
+    // first sight is the starting point, so a pad that is only lying there never counts as used
+    const state: PadState = { key, rest: null, still: 0, raw, stick: raw, buttons: pressedOf(pad) };
+    this.pad = state;
+    return state;
+  }
+
+  /**
+   * The stick measured from where it rests. The resting place is learned the first time the
+   * stick holds still near the middle: a pad is often first seen while someone pushes it.
+   */
+  private measure(state: PadState, axes: readonly number[]): readonly [number, number] {
+    const raw = [axes[0] ?? 0, axes[1] ?? 0] as const;
+    if (!state.rest) {
+      const still =
+        Math.abs(raw[0] - state.raw[0]) < REST_STILL &&
+        Math.abs(raw[1] - state.raw[1]) < REST_STILL;
+      const near = Math.hypot(raw[0], raw[1]) < REST_LIMIT;
+      state.still = still && near ? state.still + 1 : 0;
+      if (state.still >= REST_FRAMES) state.rest = raw;
+    }
+    state.raw = raw;
+    const [restX, restY] = state.rest ?? [0, 0];
+    return [fromRest(raw[0], restX), fromRest(raw[1], restY)];
   }
 
   private step(x: number, y: number): void {

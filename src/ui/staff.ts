@@ -8,20 +8,59 @@ import { describe } from './screens';
 
 const HOLD_MS = 2000;
 const CONFIRM_MS = 4000;
+/** Left open with nobody using it, the controls give the booth back to the players. */
+const IDLE_CLOSE_MS = 45_000;
+const IDLE_CHECK_MS = 1000;
 const MUTED = 'last-swerve.muted';
 
 interface ScreenDetails {
-  readonly screens: readonly (Screen & { left: number; top: number })[];
+  readonly screens: readonly (Screen & { availLeft: number; availTop: number })[];
   readonly currentScreen: Screen;
+}
+
+/**
+ * A button that does something lasting only on a second press within a few seconds. The first
+ * press changes its words, and its spoken name when it has one, to say so.
+ */
+function pressTwice(
+  button: HTMLButtonElement,
+  waiting: string,
+  act: () => void,
+  waitingLabel?: string,
+): void {
+  const words = button.textContent ?? '';
+  const label = button.getAttribute('aria-label');
+  let timer = 0;
+  const calmDown = () => {
+    clearTimeout(timer);
+    timer = 0;
+    button.textContent = words;
+    if (label === null) button.removeAttribute('aria-label');
+    else button.setAttribute('aria-label', label);
+  };
+  button.addEventListener('click', () => {
+    if (timer) {
+      calmDown();
+      act();
+      return;
+    }
+    button.textContent = waiting;
+    if (waitingLabel) button.setAttribute('aria-label', waitingLabel);
+    timer = window.setTimeout(calmDown, CONFIRM_MS);
+  });
 }
 
 export class Staff {
   private readonly dialog = find<HTMLDialogElement>('staff');
   private readonly note = find('staff-note');
+  /** Told when the controls open and close, so the game can stand still meanwhile. */
+  onChange: (open: boolean) => void = () => {};
 
+  /** `lastUsed` says when anybody last touched a mouse, key, screen or gamepad. */
   constructor(
     private readonly store: ScoreStore,
     private readonly sound: Sound,
+    private readonly lastUsed: () => number,
   ) {
     addEventListener('keydown', (event) => {
       if (event.key !== 'F2') return;
@@ -37,6 +76,8 @@ export class Staff {
     this.setUpMute();
     this.setUpClear();
     store.watchScores(() => this.showList());
+    this.dialog.addEventListener('close', () => this.onChange(false));
+    setInterval(() => this.closeWhenIdle(), IDLE_CHECK_MS);
   }
 
   get isOpen(): boolean {
@@ -44,6 +85,7 @@ export class Staff {
   }
 
   private open(): void {
+    if (this.dialog.open) return;
     this.showList();
     this.say(
       this.store.saving
@@ -51,6 +93,12 @@ export class Staff {
         : 'This browser is not saving scores. They will be lost if the page reloads.',
     );
     this.dialog.showModal();
+    this.onChange(true);
+  }
+
+  private closeWhenIdle(): void {
+    if (this.dialog.open && performance.now() - this.lastUsed() > IDLE_CLOSE_MS)
+      this.dialog.close();
   }
 
   private say(text: string): void {
@@ -75,7 +123,12 @@ export class Staff {
         const remove = make('button', 'Remove', 'plain');
         remove.type = 'button';
         remove.setAttribute('aria-label', `Remove ${score.name}`);
-        remove.addEventListener('click', () => this.store.remove(score.id));
+        pressTwice(
+          remove,
+          'Press again to remove',
+          () => this.store.remove(score.id),
+          `Press again to remove ${score.name}`,
+        );
         row.append(make('span', score.name, 'who'), make('b', describe(score), 'number'), remove);
         return row;
       }),
@@ -83,23 +136,30 @@ export class Staff {
     if (!today.length) find('staff-list').append(make('li', 'No runs yet today.'));
   }
 
-  /** Puts the list on the second monitor when the browser can tell us where that is. */
+  /**
+   * Opens the list at once, while the browser still counts the click, and only then asks where
+   * the second monitor is: that question can wait on a permission prompt for as long as it likes.
+   */
   private async openBoard(): Promise<void> {
-    let place = 'width=1280,height=720';
-    try {
-      if ('getScreenDetails' in window) {
-        const details = await (
-          window as unknown as { getScreenDetails(): Promise<ScreenDetails> }
-        ).getScreenDetails();
-        const other = details.screens.find((screen) => screen !== details.currentScreen);
-        if (other)
-          place = `left=${other.left},top=${other.top},width=${other.availWidth},height=${other.availHeight}`;
-      }
-    } catch {
-      this.say('Drag the new window to the second monitor, then press F11 there.');
-    }
-    if (!window.open('board.html', 'last-swerve-board', place))
+    const board = window.open('board.html', 'last-swerve-board', 'width=1280,height=720');
+    if (!board) {
       this.say('The browser blocked the new window. Allow pop-ups for this page and try again.');
+      return;
+    }
+    const drag = 'Drag the new window to the second monitor, then press F11 there.';
+    if (!('getScreenDetails' in window)) return this.say(drag);
+    try {
+      const details = await (
+        window as unknown as { getScreenDetails(): Promise<ScreenDetails> }
+      ).getScreenDetails();
+      const other = details.screens.find((screen) => screen !== details.currentScreen);
+      if (!other || board.closed) return this.say(drag);
+      board.moveTo(other.availLeft, other.availTop);
+      board.resizeTo(other.availWidth, other.availHeight);
+      this.say('The big screen is on the second monitor. Press F11 there to fill it.');
+    } catch {
+      this.say(drag);
+    }
   }
 
   private async toggleFullScreen(): Promise<void> {
@@ -128,23 +188,9 @@ export class Staff {
 
   /** Clearing a day cannot be undone, so it takes a second press. */
   private setUpClear(): void {
-    const button = find('clear-day');
-    const words = button.textContent!;
-    let timer = 0;
-    const calmDown = () => {
-      clearTimeout(timer);
-      timer = 0;
-      button.textContent = words;
-    };
-    button.addEventListener('click', () => {
-      if (timer) {
-        calmDown();
-        this.store.clearDay(Date.now());
-        this.say('Today’s list is empty.');
-        return;
-      }
-      button.textContent = 'Press again to clear it';
-      timer = window.setTimeout(calmDown, CONFIRM_MS);
+    pressTwice(find<HTMLButtonElement>('clear-day'), 'Press again to clear it', () => {
+      this.store.clearDay(Date.now());
+      this.say('Today’s list is empty.');
     });
   }
 

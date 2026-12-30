@@ -6,7 +6,7 @@ import { Pilot } from './core/pilot';
 import { LIST_LENGTH, canyonOfTheDay, dayOf, placeToday, type Score } from './core/scores';
 import { ScoreStore, type LiveRun } from './core/store';
 import { Game, type Mode, type RunResult } from './game/game';
-import { Input } from './game/input';
+import { Input, type Aim } from './game/input';
 import { Sound } from './game/sound';
 import { Stage } from './game/stage';
 import { PICTURE, download, drawPicture, toBlob } from './share/picture';
@@ -32,7 +32,7 @@ function start(): void {
   const screens = new Screens(() => sound.key());
   const stage = new Stage(find<HTMLCanvasElement>('view'));
   const input = new Input(stage.canvas);
-  const staff = new Staff(store, sound);
+  const staff = new Staff(store, sound, () => input.lastUsed);
   let waiting: 'name' | 'result' | null = null;
   let latest: Score | null = null;
   let finished: RunResult | null = null;
@@ -100,6 +100,14 @@ function start(): void {
     localStorage,
   );
 
+  // the run stands still behind the booth controls, and the jet goes back where it was pointed
+  let aim: Aim | null = null;
+  staff.onChange = (open) => {
+    game.pause(open);
+    if (open) aim = input.snapshot();
+    else if (aim) input.restore(aim);
+  };
+
   const play = () => {
     if (game.mode === 'flying' || game.mode === 'ending' || waiting === 'name' || staff.isOpen)
       return;
@@ -110,13 +118,21 @@ function start(): void {
 
   find('play').addEventListener('click', play);
   find('again').addEventListener('click', play);
-  // a gamepad flies the jet, and between runs it moves around the buttons
-  const menu = () => (waiting === 'name' ? find('naming') : waiting ? find('result') : null);
+  // a gamepad flies the jet, and between runs and in the booth controls it moves around the buttons
+  const menu = () =>
+    staff.isOpen
+      ? find('staff')
+      : waiting === 'name'
+        ? find('naming')
+        : waiting
+          ? find('result')
+          : null;
   input.onStep = (dx, dy) => {
     const screen = menu();
     if (screen) moveFocus(screen, dx, dy);
   };
   input.onStart = () => {
+    if (staff.isOpen) return void pressFocused(find('staff'));
     if (game.mode === 'ending') return game.skipEnding();
     const screen = menu();
     if (screen && pressFocused(screen)) return;
@@ -148,7 +164,7 @@ function start(): void {
   keepUp(stage);
   game.start();
   if (import.meta.env.MODE !== 'production' || location.hash === '#watch')
-    expose(game, stage, input);
+    expose(game, stage, input, sound);
 }
 
 async function savePicture(game: Game, score: Score): Promise<void> {
@@ -187,8 +203,8 @@ function keepUp(stage: Stage): void {
 }
 
 /** Handles for the browser tests and for filming. Not present in the normal game. */
-function expose(game: Game, stage: Stage, input: Input): void {
-  Object.assign(window, { lastSwerve: { game, stage, input, Pilot } });
+function expose(game: Game, stage: Stage, input: Input, sound: Sound): void {
+  Object.assign(window, { lastSwerve: { game, stage, input, sound, Pilot } });
 }
 
 try {

@@ -19,8 +19,9 @@ export default defineConfig({
       ],
     },
   },
+  // its own address, so the tests can run while the booth is open on this computer
   webServer: {
-    command: 'npx vite preview --host 127.0.0.1 --port 4179 --strictPort',
+    command: 'npx vite preview --host 127.0.0.1 --port 4179 --strictPort --bypass-lock',
     url: 'http://127.0.0.1:4179',
     reuseExistingServer: false,
   },

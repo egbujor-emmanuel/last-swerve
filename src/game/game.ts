@@ -68,6 +68,9 @@ export class Game {
   private titleSeed = TITLE_SEED;
   private time = 0;
   private last = 0;
+  /** Milliseconds of play, which stop while the game stands still. */
+  private clock = 0;
+  private paused = false;
   private owed = 0;
   private slow = 1;
   private teaching = false;
@@ -164,22 +167,38 @@ export class Game {
 
   /** Go straight to all nine jets. */
   skipEnding(): void {
+    if (this.paused) return;
     if (this.mode === 'ending' && this.ending.above) this.ending.finish();
+  }
+
+  get isPaused(): boolean {
+    return this.paused;
+  }
+
+  /** While the booth controls are open the run stands still, silent, and nothing is lost. */
+  pause(paused: boolean): void {
+    if (paused === this.paused) return;
+    this.paused = paused;
+    this.sound.hold(paused);
   }
 
   // ---- one frame
 
   private frame(now: number): void {
     requestAnimationFrame((next) => this.frame(next));
-    const dt = Math.min(0.05, (now - this.last) / 1000 || 0.016);
+    const elapsed = now - this.last;
+    const dt = Math.min(0.05, elapsed / 1000 || 0.016);
     this.last = now;
+    // a gamepad still moves around the booth controls, but the run does not move on
+    this.input.update(dt);
+    if (this.paused) return this.draw(0);
     this.time += dt;
+    this.clock += elapsed;
     if (!document.hidden && this.quality.update(now, this.mode !== 'flying')) this.resize();
 
-    this.input.update(dt);
     const scaled = dt * this.updateTimeScale(dt);
-    this.advance(dt, scaled, now);
-    for (const event of takeEvents(this.run)) this.handle(event, now);
+    this.advance(dt, scaled, this.clock);
+    for (const event of takeEvents(this.run)) this.handle(event, this.clock);
     this.dressCanyon(scaled);
     this.placeAircraft();
     this.updateEffects(dt, scaled);

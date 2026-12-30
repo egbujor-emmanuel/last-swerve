@@ -29,7 +29,7 @@ async function show(keepsake: Keepsake): Promise<void> {
 
   find('moments').append(
     ...MOMENTS.map(({ when, text }) => momentRow(when, text)),
-    momentRow(longDay(keepsake.day), `${keepsake.name} brings down nine ships with no guns`),
+    momentRow(longDay(keepsake.day), `${keepsake.name} brings down the flagship with no guns`),
   );
   find('story').hidden = false;
 

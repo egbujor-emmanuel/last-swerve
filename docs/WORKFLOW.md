@@ -32,3 +32,16 @@ Written as it happened. Each line says which tool did the work.
 - **Reading the fixes back** found one more: a stick pushed very slowly was compared only with the frame before, so it
   never counted as a player. It is now compared with the last real change, and has its own test.
 - `.run/` holds WebStorm run buttons for the booth, the rule tests, the browser tests and the fairness check.
+
+### Played again, and it was not enough
+
+- The finished version was played by a person. Two things came back. A button on the screen cannot pause a game that
+  the mouse is steering, so Space pauses now, and only a touch screen shows the button. And nine ships in a row was
+  one task repeated nine times, so the flight became three levels, each asking for something else of the same missile:
+  ships, gates with a lock that slides, and a flagship that loses its engines one by one.
+- The six recorded flights still have to match to six decimal places. They now run against a flight made only of ships,
+  so the steering that was approved could not change while the levels were added.
+- The stand-in player learned the gates and the engines first, and flew hundreds of runs before anything was drawn. It
+  showed that the last level was lost almost only to the missile, which locked too late there, and that was changed.
+- The first pictures showed what the tests could not: a spotted fire pattern on the broken gate, a gate too dark to see,
+  and a flagship that looked like a cruise ship. All three were redrawn.

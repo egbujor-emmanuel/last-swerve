@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { MOMENTS } from '../../src/core/moments';
 import { cleanName, isFriendlyName, NAME_LENGTH } from '../../src/core/names';
-import { SHIPS } from '../../src/core/run';
+import { LIGHTS } from '../../src/core/run';
 import {
   MOST_KEPT,
   addScore,
@@ -18,10 +18,10 @@ import {
 import { SkillMeter } from '../../src/core/skill';
 
 const noon = new Date(2027, 0, 12, 12).getTime();
-const score = (id: string, ships: number, seconds: number, more: Partial<Score> = {}): Score => ({
+const score = (id: string, lights: number, seconds: number, more: Partial<Score> = {}): Score => ({
   id,
   name: id,
-  ships,
+  lights,
   seconds,
   reactionMs: null,
   at: noon,
@@ -29,7 +29,7 @@ const score = (id: string, ships: number, seconds: number, more: Partial<Score> 
 });
 
 describe('the list', () => {
-  test('puts more ships first, then the faster run, then the earlier one', () => {
+  test('puts more lights first, then the faster run, then the earlier one', () => {
     const list = [
       score('late', 9, 60, { at: noon + 5 }),
       score('slow', 9, 70),
@@ -77,8 +77,8 @@ describe('reading a stored list', () => {
       null,
       7,
       { ...good, id: '' },
-      { ...good, ships: 99 },
-      { ...good, ships: 1.5 },
+      { ...good, lights: 99 },
+      { ...good, lights: 1.5 },
       { ...good, seconds: 'fast' },
       { ...good, name: 4 },
       { ...good, at: -1 },
@@ -154,6 +154,6 @@ describe('skill', () => {
 });
 
 test('there are eight moments, each with a page to check it on, and one is left', () => {
-  expect(MOMENTS).toHaveLength(SHIPS - 1);
+  expect(MOMENTS).toHaveLength(LIGHTS - 1);
   for (const moment of MOMENTS) expect(moment.source).toMatch(/^https:\/\/cloud9\.gg\//);
 });

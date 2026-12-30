@@ -5,7 +5,7 @@ export interface Handles {
     mode: string;
     autopilot: unknown;
     run: {
-      ships: number;
+      lights: number;
       jets: number;
       shield: number;
       y: number;
@@ -38,11 +38,11 @@ export async function openGame(page: Page): Promise<string[]> {
 }
 
 /** Ends the run at this point, the way the rules do it, without flying for a minute first. */
-export async function endRun(page: Page, ships: number, seconds: number): Promise<void> {
+export async function endRun(page: Page, lights: number, seconds: number): Promise<void> {
   await page.evaluate(
     ([hits, time]) => {
       const { run } = window.lastSwerve.game;
-      Object.assign(run, { ships: hits, lastHitAt: time });
+      Object.assign(run, { lights: hits, lastHitAt: time });
       if (hits === 9) {
         Object.assign(run, { state: 'won', ship: null, missile: null });
         run.events.push({ type: 'won' });
@@ -51,19 +51,19 @@ export async function endRun(page: Page, ships: number, seconds: number): Promis
         Object.assign(run, { jets: 1, shield: 0, y: 1 });
       }
     },
-    [ships, seconds] as const,
+    [lights, seconds] as const,
   );
 }
 
 export async function flyAndName(
   page: Page,
   name: string,
-  ships: number,
+  lights: number,
   seconds: number,
 ): Promise<void> {
   await expect.poll(() => page.evaluate(() => window.lastSwerve.game.mode)).toBe('flying');
   await page.waitForTimeout(200);
-  await endRun(page, ships, seconds);
+  await endRun(page, lights, seconds);
   await expect(page.locator('#naming')).toBeVisible({ timeout: 25_000 });
   await page.keyboard.type(name);
   await page.keyboard.press('Enter');

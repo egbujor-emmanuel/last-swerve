@@ -1,7 +1,7 @@
 {
   "name": "Last Swerve",
   "short_name": "Last Swerve",
-  "description": "Nine ships, no guns. Make their missile miss you and hit them.",
+  "description": "Three levels, no guns. Make their missile miss you and hit them.",
   "start_url": "./",
   "display": "fullscreen",
   "background_color": "#16212b",

@@ -2,7 +2,8 @@
 import * as THREE from 'three';
 import { archHeight, wallDistance, type Obstacle, type Point } from '../core/canyon';
 import { clamp } from '../core/math';
-import { SHIPS, forwardSpeed, type Run, type RunEvent } from '../core/run';
+import { LIGHTS, forwardSpeed, taskOf, type Run, type RunEvent } from '../core/run';
+import { ENGINES } from '../core/targets';
 import { shared } from '../render/world';
 import type { CameraRig } from './camera';
 import type { Sound } from './sound';
@@ -41,7 +42,22 @@ export class Effects {
   show(event: RunEvent, run: Run, heard: boolean): void {
     switch (event.type) {
       case 'hit':
-        return this.shipDown(event, run, heard);
+        if (event.task === 'ship') return this.shipDown(event, run, heard);
+        if (event.task === 'flagship') return this.engineDown(event, run, heard);
+        // the gate itself comes apart in 'open'
+        if (heard) this.sound.climb(event.lights);
+        return;
+      case 'open':
+        return this.gateOpens(event, run, heard);
+      case 'armour':
+        if (heard) this.sound.clang(0.8);
+        return;
+      case 'level':
+        if (heard) this.sound.level();
+        return;
+      case 'ship':
+        if (heard && taskOf(run) === 'flagship') this.sound.flyover();
+        return;
       case 'blast':
         return this.missileBlast(event, run, heard);
       case 'fall':
@@ -116,14 +132,93 @@ export class Effects {
     const push = this.forward(run, event.s, forwardSpeed(run) * 0.72);
     push.y += 18;
     const heading = run.canyon.heading(event.s);
-    this.stage.shards.break({ at, size: [17, 4, 15], heading, push, metal: true });
+    this.stage.shards.break({ at, size: [17, 4, 15], heading, push, made: 'metal' });
     this.rig.bump(1.3);
     this.flash = 0.32;
     this.slowFor = 0.75;
     this.slowTo = 0.3;
     if (!heard) return;
     this.sound.explosion(1);
-    this.sound.climb(Math.min(event.ships, SHIPS));
+    this.sound.climb(Math.min(event.lights, LIGHTS));
+  }
+
+  /** An engine goes. The third takes the whole ship with it. */
+  private engineDown(event: Extract<RunEvent, { type: 'hit' }>, run: Run, heard: boolean): void {
+    const last = event.lights === LIGHTS;
+    const { canyon } = run;
+    const at = canyon.position(event.s, event.u, event.y);
+    this.explode(at, last ? 80 : 40, last ? 2.6 : 1.7);
+    const heading = canyon.heading(event.s);
+    const push = this.forward(run, event.s, forwardSpeed(run) * 0.8);
+    push.y += 14;
+    this.stage.shards.break({ at, size: [15, 13, 13], heading, push, made: 'metal' });
+    if (last)
+      for (const [ahead, u, y] of [
+        [18, -52, 2],
+        [22, 50, -4],
+        [58, -24, 12],
+        [74, 26, 8],
+      ] as const) {
+        const piece = canyon.position(event.s + ahead, event.u + u, event.y - 8 + y);
+        this.stage.fireballs.add(piece, 42 + Math.random() * 18, 1.1 + Math.random() * 0.8);
+        this.stage.shards.break({ at: piece, size: [30, 9, 24], heading, push, made: 'metal' });
+      }
+    this.rig.bump(last ? 2 : 1.3);
+    this.flash = last ? 0.7 : 0.32;
+    this.slowFor = last ? 1.3 : 0.75;
+    this.slowTo = 0.3;
+    if (!heard) return;
+    this.sound.explosion(1);
+    this.sound.clang(1);
+    this.sound.climb(event.lights);
+  }
+
+  /** The gate blows away from the river on both sides, so the way through is clear. */
+  private gateOpens(event: Extract<RunEvent, { type: 'open' }>, run: Run, heard: boolean): void {
+    const { canyon } = run;
+    const { s, u, y, byJet } = event;
+    this.explode(canyon.position(s, u, y), 44, 1.9);
+    const heading = canyon.heading(s);
+    for (const [side, middle, high] of [
+      [-1, -100, 72],
+      [1, 100, 72],
+      [-1, -34, 104],
+      [1, 34, 104],
+      [0, 0, 40],
+    ] as const) {
+      const push = this.forward(run, s, forwardSpeed(run) * (byJet ? 0.5 : 1.15));
+      push.x += Math.cos(heading) * side * 95;
+      push.z += Math.sin(heading) * side * 95;
+      push.y += 26;
+      const at = canyon.position(s, middle, high);
+      this.stage.shards.break({ at, size: [36, 42, 5], heading, push, made: 'plate' });
+    }
+    for (let i = 0; i < 5; i++)
+      this.stage.fireballs.add(
+        canyon.position(s, u + around(76), y + around(46)),
+        10 + Math.random() * 24,
+        0.8 + Math.random(),
+      );
+    for (let i = 0; i < 10; i++)
+      this.stage.mist.add({
+        at: canyon.position(s, around(170), 20 + Math.random() * 90),
+        size: 16 + Math.random() * 14,
+        opacity: 0.5,
+        life: 1.2 + Math.random(),
+        velocity: [around(40), 6, around(40)],
+        white: 0.18,
+        heat: 0.3,
+        grow: 2,
+      });
+    this.rig.bump(1.5);
+    this.flash = Math.max(this.flash, 0.36);
+    if (!byJet) {
+      this.slowFor = 0.55;
+      this.slowTo = 0.4;
+    }
+    if (!heard) return;
+    this.sound.explosion(1);
+    this.sound.clang(1);
   }
 
   private missileBlast(
@@ -142,6 +237,11 @@ export class Effects {
     const { canyon } = run;
     this.stage.removeObstacle(rock.id);
     const pillar = rock.kind === 'pillar';
+    // what the flagship breaks is thrown on ahead, clear of the jet behind it
+    const push =
+      taskOf(run) === 'flagship'
+        ? this.forward(run, rock.s, forwardSpeed(run) * 1.5)
+        : new THREE.Vector3(0, -6, 0);
     this.stage.shards.break({
       at: pillar
         ? canyon.position(rock.s, rock.u, rock.height / 2)
@@ -150,7 +250,7 @@ export class Effects {
         ? [rock.radius * 1.02, rock.height / 2, rock.radius * 1.02]
         : [92, rock.thickness * 1.15, rock.depth],
       heading: canyon.heading(rock.s),
-      push: new THREE.Vector3(0, -6, 0),
+      push,
     });
     for (let i = 0; i < 16; i++)
       this.stage.mist.add({
@@ -177,7 +277,7 @@ export class Effects {
     const push = this.forward(run, event.s, forwardSpeed(run) * 0.3);
     push.y += 22;
     const heading = run.canyon.heading(event.s);
-    this.stage.shards.break({ at, size: [6.5, 1.3, 8], heading, push, metal: true });
+    this.stage.shards.break({ at, size: [6.5, 1.3, 8], heading, push, made: 'metal' });
     this.rig.bump(1.8);
     this.flash = 0.55;
     this.slowFor = 0.6;
@@ -201,7 +301,8 @@ export class Effects {
   shellWalls(run: Run, dt: number, title: boolean): void {
     this.untilFlak -= dt;
     if (this.untilFlak > 0) return;
-    this.untilFlak = (title ? 0.55 : 0.75) + Math.random() * (title ? 0.7 : 1.5 - 0.09 * run.ships);
+    this.untilFlak =
+      (title ? 0.55 : 0.75) + Math.random() * (title ? 0.7 : 1.5 - 0.09 * run.lights);
     const side = Math.random() < 0.5 ? -1 : 1;
     const s = title ? run.s - 60 - Math.random() * 200 : run.s + 230 + Math.random() * 260;
     const y = 35 + Math.random() * 95;
@@ -265,7 +366,8 @@ export class Effects {
         grow: 3.2,
       });
     }
-    if (ship) {
+    if (ship && taskOf(run) === 'flagship') this.burningEngines(run);
+    else if (ship) {
       const s = run.s + ship.ahead;
       const { x, z } = this.forward(run, s, 120);
       mist.add({
@@ -279,6 +381,26 @@ export class Effects {
         grow: 2.4,
       });
     }
+  }
+
+  /** Broken engines pour out fire and black smoke for the rest of the fight. */
+  private burningEngines(run: Run): void {
+    const { ship } = run;
+    if (!ship) return;
+    const s = run.s + ship.ahead;
+    const { x, z } = this.forward(run, s, 60);
+    for (const { u, y } of ENGINES.slice(0, run.lights - run.levelStart))
+      this.stage.mist.add({
+        at: run.canyon.position(s - 2, ship.u + u + around(6), ship.y + y + around(6)),
+        size: 5 + Math.random() * 3,
+        opacity: 0.7,
+        life: 1.1,
+        velocity: [x + around(12), 16, z + around(12)],
+        white: 0.05,
+        heat: 0.8,
+        grow: 2.6,
+        swirl: 0.6,
+      });
   }
 
   private spray(run: Run): void {

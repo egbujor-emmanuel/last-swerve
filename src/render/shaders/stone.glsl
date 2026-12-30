@@ -32,5 +32,5 @@ vec3 stone(vec3 w, vec3 N, float ao) {
   float sh = sunVisible(w+N*.7, dd), l = max(dot(n, sun), 0.)*smoothstep(-.06, .16, dot(N, sun));
   float crack = smoothstep(.10, .42, A.r)*smoothstep(.05, .36, D.r)*.75+.25;
   vec3 amb = (mix(vec3(.15, .175, .235), vec3(.20, .25, .40), mood)*(n.y*.45+.65)+vec3(.20, .10, .06)*(.55-.35*n.y))*ao*crack;
-  return haze(c*(SUNLIGHT*l*sh+amb*1.15+burstLight(w, n))*1.12, w);
+  return haze(c*(sunlight*l*sh+amb*1.15+burstLight(w, n))*1.12, w);
 }

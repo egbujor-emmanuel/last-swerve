@@ -32,7 +32,7 @@ export async function drawPicture(
   ink.font = `700 132px ${FONT}`;
   ink.fillText(keepsake.name, 64, 762);
   ink.font = `400 44px ${FONT}`;
-  ink.fillText(`Nine ships and no guns, in ${keepsake.seconds.toFixed(2)} seconds`, 70, 842);
+  ink.fillText(`Three levels and no guns, in ${keepsake.seconds.toFixed(2)} seconds`, 70, 842);
   ink.textAlign = 'right';
   ink.fillText(longDay(keepsake.day), PICTURE.width - 70, 842);
   ink.font = `700 44px ${FONT}`;

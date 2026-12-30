@@ -19,6 +19,6 @@ void main() {
   float gl = mix(.10, .55, c.a);
   float nl = max(dot(n, sun), 0.)*sh;
   float sp = pow(max(dot(r, sun), 0.), mix(18., 150., c.a))*sh;
-  vec3 k = a*(SUNLIGHT*nl+vec3(.34, .40, .54)*(n.y*.5+.6)+vec3(.34, .20, .13)*(.5-.5*n.y)+burstLight(w, n))+env*mix(F*.6, gl, .35+.4*c.a)*.55+SUNLIGHT*sp*(.25+c.a*1.1);
+  vec3 k = a*(sunlight*nl+vec3(.34, .40, .54)*(n.y*.5+.6)+vec3(.34, .20, .13)*(.5-.5*n.y)+burstLight(w, n))+env*mix(F*.6, gl, .35+.4*c.a)*.55+sunlight*sp*(.25+c.a*1.1);
   gl_FragColor = vec4(haze(k, w), 1.);
 }

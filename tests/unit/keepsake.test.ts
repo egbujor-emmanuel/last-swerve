@@ -4,7 +4,7 @@ import { keepsakeLink, keepsakeOf, longDay, readKeepsake } from '../../src/core/
 const score = {
   id: 'a',
   name: 'Zoë Bo',
-  ships: 9,
+  lights: 9,
   seconds: 61.234,
   reactionMs: 213,
   at: new Date(2027, 0, 12, 15).getTime(),

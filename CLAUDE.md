@@ -1,8 +1,9 @@
 # Last Swerve
 
 A booth game for Cloud9 x JetBrains: Sky's The Limit 2026, Category 3 (Event Mini Game).
-You have no guns. Line up behind a ship, let the missile chase you, swerve, and it hits them.
-Nine ships bring you to Cloud 9.
+You have no guns. Line up with the target, let the missile chase you, swerve, and it hits them.
+Three levels, nine lights: enemy ships, gates with a sliding lock, then a flagship with three
+engines. The ninth light opens Cloud 9.
 
 Deadline: 2027-01-12 19:00 UTC.
 
@@ -13,7 +14,7 @@ Deadline: 2027-01-12 19:00 UTC.
 | Built with at least one JetBrains tool | docs/WORKFLOW.md, only what really happened |
 | Public repository with an open source licence at the root | LICENSE |
 | Working build, video up to 3 minutes, methodology, tooling explanation | SUBMISSION.md |
-| Easy to pick up, no tutorial, under 3 minutes, high replay value | the first two ships are taught in slow motion |
+| Easy to pick up, no tutorial, under 3 minutes, high replay value | the first swerve of every level is taught in slow motion |
 | Resets cleanly between players, stays responsive all day | tests/e2e/play.spec.ts, evidence/soak.json |
 | Local live leaderboard on a second monitor with no Wi-Fi | board.html, tests/e2e/booth.spec.ts |
 | Original names and art | everything is drawn by code in src/render |

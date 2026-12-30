@@ -15,12 +15,12 @@ await page.waitForFunction(() => window.lastSwerve.game.run.missile?.locked, nul
 });
 await page.waitForTimeout(150);
 await shot('2-swerve');
-await page.waitForFunction(() => window.lastSwerve.game.run.ships >= 1, null, { timeout: 20000 });
+await page.waitForFunction(() => window.lastSwerve.game.run.lights >= 1, null, { timeout: 20000 });
 await page.waitForTimeout(350);
 await shot('3-moment');
 await page.evaluate(() => {
   const { run } = window.lastSwerve.game;
-  run.ships = 9;
+  run.lights = 9;
   run.lastHitAt = 61.23;
   run.state = 'won';
   run.ship = run.missile = null;
@@ -39,7 +39,7 @@ await page.click('#again');
 await page.evaluate(() => {
   const { game } = window.lastSwerve;
   game.autopilot = null;
-  game.run.ships = 7;
+  game.run.lights = 7;
   game.run.lastHitAt = 48;
   game.run.jets = 1;
   game.run.shield = 0;

@@ -1,138 +1,52 @@
 /**
- * One run, from launch to the ninth ship or the last jet. No drawing, no clock, no randomness.
- *
- * The run object is changed in place 120 times a second: copying it that often would make
- * work for the garbage collector, and a pause here is a crash for the player.
+ * One run, from launch to the ninth light or the last jet. No drawing, no clock, no randomness.
+ * What a run is made of is in `state.ts`, and what there is to hit in each level is in `targets.ts`.
  */
 import {
   CANYON_LENGTH,
   archHeight,
-  createCanyon,
   pillarRadius,
   rimHeight,
   wallDistance,
-  type Canyon,
   type Obstacle,
 } from './canyon';
 import { clamp, ease } from './math';
+import {
+  CLOSING_SPEED,
+  MISSILE_START,
+  isInReach,
+  lockDistance,
+  missileSpeed,
+  moveTarget,
+  strikeTarget,
+  untilGateIsPast,
+} from './targets';
+import {
+  JETS,
+  LIGHTS,
+  forwardSpeed,
+  obstaclesNear,
+  taskOf,
+  type CrashCause,
+  type Missile,
+  type Run,
+  type RunEvent,
+} from './state';
 
-export const SHIPS = 9;
-export const JETS = 3;
-export const STEP = 1 / 120;
+export * from './state';
 
-/** The missile hits a ship that is within this distance of its path. */
-export const SHIP_HIT_RADIUS = 25;
 /** The missile hits the jet that is within this distance of its path. */
 const JET_HIT_RADIUS = 6.2;
 const JET_SIZE = 3;
+const MINE_SIZE = 5;
 const RESPAWN_SECONDS = 1.35;
-const MISSILE_START = -330;
+const SHIELD_SECONDS = 2.4;
 const MISSILE_RANGE = 620;
-const CLOSING_SPEED = 165;
 const PASSING_SPEED = 460;
-
-export type CrashCause = 'water' | 'wall' | 'missile' | 'pillar' | 'arch';
-export type RunState = 'flying' | 'crashed' | 'over' | 'won';
-
-export interface EnemyShip {
-  /** Distance in front of the jet. */
-  ahead: number;
-  u: number;
-  y: number;
-  phase: number;
-  readonly index: number;
-}
-
-export interface Missile {
-  /** Distance in front of the jet; negative while it is still behind. */
-  ahead: number;
-  u: number;
-  y: number;
-  /** Once locked it flies dead straight, so a swerve makes it miss. */
-  locked: boolean;
-  speed: number;
-}
-
-export type RunEvent =
-  | { type: 'crash'; cause: CrashCause; s: number; u: number; y: number }
-  | { type: 'respawn' }
-  | { type: 'ship' }
-  | { type: 'launch' }
-  | { type: 'lock' }
-  | { type: 'pass'; distance: number }
-  | { type: 'hit'; s: number; u: number; y: number; ships: number }
-  | { type: 'blast'; s: number; u: number; y: number; into: Obstacle | 'water' | 'wall' | null }
-  | { type: 'fall'; obstacle: Obstacle; u: number; y: number }
-  | { type: 'over' }
-  | { type: 'won' };
-
-export interface Run {
-  /** The river being flown. Above the clouds the ending swaps it for a straight path. */
-  canyon: Canyon;
-  state: RunState;
-  s: number;
-  u: number;
-  y: number;
-  speedU: number;
-  speedY: number;
-  /** Seconds spent flying. Time after a crash is not counted. */
-  seconds: number;
-  /** Flying time when the latest ship was hit: this breaks ties on the list. */
-  lastHitAt: number;
-  ships: number;
-  jets: number;
-  /** Seconds left in which nothing can hurt the jet. */
-  shield: number;
-  crashedFor: number;
-  ship: EnemyShip | null;
-  missile: Missile | null;
-  untilShip: number;
-  untilMissile: number;
-  /** Rocks the player has knocked down with a missile. */
-  readonly fallen: Set<number>;
-  events: RunEvent[];
-  obstacleCursor: number;
-}
-
-export function createRun(seed: number): Run {
-  return {
-    canyon: createCanyon(seed),
-    state: 'flying',
-    s: 0,
-    u: 0,
-    y: 52,
-    speedU: 0,
-    speedY: 0,
-    seconds: 0,
-    lastHitAt: 0,
-    ships: 0,
-    jets: JETS,
-    shield: 2.5,
-    crashedFor: 0,
-    ship: null,
-    missile: null,
-    untilShip: 3.2,
-    untilMissile: 2.6,
-    fallen: new Set(),
-    events: [],
-    obstacleCursor: 0,
-  };
-}
-
-/** Forward speed. It climbs through the run and levels off. */
-export const forwardSpeed = (run: Run): number => 205 + Math.min(75, run.seconds * 0.9);
-
-/** Obstacles within `range` of a place on the river. */
-export function obstaclesNear(run: Run, s: number, range = 60): Obstacle[] {
-  const all = run.canyon.obstacles;
-  let i = run.obstacleCursor;
-  while (i > 0 && all[i - 1]!.s >= s - range) i--;
-  while (i < all.length && all[i]!.s < s - range) i++;
-  run.obstacleCursor = i;
-  const found: Obstacle[] = [];
-  for (; i < all.length && all[i]!.s < s + range; i++) found.push(all[i]!);
-  return found;
-}
+/** A quiet moment to read what the next level asks for. */
+const LEVEL_PAUSE = 1.6;
+/** Time to see an engine burn and to cross over to the next one. */
+const ENGINE_PAUSE = 1.5;
 
 /** What a thing of this size would hit here, or null if the air is clear. */
 export function hitAt(
@@ -182,7 +96,8 @@ function waitForNextJet(run: Run, dt: number): void {
     return;
   }
   run.state = 'flying';
-  run.shield = 2.4;
+  // a gate that is already too close for a missile is one the new jet may fly through
+  run.shield = Math.max(SHIELD_SECONDS, untilGateIsPast(run));
   run.u = 0;
   run.y = 58;
   run.speedU = run.speedY = 0;
@@ -216,39 +131,39 @@ function touchRock(run: Run): boolean {
   return true;
 }
 
-function moveShip(run: Run, dt: number): void {
-  if (!run.ship && run.ships < SHIPS) {
-    run.untilShip -= dt;
-    if (run.untilShip <= 0) {
-      run.ship = { ahead: 900, u: 0, y: 60, phase: run.ships * 2.1, index: run.ships };
-      run.events.push({ type: 'ship' });
-    }
+/** Flying into a shut gate or a mine. A shielded jet breaks through. */
+function touchTarget(run: Run): boolean {
+  const { gate } = run;
+  if (gate && run.s > gate.s - JET_SIZE) {
+    run.gate = null;
+    run.untilShip = 0.6;
+    run.missile = null;
+    run.events.push({ type: 'open', s: gate.s, u: run.u, y: run.y, byJet: true });
+    if (run.shield > 0) return false;
+    crash(run, 'gate');
+    return true;
   }
-  const ship = run.ship;
-  if (!ship) return;
-  ship.phase += dt;
-  ship.ahead += (178 - ship.ahead) * ease(1.9, dt);
-  let wantU = Math.sin(ship.phase * 0.62 + ship.index) * 34;
-  const wantY = 58 + Math.sin(ship.phase * 0.47 + ship.index * 2) * 17;
-  for (const rock of obstaclesNear(run, run.s + ship.ahead + 90, 130)) {
-    if (rock.kind !== 'pillar' || run.fallen.has(rock.id)) continue;
-    if (Math.abs(wantU - rock.u) < rock.radius + 26)
-      wantU = rock.u + (rock.u > 0 ? -1 : 1) * (rock.radius + 30);
+  for (const mine of run.mines) {
+    if (Math.hypot(mine.s - run.s, mine.u - run.u, mine.y - run.y) > MINE_SIZE + JET_SIZE) continue;
+    if (run.shield > 0) return false;
+    run.mines = run.mines.filter((other) => other !== mine);
+    crash(run, 'mine');
+    return true;
   }
-  ship.u += clamp(wantU - ship.u, -1, 1) * Math.min(48 * dt, Math.abs(wantU - ship.u));
-  ship.y += clamp(wantY - ship.y, -1, 1) * Math.min(26 * dt, Math.abs(wantY - ship.y));
+  return false;
 }
 
 function launchMissile(run: Run, dt: number): void {
-  if (run.missile || !run.ship || run.ship.ahead >= 260) return;
+  if (run.missile || !isInReach(run)) return;
   run.untilMissile -= dt;
-  if (run.untilMissile > 0) return;
+  // a gate cannot wait: its missile leaves in time to arrive before the jet does
+  if (run.untilMissile > 0 && !run.gate) return;
   run.missile = {
     ahead: MISSILE_START,
     u: run.u,
     y: run.y,
     locked: false,
-    speed: run.ships > 5 ? 195 : 165,
+    speed: missileSpeed(run),
   };
   run.events.push({ type: 'launch' });
 }
@@ -267,7 +182,7 @@ function moveMissile(run: Run, dt: number): void {
     missile.ahead += missile.speed * dt;
     missile.u += (run.u - missile.u) * ease(9, dt);
     missile.y += (run.y - missile.y) * ease(9, dt);
-    if (missile.ahead > -(122 - run.ships * 8)) {
+    if (missile.ahead > -lockDistance(run)) {
       missile.locked = true;
       missile.ahead = before + CLOSING_SPEED * dt;
       run.events.push({ type: 'lock' });
@@ -286,37 +201,63 @@ function moveMissile(run: Run, dt: number): void {
   if (missile.ahead > 4) strikeAhead(run, missile);
 }
 
+/** One more light is on. The last one in a level opens the next, and gives a lost jet back. */
+function lightUp(run: Run, at: { s: number; u: number; y: number }): void {
+  const task = taskOf(run);
+  run.lights++;
+  run.lastHitAt = run.seconds;
+  run.events.push({ type: 'hit', ...at, lights: run.lights, task });
+  run.missile = null;
+  run.untilShip = 0.5;
+  run.untilMissile = task === 'flagship' ? ENGINE_PAUSE : 0.8;
+  const done = run.lights - run.levelStart >= run.levels[run.level]!.lights;
+  if (task !== 'flagship' || done) run.ship = null;
+  if (run.lights === LIGHTS) {
+    run.state = 'won';
+    run.mines = [];
+    run.events.push({ type: 'won' });
+  } else if (done) startLevel(run, run.level + 1);
+}
+
+function startLevel(run: Run, level: number): void {
+  const jet = run.jets < JETS;
+  if (jet) run.jets++;
+  run.level = level;
+  run.levelStart = run.lights;
+  run.untilShip = LEVEL_PAUSE;
+  run.events.push({ type: 'level', level, jet });
+}
+
+const shipPlace = (run: Run, { ahead, u, y }: { ahead: number; u: number; y: number }) => ({
+  s: run.s + ahead,
+  u,
+  y,
+});
+
 function strikeAhead(run: Run, missile: Missile): void {
-  const ship = run.ship;
-  if (
-    ship &&
-    Math.abs(missile.ahead - ship.ahead) < 14 &&
-    Math.hypot(missile.u - ship.u, (missile.y - ship.y) * 1.25) < SHIP_HIT_RADIUS
-  ) {
-    run.ships++;
-    run.lastHitAt = run.seconds;
-    const at = { s: run.s + ship.ahead, u: ship.u, y: ship.y };
-    run.events.push({ type: 'hit', ...at, ships: run.ships });
-    run.ship = null;
-    run.missile = null;
-    run.untilShip = 0.5;
-    run.untilMissile = 0.8;
-    if (run.ships === SHIPS) {
-      run.state = 'won';
-      run.events.push({ type: 'won' });
+  const struck = strikeTarget(run, missile);
+  if (struck === 'broken') {
+    const { gate, ship } = run;
+    const at = { s: run.s + missile.ahead, u: missile.u, y: missile.y };
+    if (ship) lightUp(run, taskOf(run) === 'ship' ? shipPlace(run, ship) : at);
+    else if (gate) {
+      run.gate = null;
+      run.events.push({ type: 'open', s: gate.s, u: gate.u, y: gate.y, byJet: false });
+      lightUp(run, { s: gate.s, u: gate.u, y: gate.y });
     }
     return;
   }
   const s = run.s + missile.ahead;
-  const into = hitAt(run, s, missile.u, missile.y, 1);
-  if (!into && missile.ahead <= MISSILE_RANGE) return;
+  const into = struck ? null : hitAt(run, s, missile.u, missile.y, 1);
+  if (!struck && !into && missile.ahead <= MISSILE_RANGE) return;
+  if (struck) run.events.push({ type: 'armour' });
   run.events.push({ type: 'blast', s, u: missile.u, y: missile.y, into });
   if (into && typeof into !== 'string') {
     run.fallen.add(into.id);
     run.events.push({ type: 'fall', obstacle: into, u: missile.u, y: missile.y });
   }
   run.missile = null;
-  run.untilMissile = 0.95 - Math.min(0.35, run.ships * 0.045);
+  run.untilMissile = 0.95 - Math.min(0.35, run.lights * 0.045);
 }
 
 /** Move the run on by `dt` seconds, with the player pointing at (targetU, targetY). */
@@ -328,8 +269,8 @@ export function stepRun(run: Run, targetU: number, targetY: number, dt: number):
 
   run.s += forwardSpeed(run) * dt;
   flyTowards(run, targetU, targetY, dt);
-  if (touchRock(run)) return;
-  moveShip(run, dt);
+  if (touchRock(run) || touchTarget(run)) return;
+  moveTarget(run, dt);
   launchMissile(run, dt);
   moveMissile(run, dt);
 

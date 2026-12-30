@@ -16,7 +16,10 @@ void main() {
   vec3 e = H*(cen*sz);
   float d = max(0., t-(.5-cen.y*.5)*.22);
   vec3 v = normalize(e+.001)*(14.+rn*34.)+imp*(.35+fract(rn*7.3)*.9)+vec3(0., 14.+rn*22., 0.);
-  w = o+e+p+v*d-vec3(0., 46., 0.)*d*d;
+  vec3 at = o+e+v*d-vec3(0., 46., 0.)*d*d;
+  // a big piece shrinks as it comes close, so that it never covers the player's view
+  float big = min(60., 2.2*max(sz.x, max(sz.y, sz.z)));
+  w = at+p*smoothstep(.2*big, big, distance(at, cameraPosition));
   N = rt(H*normalize(normal/sz), k, a);
   gl_Position = projectionMatrix*viewMatrix*vec4(w, 1.);
 }

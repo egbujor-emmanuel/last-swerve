@@ -1,6 +1,8 @@
 /** Signs over the picture during play: few, large, and never in the way of the ship. */
 import { MOMENTS } from '../core/moments';
-import { JETS, SHIPS, SHIP_HIT_RADIUS, type Run } from '../core/run';
+import { LEVELS, levelAt, type Task } from '../core/levels';
+import { JETS, LIGHTS, SHIP_HIT_RADIUS, taskOf, type Missile, type Run } from '../core/run';
+import { aimPoint, type AimPoint } from '../core/targets';
 import { clamp } from '../core/math';
 import { wedgeWidth, wingPosition, type Cloud9 } from './cloud9';
 import type { Stage } from './stage';
@@ -11,6 +13,11 @@ const LIT = '#19b5fe';
 const GOLD = '#ffb02e';
 const RED = '#ff3a20';
 const FONT = '"B612", "Segoe UI", sans-serif';
+/** Half the width of the marks around each kind of target. */
+const MARK: Record<Task, number> = { ship: 24, gate: 20, flagship: 15 };
+const CARD_SECONDS = 3.4;
+/** From this far away the target is worth pointing at. */
+const SEEN_FROM = 900;
 const JET_SHAPE = [
   [0, -1],
   [0.16, -0.3],
@@ -32,6 +39,7 @@ export class Hud {
   private scale = 1;
   private message = { text: '', left: 0 };
   private moment = { index: -1, left: 0 };
+  private card = { level: 0, note: '', left: 0 };
 
   constructor(private readonly canvas: HTMLCanvasElement) {
     this.ink = canvas.getContext('2d')!;
@@ -50,13 +58,20 @@ export class Hud {
   reset(): void {
     this.message.left = 0;
     this.moment.left = 0;
+    this.card.left = 0;
+  }
+
+  /** What this level is called and what it asks for. */
+  showLevel(level: number, note: string): void {
+    this.card = { level, note, left: CARD_SECONDS };
+    this.message.left = 0;
   }
 
   say(text: string, seconds: number): void {
     this.message = { text, left: text ? seconds : 0 };
   }
 
-  /** A ship is down: show the moment it stands for. After the eighth, the last line is theirs. */
+  /** A target is down: show the moment it stands for. After the eighth, the last line is theirs. */
   showMoment(index: number): void {
     this.moment = { index, left: index === MOMENTS.length - 1 ? 7 : 4.2 };
   }
@@ -106,10 +121,12 @@ export class Hud {
   private drawTop(run: Run): void {
     const { ink, scale } = this;
     const y = 34 * scale;
-    for (let i = 0; i < SHIPS; i++) {
-      const on = i < run.ships;
+    for (let i = 0; i < LIGHTS; i++) {
+      const on = i < run.lights;
       ink.beginPath();
-      ink.arc(this.width / 2 + (i - (SHIPS - 1) / 2) * 30 * scale, y, 9 * scale, 0, Math.PI * 2);
+      // a gap after every level
+      const place = (i - (LIGHTS - 1) / 2) * 30 + (levelAt(i) - 1) * 16;
+      ink.arc(this.width / 2 + place * scale, y, 9 * scale, 0, Math.PI * 2);
       ink.fillStyle = on ? LIT : '#0a0c1066';
       ink.fill();
       ink.lineWidth = 2.5 * scale;
@@ -131,14 +148,15 @@ export class Hud {
   }
 
   private drawTarget(run: Run, stage: Stage): void {
-    const { ship, missile } = run;
-    if (!ship || ship.ahead >= 620) return;
+    const { missile } = run;
+    const target = aimPoint(run);
+    if (!target || target.ahead >= SEEN_FROM || target.ahead < 40) return;
     const { ink, scale } = this;
-    const lined = Math.hypot(run.u - ship.u, (run.y - ship.y) * 1.25) < SHIP_HIT_RADIUS - 4;
-    const s = run.s + ship.ahead;
-    const at = stage.toScreen(run, s, ship.u, ship.y);
+    const lined = Math.hypot(run.u - target.u, (run.y - target.y) * 1.25) < SHIP_HIT_RADIUS - 4;
+    const s = run.s + target.ahead;
+    const at = stage.toScreen(run, s, target.u, target.y);
     if (at.visible) {
-      const edge = stage.toScreen(run, s, ship.u + 24, ship.y);
+      const edge = stage.toScreen(run, s, target.u + MARK[taskOf(run)], target.y);
       const half = Math.max(26 * scale, Math.abs(edge.x - at.x) * 1.15);
       const arm = half * 0.42;
       const tall = half * 0.62;
@@ -156,16 +174,14 @@ export class Hud {
         ink.lineTo(at.x + a * half - a * arm, at.y + b * tall);
         ink.stroke();
       }
-      if (missile && !missile.locked && lined && run.ships < 3)
+      if (missile && !missile.locked && lined && run.lights - run.levelStart < 2)
         this.text('In line', at.x, at.y + tall + 20 * scale, 20 * scale, GOLD);
     }
-    if (missile && missile.ahead < ship.ahead) this.drawMissilePath(run, stage);
+    if (missile && missile.ahead < target.ahead) this.drawMissilePath(run, missile, target, stage);
   }
 
   /** The red line is the way the missile will go. */
-  private drawMissilePath(run: Run, stage: Stage): void {
-    const { ship, missile } = run;
-    if (!ship || !missile) return;
+  private drawMissilePath(run: Run, missile: Missile, target: AimPoint, stage: Stage): void {
     const { ink, scale } = this;
     const u = missile.locked ? missile.u : run.u;
     const y = missile.locked ? missile.y : run.y;
@@ -174,7 +190,7 @@ export class Hud {
     ink.strokeStyle = `rgba(255,58,32,${strength})`;
     let from: { x: number; y: number } | null = null;
     for (let i = 0; i < 16; i++) {
-      const to = stage.toScreen(run, run.s + start + ((ship.ahead - start) * i) / 15, u, y);
+      const to = stage.toScreen(run, run.s + start + ((target.ahead - start) * i) / 15, u, y);
       if (from && to.visible) {
         ink.beginPath();
         ink.moveTo(from.x, from.y);
@@ -208,9 +224,12 @@ export class Hud {
     const { scale, width, height } = this;
     this.message.left -= dt;
     this.moment.left -= dt;
+    this.card.left -= dt;
     if (swerving) return;
+    if (this.card.left > 0) this.drawCard();
     const { text, left } = this.message;
-    if (left > 0) this.faded(left, 3, () => this.text(text, width / 2, height * 0.27, 32 * scale));
+    if (left > 0 && this.card.left <= 0)
+      this.faded(left, 3, () => this.text(text, width / 2, height * 0.27, 32 * scale));
 
     if (this.moment.left <= 0) return;
     const { index } = this.moment;
@@ -222,6 +241,18 @@ export class Hud {
       return;
     }
     this.faded(last ? 1 : this.moment.left, 2, () => this.drawMoment(index, height * 0.125));
+  }
+
+  private drawCard(): void {
+    const { scale, width, height } = this;
+    const { level, note, left } = this.card;
+    const { name, goal } = LEVELS[level]!;
+    this.faded(Math.min(left, CARD_SECONDS - left), 4, () => {
+      this.text(`Level ${level + 1}`, width / 2, height * 0.245, 24 * scale, BLUE);
+      this.text(name, width / 2, height * 0.245 + 46 * scale, 58 * scale);
+      this.text(goal, width / 2, height * 0.245 + 96 * scale, 31 * scale, GOLD);
+      if (note) this.text(note, width / 2, height * 0.245 + 136 * scale, 24 * scale);
+    });
   }
 
   private drawMoment(index: number, y: number): void {

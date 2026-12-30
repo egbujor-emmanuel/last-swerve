@@ -1,11 +1,11 @@
 /** The day's list. Pure functions over plain data: where it is stored is someone else's job. */
 import { NO_NAME, cleanName, isFriendlyName } from './names';
-import { SHIPS } from './run';
+import { LIGHTS } from './run';
 
 export interface Score {
   readonly id: string;
   readonly name: string;
-  readonly ships: number;
+  readonly lights: number;
   /** Flying time when the last ship was hit. */
   readonly seconds: number;
   readonly reactionMs: number | null;
@@ -17,9 +17,9 @@ export const LIST_LENGTH = 10;
 /** Old runs are dropped past this, so a booth can run for weeks. */
 export const MOST_KEPT = 2000;
 
-/** More ships first, then the faster run, then whoever got there first. */
+/** More lights first, then the faster run, then whoever got there first. */
 export const compareScores = (a: Score, b: Score): number =>
-  b.ships - a.ships || a.seconds - b.seconds || a.at - b.at;
+  b.lights - a.lights || a.seconds - b.seconds || a.at - b.at;
 
 /** The local calendar day, such as 2027-01-12. */
 export function dayOf(time: number): string {
@@ -61,15 +61,15 @@ const isNumber = (value: unknown, low: number, high: number): value is number =>
 
 function readScore(value: unknown): Score | null {
   if (typeof value !== 'object' || value === null) return null;
-  const { id, name, ships, seconds, reactionMs, at } = value as Record<string, unknown>;
+  const { id, name, lights, seconds, reactionMs, at } = value as Record<string, unknown>;
   if (typeof id !== 'string' || !id || id.length > 64 || typeof name !== 'string') return null;
-  if (!isNumber(ships, 0, SHIPS) || !Number.isInteger(ships)) return null;
+  if (!isNumber(lights, 0, LIGHTS) || !Number.isInteger(lights)) return null;
   if (!isNumber(seconds, 0, 3600) || !isNumber(at, 0, 8.64e15)) return null;
   const clean = cleanName(name).trim();
   return {
     id,
     name: clean && isFriendlyName(clean) ? clean : NO_NAME,
-    ships,
+    lights,
     seconds,
     reactionMs: isNumber(reactionMs, 0, 60_000) ? reactionMs : null,
     at,
@@ -96,12 +96,12 @@ const cell = (value: string): string => {
 
 export const toCsv = (scores: readonly Score[]): string =>
   [
-    'day,name,ships,seconds,fastest reaction ms,time',
+    'day,name,lights,seconds,fastest reaction ms,time',
     ...scores.map((s) =>
       [
         dayOf(s.at),
         cell(s.name),
-        s.ships,
+        s.lights,
         s.seconds.toFixed(2),
         s.reactionMs === null ? '' : Math.round(s.reactionMs),
         new Date(s.at).toISOString(),

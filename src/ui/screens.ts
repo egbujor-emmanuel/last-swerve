@@ -4,7 +4,7 @@ import qrcode from 'qrcode-generator';
 import { keepsakeLink, keepsakeOf } from '../core/keepsake';
 import { MOMENTS } from '../core/moments';
 import { NAME_LENGTH, cleanName, isFriendlyName } from '../core/names';
-import { SHIPS } from '../core/run';
+import { LIGHTS } from '../core/run';
 import { LIST_LENGTH, compareScores, placeToday, scoresOfDay, type Score } from '../core/scores';
 import type { RunResult } from '../game/game';
 import type { Device } from '../game/input';
@@ -74,7 +74,7 @@ export class Screens {
     const touch = pad || device === 'touch';
     find('naming-title').textContent = result.won
       ? 'You made the ninth moment. Whose is it?'
-      : `${result.ships} of ${SHIPS} is ${ordinal(place)} today. Put your name on it.`;
+      : `${result.lights} of ${LIGHTS} is ${ordinal(place)} today. Put your name on it.`;
     this.input.value = '';
     this.input.inputMode = touch ? 'none' : 'text';
     this.letters.hidden = !touch;
@@ -143,12 +143,12 @@ export class Screens {
     find('again').focus({ preventScroll: true });
   }
 
-  private countUp({ won, ships, seconds }: RunResult): void {
+  private countUp({ won, lights, seconds }: RunResult): void {
     const line = find('score');
     const write = (value: number) => {
-      line.textContent = won ? `${value.toFixed(2)} s` : `${Math.round(value)} of ${SHIPS}`;
+      line.textContent = won ? `${value.toFixed(2)} s` : `${Math.round(value)} of ${LIGHTS}`;
     };
-    const end = won ? seconds : ships;
+    const end = won ? seconds : lights;
     if (calm()) return write(end);
     const counter = { value: 0 };
     write(0);
@@ -170,17 +170,17 @@ export class Screens {
     );
   }
 
-  private showMoments({ won, ships }: RunResult, score: Score): void {
+  private showMoments({ won, lights }: RunResult, score: Score): void {
     const row = (when: string, text: string, className: string) => {
       const item = make('li', '', className);
       item.append(make('b', when), make('span', text));
       return item;
     };
     const mine = won
-      ? `${score.name} brings down nine ships with no guns`
+      ? `${score.name} brings down the flagship with no guns`
       : 'This one is still yours';
     find('moments').replaceChildren(
-      ...MOMENTS.map(({ when, text }, i) => row(when, text, i < ships ? 'won' : '')),
+      ...MOMENTS.map(({ when, text }, i) => row(when, text, i < lights ? 'won' : '')),
       row('Today', mine, won ? 'yours won' : 'yours'),
     );
   }
@@ -197,12 +197,12 @@ export class Screens {
 }
 
 export const describe = (score: Score): string =>
-  score.ships === SHIPS ? `${score.seconds.toFixed(2)} s` : `${score.ships} of ${SHIPS}`;
+  score.lights === LIGHTS ? `${score.seconds.toFixed(2)} s` : `${score.lights} of ${LIGHTS}`;
 
-function headline({ won, ships }: RunResult, place: number): string {
+function headline({ won, lights }: RunResult, place: number): string {
   if (won) return `${ordinal(place)} today, at Cloud 9`;
-  if (ships === SHIPS - 1) return 'One ship short of Cloud 9';
-  if (ships === 0) return 'They got you first';
+  if (lights === LIGHTS - 1) return 'One engine short of Cloud 9';
+  if (lights === 0) return 'They got you first';
   return place <= LIST_LENGTH ? `${ordinal(place)} today` : 'Not far now';
 }
 
@@ -212,7 +212,7 @@ function nextTarget(score: Score, scores: readonly Score[]): string {
     .filter((other) => other.id !== score.id && compareScores(other, score) < 0)
     .at(-1);
   if (!ahead)
-    return score.ships
+    return score.lights
       ? 'Nobody has done better today.'
       : 'Wait for the red ring to close, then swerve.';
   return `${ahead.name} is next, with ${describe(ahead)}.`;

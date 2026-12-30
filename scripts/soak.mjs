@@ -49,9 +49,9 @@ for (let i = 0; i < players; i++) {
     const { run } = game;
     run.lastHitAt = 60 + Math.random() * 20;
     if (won) {
-      Object.assign(run, { ships: 9, state: 'won', ship: null, missile: null });
+      Object.assign(run, { lights: 9, state: 'won', ship: null, missile: null });
       run.events.push({ type: 'won' });
-    } else Object.assign(run, { ships: 5, jets: 1, shield: 0, y: 1 });
+    } else Object.assign(run, { lights: 5, jets: 1, shield: 0, y: 1 });
   }, wins);
   if (wins) {
     await page.waitForTimeout(3600);

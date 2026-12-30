@@ -7,7 +7,7 @@ await page.click('#play');
 await page.waitForTimeout(600);
 await page.evaluate(() => {
   const { run } = window.lastSwerve.game;
-  run.ships = 9;
+  run.lights = 9;
   run.lastHitAt = 61.23;
   run.state = 'won';
   run.ship = run.missile = null;

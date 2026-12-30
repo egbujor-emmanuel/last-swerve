@@ -1,5 +1,6 @@
 /** The loop: reads the player, moves the run on, and draws it. Screens are told what changed. */
 import { clamp, ease } from '../core/math';
+import type { Task } from '../core/levels';
 import { MOMENTS } from '../core/moments';
 import { Pilot } from '../core/pilot';
 import { archHeight, pillarRadius } from '../core/canyon';
@@ -10,11 +11,14 @@ import {
   obstaclesNear,
   stepRun,
   takeEvents,
+  taskOf,
+  type EnemyShip,
   type Run,
   type RunEvent,
 } from '../core/run';
 import { SkillMeter, type SkillReport } from '../core/skill';
-import { setAboveClouds, shared } from '../render/world';
+import { engineIndex } from '../core/targets';
+import { setAboveClouds, setLevelLight, shared } from '../render/world';
 import { CameraRig } from './camera';
 import { Cloud9 } from './cloud9';
 import { Effects } from './effects';
@@ -37,7 +41,7 @@ export interface GameEvents {
 
 export interface RunResult {
   readonly won: boolean;
-  readonly ships: number;
+  readonly lights: number;
   readonly seconds: number;
   readonly skill: SkillReport;
 }
@@ -46,9 +50,21 @@ const TITLE_SEED = 4;
 /** The first swerves are shown in slow motion, so nobody needs a tutorial. */
 const TAUGHT_SHIPS = 2;
 const TAUGHT_SPEED = 0.42;
+/** What to do, the first time a target of this kind appears. */
+const FIRST_WORDS: Record<Task, string> = {
+  ship: 'Get in line behind the enemy ship',
+  gate: 'Get in line with the lock',
+  flagship: 'Get in line with the marked engine',
+};
+const MISSED_WORDS: Partial<Record<Task, string>> = {
+  gate: 'It missed the lock',
+  flagship: 'Only the marked engine breaks',
+};
 const CRASH_WORDS: Partial<Record<string, string>> = {
   water: 'You hit the water',
   missile: 'The missile got you',
+  gate: 'The gate was shut',
+  mine: 'You hit a mine',
 };
 
 export class Game {
@@ -119,11 +135,11 @@ export class Game {
     this.stage.stream(this.run, FLYING_REACH, 99);
     this.input.centre();
     this.quality.rest(1.2);
-    this.hud.say(
+    this.hud.showLevel(
+      0,
       this.input.device === 'touch'
         ? 'The jet flies above your finger'
         : 'The jet goes where you point',
-      3.2,
     );
     this.setMode('flying');
     this.events.onProgress(this.run);
@@ -263,10 +279,20 @@ export class Game {
     const playing = this.mode === 'flying';
     this.effects.show(event, run, playing);
     if (!playing) return;
-    const learning = run.ships < TAUGHT_SHIPS;
+    const task = taskOf(run);
+    // each level teaches its own first swerve
+    const learning = run.lights < TAUGHT_SHIPS || run.lights === run.levelStart;
     switch (event.type) {
       case 'ship':
-        hud.say(learning ? 'Get in line behind the enemy ship' : '', 2.6);
+      case 'gate':
+        hud.say(learning ? FIRST_WORDS[task] : '', 2.6);
+        break;
+      case 'armour':
+        hud.say(MISSED_WORDS[task] ?? '', 1.4);
+        break;
+      case 'level':
+        hud.showLevel(event.level, event.jet ? 'You get one jet back' : '');
+        this.events.onProgress(run);
         break;
       case 'launch':
         this.untilBeep = 0;
@@ -280,7 +306,8 @@ export class Game {
         this.skill.pass(event.distance);
         break;
       case 'hit':
-        if (event.ships <= MOMENTS.length) hud.showMoment(event.ships - 1);
+        hud.say('', 0);
+        if (event.lights <= MOMENTS.length) hud.showMoment(event.lights - 1);
         this.events.onProgress(run);
         break;
       case 'crash':
@@ -306,7 +333,7 @@ export class Game {
     this.setMode('ended');
     this.events.onFinish({
       won,
-      ships: run.ships,
+      lights: run.lights,
       seconds: run.lastHitAt,
       skill: this.skill.report(),
     });
@@ -320,9 +347,10 @@ export class Game {
       stage.stream(run, title ? TITLE_REACH : FLYING_REACH);
     }
     if (this.mode === 'flying' && run.state === 'flying') this.hearRocksPass();
-    const clearing = this.ending.above ? 1 : title ? 0.12 : Math.pow(run.ships / 9, 1.5) * 0.9;
+    const clearing = this.ending.above ? 1 : title ? 0.12 : Math.pow(run.lights / 9, 1.5) * 0.9;
     shared.mood.value += (clearing - shared.mood.value) * ease(1.1, scaled || 0.016);
     const wet = run.state === 'flying' ? 1 : 0;
+    if (!this.ending.above) setLevelLight(title ? 0 : run.level, ease(1.3, scaled || 0.016));
     shared.jet.value.set(run.s, run.u, run.y, wet);
     shared.time.value = this.time;
   }
@@ -363,8 +391,10 @@ export class Game {
     });
 
     const { ship, missile } = run;
-    stage.ship.model.visible = ship !== null;
-    if (ship)
+    const flagship = taskOf(run) === 'flagship';
+    stage.ship.model.visible = ship !== null && !flagship;
+    this.placeMachines(flagship ? ship : null);
+    if (ship && !flagship)
       stage.place(stage.ship, run, {
         s: run.s + ship.ahead,
         u: ship.u,
@@ -379,6 +409,41 @@ export class Game {
         y: missile.y,
         roll: this.time * 5,
       });
+  }
+
+  private placeMachines(flagship: EnemyShip | null): void {
+    const { stage, run } = this;
+    const { gate } = run;
+    for (const { model } of [stage.gate, stage.rail, stage.lock])
+      model.visible = gate !== null && run.state !== 'won';
+    if (gate) {
+      stage.place(stage.gate, run, { s: gate.s, u: 0, y: 0 });
+      stage.place(stage.rail, run, { s: gate.s - 9, u: gate.middle, y: gate.y });
+      stage.place(stage.lock, run, { s: gate.s - 12, u: gate.u, y: gate.y });
+    }
+
+    stage.flagship.model.visible = flagship !== null;
+    if (flagship) {
+      const { ahead, u, y, phase } = flagship;
+      stage.place(stage.flagship, run, {
+        s: run.s + ahead,
+        u,
+        y,
+        roll: Math.sin(phase * 0.5) * 0.05,
+      });
+      stage.flagship.engines.forEach(({ ember, glow, flame }, i) => {
+        const open = engineIndex(run);
+        ember.visible = i > open;
+        glow.visible = flame.visible = i === open;
+      });
+      if (Math.abs(ahead) < 130) this.rig.bump(0.75);
+    }
+
+    stage.mines.forEach((machine, i) => {
+      const mine = run.mines[i];
+      machine.model.visible = mine !== undefined;
+      if (mine) stage.place(machine, run, { ...mine, roll: this.time * 0.8 + mine.id });
+    });
   }
 
   private updateEffects(dt: number, scaled: number): void {

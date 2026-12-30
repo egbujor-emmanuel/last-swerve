@@ -6,7 +6,8 @@
 import gsap from 'gsap';
 import '../ui/theme.css';
 import './board.css';
-import { SHIPS } from '../core/run';
+import { LEVELS, levelAt } from '../core/levels';
+import { LIGHTS } from '../core/run';
 import { LIST_LENGTH, scoresOfDay, type Score } from '../core/scores';
 import { ScoreStore, type LiveRun } from '../core/store';
 import { find, make } from '../ui/dom';
@@ -17,8 +18,8 @@ const store = new ScoreStore(localStorage);
 const rows = new Map<string, HTMLLIElement>();
 const JET =
   'M32 2l4 16 1 10 23 18v6l-22-4v8l9 8v4l-13-4-2 4-2-4-13 4v-4l9-8v-8L4 52v-6l23-18 1-10z';
-const lights = Array.from({ length: SHIPS }, (_, i) => createJet(i));
-find('lights').append(...lights);
+const wedge = Array.from({ length: LIGHTS }, (_, i) => createJet(i));
+find('lights').append(...wedge);
 
 /** One jet for each ship, in the formation a winner sees. The ninth is the one at the front. */
 function createJet(index: number): SVGSVGElement {
@@ -28,7 +29,7 @@ function createJet(index: number): SVGSVGElement {
   const shape = document.createElementNS(ns, 'path');
   shape.setAttribute('d', JET);
   jet.append(shape);
-  const back = index === SHIPS - 1 ? 0 : Math.floor(index / 2) + 1;
+  const back = index === LIGHTS - 1 ? 0 : Math.floor(index / 2) + 1;
   const side = index % 2 === 0 ? -1 : 1;
   jet.style.left = `${50 + side * back * 10.8}%`;
   jet.style.top = `${back * 17.5}%`;
@@ -88,21 +89,24 @@ function showFastest(today: readonly Score[]): void {
   find('fastest-name').textContent = best.name;
 }
 
-function showLive({ mode, ships, jets }: LiveRun): void {
+function showLive({ mode, lights, jets }: LiveRun): void {
   const flying = mode === 'flying';
   find('now-title').textContent = flying ? 'Flying now' : 'The next jet is yours';
-  lights.forEach((light, i) => {
-    const on = mode !== 'waiting' && i < ships;
+  wedge.forEach((light, i) => {
+    const on = mode !== 'waiting' && i < lights;
     if (on && !light.classList.contains('on') && !calm())
       gsap.fromTo(light, { yPercent: 160 }, { yPercent: 0, duration: 0.9, ease: 'power3.out' });
     light.classList.toggle('on', on);
   });
-  find('lights').setAttribute('aria-label', `${mode === 'waiting' ? 0 : ships} of ${SHIPS} ships`);
+  find('lights').setAttribute(
+    'aria-label',
+    `${mode === 'waiting' ? 0 : lights} of ${LIGHTS} lights`,
+  );
   find('now-line').textContent = flying
-    ? `${ships} of ${SHIPS} ships, ${jets} ${jets === 1 ? 'jet' : 'jets'} left`
-    : mode === 'ended' && ships === SHIPS
+    ? `${LEVELS[levelAt(lights)]!.name}, ${jets} ${jets === 1 ? 'jet' : 'jets'} left`
+    : mode === 'ended' && lights === LIGHTS
       ? 'All nine. That is a new moment for Cloud 9.'
-      : 'Nine ships. No guns.';
+      : 'Three levels. No guns.';
 }
 
 showScores(store.all(), true);

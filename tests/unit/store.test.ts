@@ -9,7 +9,7 @@ const memory = (): TextStorage => {
 const score: Score = {
   id: 'a',
   name: 'Ada',
-  ships: 9,
+  lights: 9,
   seconds: 60,
   reactionMs: 200,
   at: Date.now(),
@@ -35,7 +35,7 @@ describe('two windows on one computer', () => {
   test('the big screen follows a run, and asks for news when it opens', async () => {
     const shared = memory();
     const game = store(shared);
-    const run: LiveRun = { mode: 'flying', ships: 4, jets: 2, seconds: 31 };
+    const run: LiveRun = { mode: 'flying', lights: 4, jets: 2, seconds: 31 };
     game.watchHello(() => game.sendLive(run));
     const heard = vi.fn();
     store(shared).watchLive(heard);

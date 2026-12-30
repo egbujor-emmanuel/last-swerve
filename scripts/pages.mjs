@@ -28,7 +28,7 @@ await page.evaluate(
         list.map((name, i) => ({
           id: `s${i}`,
           name,
-          ships: i < 4 ? 9 : 9 - (i - 2),
+          lights: i < 4 ? 9 : 9 - (i - 2),
           seconds: 58.31 + i * 4.37,
           reactionMs: 190 + i * 21,
           at: Date.now() - i * 1000,

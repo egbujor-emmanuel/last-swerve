@@ -7,6 +7,8 @@ import { cross, normalise, type Triple } from './terrain';
 import { worldMaterial } from './world';
 
 const LIFETIME = 3.2;
+/** What the shader is told: rock, a burning wreck, or the steel plates of the gate. */
+const MADE = { rock: 0, metal: 1, plate: 2 } as const;
 type Face = Triple[];
 
 const dot = (a: Triple, b: Triple) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -119,7 +121,7 @@ interface Break {
   readonly size: Point;
   readonly heading: number;
   readonly push: THREE.Vector3;
-  readonly metal?: boolean;
+  readonly made?: 'rock' | 'metal' | 'plate';
 }
 
 /** A small pool, reused: breaking things never creates new objects during play. */
@@ -150,14 +152,14 @@ export class Shards {
     this.meshes = this.pieces.map((piece) => piece.mesh);
   }
 
-  break({ at, size, heading, push, metal = false }: Break): void {
+  break({ at, size, heading, push, made = 'rock' }: Break): void {
     const { mesh, uniforms } = this.pieces[this.next++ % this.pieces.length]!;
     uniforms.o.value.set(...at);
     uniforms.sz.value.set(...size);
     uniforms.hd.value = heading;
     uniforms.imp.value.copy(push);
     uniforms.t.value = 0;
-    uniforms.metal.value = metal ? 1 : 0;
+    uniforms.metal.value = MADE[made];
     mesh.visible = true;
   }
 

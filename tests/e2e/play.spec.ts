@@ -11,14 +11,14 @@ test('a stand-in player flies a whole run, from the first press to the name', as
   });
   await expect(page.locator('#naming')).toBeVisible({ timeout: 220_000 });
   const run = await page.evaluate(() => {
-    const { ships, state } = window.lastSwerve.game.run;
-    return { ships, state };
+    const { lights, state } = window.lastSwerve.game.run;
+    return { lights, state };
   });
-  expect(run).toEqual({ ships: 9, state: 'won' });
+  expect(run).toEqual({ lights: 9, state: 'won' });
   await expect(page.locator('#naming-title')).toHaveText('You made the ninth moment. Whose is it?');
   await page.keyboard.type('Ada');
   await page.keyboard.press('Enter');
-  await expect(page.locator('#moments .yours')).toContainText('Ada brings down nine ships');
+  await expect(page.locator('#moments .yours')).toContainText('Ada brings down the flagship');
   expect(problems).toEqual([]);
 });
 
@@ -44,9 +44,9 @@ test('one player leaves nothing behind for the next', async ({ page }) => {
   await page.waitForTimeout(300);
   const fresh = await page.evaluate(() => {
     const { run } = window.lastSwerve.game;
-    return { ships: run.ships, jets: run.jets, state: run.state };
+    return { lights: run.lights, jets: run.jets, state: run.state };
   });
-  expect(fresh).toEqual({ ships: 0, jets: 3, state: 'flying' });
+  expect(fresh).toEqual({ lights: 0, jets: 3, state: 'flying' });
   await expect(page.locator('body')).not.toHaveClass(/reached/);
   await flyAndName(page, 'Bo', 7, 48);
   await expect(page.locator('#headline')).toHaveText('2nd today');

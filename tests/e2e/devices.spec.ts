@@ -81,7 +81,7 @@ test('with reduced motion the game still works and the words do not slide', asyn
   await expect(page.locator('#naming')).toBeVisible({ timeout: 20_000 });
   await page.keyboard.type('Ada');
   await page.keyboard.press('Enter');
-  await expect(page.locator('#headline')).toHaveText('One ship short of Cloud 9');
+  await expect(page.locator('#headline')).toHaveText('One engine short of Cloud 9');
   await expect(page.locator('#score')).toHaveText('8 of 9');
   expect(problems).toEqual([]);
 });

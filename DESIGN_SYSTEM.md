@@ -12,7 +12,7 @@
 | River | `#0F3C42` | The water | Rows and fields |
 | Cloud | `#F3EFE9` | Cloud 9 in evening light | Text |
 | Mist | `#B9C6CF` | Spray | Second text |
-| Nine blue | `#19B5FE` | The lights that fill as ships fall | The one button, lights, the player's own line |
+| Nine blue | `#19B5FE` | The lights that fill as targets fall | The one button, lights, the player's own line |
 | Missile | `#FF4B2B` | The missile | Danger only, never decoration |
 
 ## Type

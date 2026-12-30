@@ -32,17 +32,17 @@ if (isMainThread) {
   );
   const results = parts.flat().sort((a, b) => a.day.localeCompare(b.day));
   const runs = results.flatMap((r) => r.runs.slice(0, TRIES));
-  const wins = runs.filter((r) => r.ships === 9);
+  const wins = runs.filter((r) => r.lights === 9);
   const mean = (list) => list.reduce((a, b) => a + b, 0) / list.length;
   const summary = {
     hand: { reactionSeconds: HAND.delay, wanderMetres: HAND.shake },
     days: results.length,
     from,
     runs: runs.length,
-    daysWon: results.filter((r) => r.runs.some((run) => run.ships === 9)).length,
-    neverWon: results.filter((r) => !r.runs.some((run) => run.ships === 9)).map((r) => r.day),
+    daysWon: results.filter((r) => r.runs.some((run) => run.lights === 9)).length,
+    neverWon: results.filter((r) => !r.runs.some((run) => run.lights === 9)).map((r) => r.day),
     winRate: +(wins.length / runs.length).toFixed(3),
-    meanShips: +mean(runs.map((r) => r.ships)).toFixed(2),
+    meanLights: +mean(runs.map((r) => r.lights)).toFixed(2),
     longestRunSeconds: +Math.max(...runs.map((r) => r.seconds)).toFixed(1),
     meanWinSeconds: +mean(wins.map((r) => r.seconds)).toFixed(1),
   };
@@ -66,10 +66,10 @@ if (isMainThread) {
           stepRun(run, ...pilot.aim(run), STEP);
           takeEvents(run);
         }
-        return { ships: run.ships, jetsLeft: run.jets, seconds: +run.seconds.toFixed(2) };
+        return { lights: run.lights, jetsLeft: run.jets, seconds: +run.seconds.toFixed(2) };
       };
       const runs = Array.from({ length: TRIES }, (_, k) => fly(k));
-      while (!runs.some((run) => run.ships === 9) && runs.length < MOST_TRIES)
+      while (!runs.some((run) => run.lights === 9) && runs.length < MOST_TRIES)
         runs.push(fly(runs.length));
       return { day: dayOf(time), seed, runs };
     }),

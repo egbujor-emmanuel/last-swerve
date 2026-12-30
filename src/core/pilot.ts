@@ -4,7 +4,11 @@
  */
 import { archHeight } from './canyon';
 import { clamp, type Random } from './math';
-import { forwardSpeed, obstaclesNear, type Run } from './run';
+import { forwardSpeed, obstaclesNear, type Run } from './state';
+import { aimPoint } from './targets';
+
+/** How far from the middle of a mine it likes to pass. */
+const MINE_ROOM = 15;
 
 export interface PilotSkill {
   /** Seconds between seeing something and acting on it. */
@@ -43,15 +47,16 @@ export class Pilot {
     return now.at <= run.seconds ? [now.u, now.y] : [run.u, run.y];
   }
 
-  /** Line up behind the ship; once the missile commits, get out of its way. */
+  /** Line up with the target; once the missile commits, get out of its way. */
   private choose(run: Run): [number, number] {
-    const { ship, missile } = run;
+    const { missile } = run;
     if (missile?.locked && missile.ahead < 6) {
       if (!this.escapeSide) this.escapeSide = missile.u > 0 ? -1 : 1;
       return [missile.u + this.escapeSide * 34, missile.y + (missile.y > 60 ? -10 : 12)];
     }
     this.escapeSide = 0;
-    return ship ? [ship.u, ship.y] : [0, 54];
+    const point = aimPoint(run);
+    return point ? [point.u, point.y] : [0, 54];
   }
 
   private avoidRocks(run: Run, [wantU, wantY]: [number, number]): [number, number] {
@@ -70,6 +75,11 @@ export class Pilot {
       const left = rock.u - clear * 1.05;
       const cost = (to: number) => Math.abs(to - run.u) + Math.max(0, Math.abs(to) - 48) * 3;
       u = cost(right) < cost(left) ? right : left;
+    }
+    for (const mine of run.mines) {
+      if (mine.s < run.s - 6 || mine.s > run.s + look) continue;
+      if (Math.abs(u - mine.u) < MINE_ROOM && Math.abs(y - mine.y) < MINE_ROOM)
+        y = mine.y + (y > mine.y || mine.y < 40 ? 1 : -1) * MINE_ROOM;
     }
     return [u, y];
   }

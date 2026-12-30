@@ -7,7 +7,7 @@ await page.click('#play');
 await page.waitForTimeout(500);
 await page.evaluate(() => {
   const { run } = window.lastSwerve.game;
-  Object.assign(run, { ships: 9, lastHitAt: 60, state: 'won', ship: null, missile: null });
+  Object.assign(run, { lights: 9, lastHitAt: 60, state: 'won', ship: null, missile: null });
   run.events.push({ type: 'won' });
 });
 await page.waitForSelector('#naming:not([hidden])', { timeout: 30000 });
@@ -50,7 +50,7 @@ save(
     ink.font = '700 88px B612';
     ink.fillText('Last Swerve', 62, 536);
     ink.font = '400 32px B612';
-    ink.fillText('Nine ships. No guns. Make their missile hit them.', 66, 588);
+    ink.fillText('Three levels. No guns. Make their missile hit them.', 66, 588);
     return canvas.toDataURL('image/jpeg', 0.86);
   }),
 );

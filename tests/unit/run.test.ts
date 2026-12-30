@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { seededRandom } from '../../src/core/math';
 import { Pilot } from '../../src/core/pilot';
+import { LEVELS, SHIPS_ONLY } from '../../src/core/levels';
 import { JETS, STEP, createRun, hitAt, stepRun, takeEvents, type Run } from '../../src/core/run';
 import { CANYON_LENGTH, rimHeight, wallDistance } from '../../src/core/canyon';
 
@@ -28,7 +29,7 @@ const flyFor = (run: Run, seconds: number, u = 0, y = 55) => {
 
 describe('the rules match the version that was approved by playing it', () => {
   test.each(flights)('canyon $seed flown with $delay s delay', (flight) => {
-    const run = createRun(flight.seed);
+    const run = createRun(flight.seed, SHIPS_ONLY);
     const pilot = new Pilot(flight, seededRandom(flight.seed * 31));
     let events = 0;
     const samples: number[][] = [];
@@ -37,12 +38,12 @@ describe('the rules match the version that was approved by playing it', () => {
       stepRun(run, u, y, STEP);
       events += takeEvents(run).length;
       if (i % 60 === 0)
-        samples.push([run.s, run.u, run.y, run.ships, run.jets].map((v) => +v.toFixed(6)));
+        samples.push([run.s, run.u, run.y, run.lights, run.jets].map((v) => +v.toFixed(6)));
     }
     expect(samples).toEqual(flight.samples);
-    expect({ seconds: run.seconds, ships: run.ships, jets: run.jets, events }).toEqual({
+    expect({ seconds: run.seconds, lights: run.lights, jets: run.jets, events }).toEqual({
       seconds: flight.seconds,
-      ships: flight.ships,
+      lights: flight.ships,
       jets: flight.jets,
       events: flight.events,
     });
@@ -97,8 +98,8 @@ describe('crashes', () => {
 });
 
 describe('the missile', () => {
-  const lockedRun = () => {
-    const run = createRun(3);
+  const lockedRun = (levels = LEVELS) => {
+    const run = createRun(3, levels);
     run.shield = 0;
     run.s = 200;
     run.y = 55;
@@ -120,7 +121,7 @@ describe('the missile', () => {
     const seen = flyFor(run, 1, 34, 60);
     expect(seen).toContain('pass');
     expect(seen).toContain('hit');
-    expect(run.ships).toBe(1);
+    expect(run.lights).toBe(1);
     expect(run.lastHitAt).toBeGreaterThan(0);
   });
 
@@ -129,7 +130,7 @@ describe('the missile', () => {
     run.ship!.u = 60;
     const seen = flyFor(run, 1, -34, 60);
     expect(seen).not.toContain('hit');
-    expect(run.ships).toBe(0);
+    expect(run.lights).toBe(0);
   });
 
   test('knocks down the rock it hits', () => {
@@ -146,8 +147,8 @@ describe('the missile', () => {
   });
 
   test('the ninth ship wins the run', () => {
-    const run = lockedRun();
-    run.ships = 8;
+    const run = lockedRun(SHIPS_ONLY);
+    run.lights = 8;
     expect(flyFor(run, 1, 34, 60)).toContain('won');
     expect(run.state).toBe('won');
   });

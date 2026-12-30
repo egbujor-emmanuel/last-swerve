@@ -5,7 +5,10 @@
  */
 import { clamp, noise, seededRandom, smoothstep } from './math';
 
-export const CANYON_LENGTH = 26000;
+/** Long enough for a slow run through all three levels. */
+export const CANYON_LENGTH = 40000;
+/** Rocks stand closer together until here, and no closer after it. */
+const HARDEST_AT = 26000;
 const SAMPLE_SPACING = 2;
 const FIRST_OBSTACLE = 1150;
 
@@ -79,7 +82,7 @@ function placeObstacles(random: () => number): Obstacle[] {
   let s = FIRST_OBSTACLE;
   let side = 1;
   while (s < CANYON_LENGTH) {
-    const progress = s / CANYON_LENGTH;
+    const progress = Math.min(1, s / HARDEST_AT);
     if (random() < 0.24) {
       const y = 84 + random() * 26;
       const depth = 13 + random() * 8;

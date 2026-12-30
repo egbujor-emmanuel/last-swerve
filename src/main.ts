@@ -37,7 +37,7 @@ function start(): void {
   let waiting: 'name' | 'result' | null = null;
   let latest: Score | null = null;
   let finished: RunResult | null = null;
-  let live: LiveRun = { mode: 'waiting', ships: 0, jets: 0, seconds: 0 };
+  let live: LiveRun = { mode: 'waiting', lights: 0, jets: 0, seconds: 0 };
 
   const tellBoard = (run: LiveRun) => {
     live = run;
@@ -51,7 +51,7 @@ function start(): void {
       screens.showLeaders(store.all(), Date.now());
       screens.show('title');
       waiting = null;
-      tellBoard({ mode: 'waiting', ships: 0, jets: 0, seconds: 0 });
+      tellBoard({ mode: 'waiting', lights: 0, jets: 0, seconds: 0 });
     } else if (mode === 'flying' || mode === 'ending') screens.show(null);
   };
 
@@ -70,15 +70,15 @@ function start(): void {
     latest = {
       id: crypto.randomUUID(),
       name: NO_NAME,
-      ships: result.ships,
+      lights: result.lights,
       seconds: result.seconds,
       reactionMs: result.skill.reactionMs,
       at: Date.now(),
     };
-    tellBoard({ ...live, ships: result.ships, mode: 'ended' });
+    tellBoard({ ...live, lights: result.lights, mode: 'ended' });
     input.lastUsed = performance.now();
     const place = placeToday(store.all(), latest);
-    if (result.ships === 0 || place > LIST_LENGTH) {
+    if (result.lights === 0 || place > LIST_LENGTH) {
       screens.showResult(result, latest, store.all(), publicUrl());
       waiting = 'result';
       return;
@@ -96,7 +96,7 @@ function start(): void {
       onMode,
       onFinish,
       onProgress: (run) =>
-        tellBoard({ mode: 'flying', ships: run.ships, jets: run.jets, seconds: run.seconds }),
+        tellBoard({ mode: 'flying', lights: run.lights, jets: run.jets, seconds: run.seconds }),
     },
     localStorage,
   );

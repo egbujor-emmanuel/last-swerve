@@ -198,6 +198,25 @@ export class Sound {
       });
   }
 
+  /** Steel giving way: a hard ring over a low crash. */
+  clang(level: number): void {
+    for (const [i, note] of [196, 311, 523, 740].entries())
+      this.tone(note, i * 0.012, 0.9 - i * 0.12, 0.13 * level, 'square');
+    this.noise({ type: 'bandpass', from: 3200, to: 240, level: 0.7 * level, seconds: 0.8, q: 1.4 });
+  }
+
+  /** Something very large goes over. */
+  flyover(): void {
+    this.noise({ type: 'lowpass', from: 90, to: 420, level: 0.9, seconds: 2.6 });
+    this.noise({ type: 'bandpass', from: 1900, to: 160, level: 0.5, seconds: 2.4, delay: 0.6 });
+    for (const note of [55, 58.3, 82.4]) this.tone(note, 0.1, 2.8, 0.22, 'sawtooth');
+  }
+
+  /** A new level: two notes up, held. */
+  level(): void {
+    [392, 587.3, 784].forEach((note, i) => this.tone(note, 0.5 + i * 0.13, 1.1, 0.13));
+  }
+
   whoosh(level: number): void {
     this.noise({ type: 'bandpass', from: 2600, to: 380, level, seconds: 0.42, q: 0.8 });
   }
@@ -217,8 +236,8 @@ export class Sound {
   }
 
   /** Ship by ship, a scale climbs. The ninth note completes it. */
-  climb(ships: number): void {
-    const note = SCALE[Math.min(SCALE.length, ships) - 1] ?? SCALE[0]!;
+  climb(lights: number): void {
+    const note = SCALE[Math.min(SCALE.length, lights) - 1] ?? SCALE[0]!;
     this.tone(note, 0.12, 0.9, 0.2);
     this.tone(note * 1.5, 0.2, 0.8, 0.12);
     this.tone(note * 2, 0.28, 0.7, 0.09, 'sine');

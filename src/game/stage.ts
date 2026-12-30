@@ -2,14 +2,17 @@
 import * as THREE from 'three';
 import type { Point } from '../core/canyon';
 import type { Run } from '../core/run';
-import {
-  copyAircraft,
-  createJet,
-  createMissile,
-  createShip,
-  type Aircraft,
-} from '../render/aircraft';
+import { copyAircraft, createJet, createMissile, createShip } from '../render/aircraft';
 import { Fireballs } from '../render/fireballs';
+import type { Aircraft } from '../render/hull';
+import {
+  createFlagship,
+  createGate,
+  createLock,
+  createMine,
+  createRail,
+  type Machine,
+} from '../render/machines';
 import { Mist } from '../render/mist';
 import { Pipeline, type PictureEffects } from '../render/pipeline';
 import { Shards } from '../render/shatter';
@@ -43,6 +46,9 @@ export const FLYING_REACH: Reach = { behind: 70, chunks: 13, obstacles: 1950 };
 /** The title looks back at the jet, so the canyon has to be behind it. */
 export const TITLE_REACH: Reach = { behind: 1500, chunks: 10, obstacles: 200 };
 
+/** More mines than this are never in the air at once. */
+const MINES_SEEN = 4;
+
 const projected = new THREE.Vector3();
 
 export class Stage {
@@ -52,6 +58,11 @@ export class Stage {
   readonly jet: Aircraft = createJet();
   readonly ship: Aircraft = createShip();
   readonly missile: Aircraft = createMissile();
+  readonly gate: Machine = createGate();
+  readonly rail: Machine = createRail();
+  readonly lock: Machine = createLock();
+  readonly flagship = createFlagship();
+  readonly mines: Machine[] = Array.from({ length: MINES_SEEN }, createMine);
   /** One for each moment in Cloud9's history. */
   readonly wingmen: Aircraft[] = Array.from({ length: 8 }, () => copyAircraft(this.jet));
   readonly shards = new Shards();
@@ -79,11 +90,16 @@ export class Stage {
     this.fireballs = new Fireballs(textures.smoke);
     this.pipeline = new Pipeline(this.renderer);
     this.scene.add(this.sky, this.jet.model, this.ship.model, this.missile.model);
+    this.scene.add(...this.machines.map(({ model }) => model));
     for (const { model } of this.wingmen) {
       model.visible = false;
       this.scene.add(model);
     }
     this.scene.add(this.fireballs.mesh, this.mist.mesh, ...this.shards.meshes);
+  }
+
+  private get machines(): Machine[] {
+    return [this.gate, this.rail, this.lock, this.flagship, ...this.mines];
   }
 
   resize(width: number, height: number, ratio: number): void {
@@ -148,7 +164,7 @@ export class Stage {
     this.mist.clear();
     this.fireballs.clear();
     this.shards.clear();
-    for (const { model } of this.wingmen) model.visible = false;
+    for (const { model } of [...this.wingmen, ...this.machines]) model.visible = false;
   }
 
   /** The graphics memory of a mesh is not freed by itself: a booth would run out in an afternoon. */
@@ -161,7 +177,7 @@ export class Stage {
 
   // ---- placing things
 
-  place(craft: Aircraft, run: Run, at: Placement): Point {
+  place(craft: Machine, run: Run, at: Placement): Point {
     const { s, u, y, roll = 0, pitch = 0, yaw = 0 } = at;
     const position = run.canyon.position(s, u, y);
     craft.model.position.set(...position);
@@ -197,6 +213,7 @@ export class Stage {
           this.jet.flame,
           this.ship.flame,
           this.missile.flame,
+          ...this.flagship.engines.map(({ flame }) => flame),
         ],
       );
     }
@@ -224,7 +241,8 @@ export class Stage {
       .multiplyScalar(80)
       .add(this.camera.position);
     const at = inFront.toArray() as unknown as Point;
-    for (const { model } of [this.jet, this.ship, this.missile]) {
+    const things = [this.jet, this.ship, this.missile, ...this.machines];
+    for (const { model } of things) {
       model.position.copy(inFront);
       model.updateMatrixWorld();
       model.visible = true;
@@ -240,6 +258,7 @@ export class Stage {
       run.canyon.position(run.s, 0, 0),
       run.canyon.position(run.s, 0, 0),
     ]);
+    for (const { model } of this.machines) model.visible = false;
     this.mist.clear();
     this.fireballs.clear();
     this.shards.clear();

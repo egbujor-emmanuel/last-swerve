@@ -6,7 +6,8 @@ uniform sampler2D rockMap, softMap;
 uniform sampler2DShadow shadowNear, shadowFar;
 uniform mat4 nearMatrix, farMatrix;
 uniform vec4 burst;
-const vec3 SUNLIGHT = vec3(4.6, 3.2, 2.15);
+// each level has its own light: the colour of the sun, and of the air
+uniform vec3 sunlight, air;
 vec3 sky(vec3 d) {
   float g = max(dot(d, sun), 0.), h = max(d.y, 0.);
   vec3 c = mix(vec3(.80, .52, .36), vec3(.16, .29, .56), smoothstep(0., .34, h));
@@ -19,7 +20,7 @@ vec3 sky(vec3 d) {
   vec3 evening = mix(vec3(.92, .37, .14), vec3(.30, .19, .30), smoothstep(0., .16, h));
   evening = mix(evening, vec3(.030, .060, .185), smoothstep(.10, .46, h));
   evening += vec3(1., .46, .15)*(pow(g, 9.)*.34+pow(g, 90.)*1.5);
-  return mix(c, evening, lift);
+  return mix(c, evening, lift)*air;
 }
 
 float sunVisible(vec3 p, float d) {
@@ -48,7 +49,7 @@ vec3 haze(vec3 c, vec3 p) {
   k = max(k, (1.-exp(-d*.0034))*exp(-max(p.y, 0.)*.06)*.42);
   f = mix(f, vec3(.40, .22, .22)+vec3(.85, .38, .12)*pow(g, 6.), lift);
   k *= 1.-lift*.62;
-  return mix(c, f, k);
+  return mix(c, f*air, k);
 }
 
 vec3 burstLight(vec3 p, vec3 n) {
